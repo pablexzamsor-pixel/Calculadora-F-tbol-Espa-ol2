@@ -385,6 +385,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 #mm .mc{max-width:560px;margin:0 auto}
 #mm .pc{margin:8px 8px 0}#mm .jh{font-size:20px;padding:13px 16px 10px}
 #v-partidos.po .card{background:none}
+#v-partidos.pt .nav,#v-partidos.pt .actions{display:none}
 #v-partidos.po .arrow,#v-partidos.po #jCnt,#v-partidos.po #jh{display:none}
 .phc{background:#fff;margin-bottom:14px}
 .phc .jh{font-size:20px;padding:13px 16px 10px}
@@ -837,6 +838,8 @@ const T3CEN={"1": [42.75, -8.0], "2": [43.36, -5.85], "3": [43.3, -4.0], "4": [4
 const T3LC={"n": ["t6_rcdalma", "t6_rudalda", "t6_rribarr", "t6_rpaipor", "t6_rcdonda", "t6_rmassan", "t6_ralquer", "t6_rquartd", "t6_rsillac", "t6_rmanise", "t6_rrecamb", "t6_rcdburr", "t6_rodisea", "t6_ratlalu", "t6_rlalcor", "t6_rnoujov"], "s": ["t6_rcfbeni", "t6_rcdjave", "t6_rudalzi", "t6_rolimpi", "t6_rudcalp", "t6_rcdalbe", "t6_rredova", "t6_rcfgand", "t6_rcdthad", "t6_rcfiali", "t6_rnoveld2", "t6_rudrayo", "t6_rtavern", "t6_rsantap", "t6_ralmora", "t6_rbeniga"]};
 const T3RG={"5": {"r5": ["t5_rmartor", "t5_rcfsing", "t5_ruahort", "t5_rudvila", "t5_raeprat", "t5_ruevall", "t5_rsanmau", "t5_rturope", "t5_ruevic", "t5_rargent", "t5_raecman", "t5_ruecast", "t5_ruerubi", "t5_ratleti", "t5_rsabade", "t5_rcfcanv"]}, "7": {"r7a": ["t7_runiona", "t7_rperiso", "t7_ralcobe", "t7_rcfsana", "t7_raravac", "t7_radcolm", "t7_rcdcani", "t7_rcdvica", "t7_rcddaga", "t7_rtresca", "t7_rlasroz", "t7_rcoslad", "t7_rcdsanf", "t7_radmora", "t7_rcdnuev", "t7_rcfpozu", "t7_rsporti", "t7_rcdrobl"], "r7b": ["t7_ralcorc", "t7_radparl", "t7_rcdelal", "t7_rcaraba", "t7_rcdciem", "t7_ruduser", "t7_rvillav", "t7_radvill", "t7_rtrival", "t7_rnavalc", "t7_rcdgrin", "t7_rracing", "t7_rinterd", "t7_rmunici", "t7_ratleti2", "t7_rcdfort", "t7_remfalu", "t7_ratleti"]}, "6": {"r6n": ["t6_rcdalma", "t6_rudalda", "t6_rribarr", "t6_rpaipor", "t6_rcdonda", "t6_rmassan", "t6_ralquer", "t6_rquartd", "t6_rsillac", "t6_rmanise", "t6_rrecamb", "t6_rcdburr", "t6_rodisea", "t6_ratlalu", "t6_rlalcor", "t6_rnoujov"], "r6s": ["t6_rcfbeni", "t6_rcdjave", "t6_rudalzi", "t6_rolimpi", "t6_rudcalp", "t6_rcdalbe", "t6_rredova", "t6_rcfgand", "t6_rcdthad", "t6_rcfiali", "t6_rnoveld2", "t6_rudrayo", "t6_rtavern", "t6_rsantap", "t6_ralmora", "t6_rbeniga"]}};
 Object.assign(NAMES,T3N); Object.assign(DEF,T3E);
+// POLLAGOLDA (Europa)
+const PG0=["pg_pablz", "pg_javic", "pg_manua", "pg_ikero", "pg_albaz", "pg_danz", "pg_candp", "pg_isag", "pg_olgaj", "pg_patr", "pg_carlp", "pg_amayf"]; Object.assign(NAMES,{"pg_pablz":["Pablo Z","Pablo Z"],"pg_javic":["Javi C","Javi C"],"pg_manua":["Manu A","Manu A"],"pg_ikero":["Iker O","Iker O"],"pg_albaz":["Alba Z","Alba Z"],"pg_danz":["Daniela Z","Daniela Z"],"pg_candp":["Candela P","Candela P"],"pg_isag":["Isa G","Isa G"],"pg_olgaj":["Olga J","Olga J"],"pg_patr":["Patricia R","Patricia R"],"pg_carlp":["Carla P","Carla P"],"pg_amayf":["Amaya F","Amaya F"]}); PG0.forEach(t=>DEF[t]=1500);
 const LOCP={"C": "A Coruña", "LU": "Lugo", "OR": "Ourense", "PO": "Pontevedra", "O": "Asturias", "S": "Cantabria", "BI": "Bizkaia", "SS": "Gipuzkoa", "VI": "Álava", "NA": "Navarra", "LO": "La Rioja", "B": "Barcelona", "GI": "Girona", "L": "Lleida", "T": "Tarragona", "CS": "Castellón", "V": "Valencia", "A": "Alicante", "M": "Madrid", "LE": "León", "P": "Palencia", "BU": "Burgos", "SO": "Soria", "SA": "Salamanca", "ZA": "Zamora", "VA": "Valladolid", "SG": "Segovia", "AV": "Ávila", "MA": "Málaga", "GR": "Granada", "J": "Jaén", "AL": "Almería", "SE": "Sevilla", "CA": "Cádiz", "H": "Huelva", "CO": "Córdoba", "IB": "Illes Balears", "GC": "Las Palmas", "TF": "Santa Cruz de Tenerife", "MU": "Murcia", "BA": "Badajoz", "CC": "Cáceres", "Z": "Zaragoza", "HU": "Huesca", "TE": "Teruel", "TO": "Toledo", "CR": "Ciudad Real", "AB": "Albacete", "CU": "Cuenca", "GU": "Guadalajara", "CE": "Ceuta", "ME": "Melilla", "AND": "Andorra"};const LOCC={"C": "Galicia", "LU": "Galicia", "OR": "Galicia", "PO": "Galicia", "O": "Principado de Asturias", "S": "Cantabria", "BI": "País Vasco", "SS": "País Vasco", "VI": "País Vasco", "NA": "Comunidad Foral de Navarra", "LO": "La Rioja", "B": "Cataluña", "GI": "Cataluña", "L": "Cataluña", "T": "Cataluña", "CS": "Comunitat Valenciana", "V": "Comunitat Valenciana", "A": "Comunitat Valenciana", "M": "Comunidad de Madrid", "LE": "Castilla y León", "P": "Castilla y León", "BU": "Castilla y León", "SO": "Castilla y León", "SA": "Castilla y León", "ZA": "Castilla y León", "VA": "Castilla y León", "SG": "Castilla y León", "AV": "Castilla y León", "MA": "Andalucía", "GR": "Andalucía", "J": "Andalucía", "AL": "Andalucía", "SE": "Andalucía", "CA": "Andalucía", "H": "Andalucía", "CO": "Andalucía", "IB": "Illes Balears", "GC": "Canarias", "TF": "Canarias", "MU": "Región de Murcia", "BA": "Extremadura", "CC": "Extremadura", "Z": "Aragón", "HU": "Aragón", "TE": "Aragón", "TO": "Castilla-La Mancha", "CR": "Castilla-La Mancha", "AB": "Castilla-La Mancha", "CU": "Castilla-La Mancha", "GU": "Castilla-La Mancha", "CE": "Ciudad Autónoma de Ceuta", "ME": "Ciudad Autónoma de Melilla", "AND": "Principado de Andorra"};const LOC={"ala":"Vitoria-Gasteiz|VI","atm":"Madrid|M","ath":"Bilbao|BI","bar":"Barcelona|B","bet":"Sevilla|SE","cel":"Vigo|PO","dep":"A Coruña|C","elc":"Elche|A","esp":"Cornellà de Llobregat|B","get":"Getafe|M","lev":"Valencia|V","mal":"Málaga|MA","osa":"Pamplona|NA","rac":"Santander|S","ray":"Madrid|M","rma":"Madrid|M","rso":"San Sebastián|SS","sev":"Sevilla|SE","val":"Valencia|V","vil":"Villarreal|CS","gir":"Girona|GI","ovi":"Oviedo|O","alm":"Almería|AL","lpa":"Las Palmas de Gran Canaria|GC","cas":"Castellón de la Plana|CS","bur":"Burgos|BU","eib":"Eibar|SS","cor":"Córdoba|CO","spo":"Gijón|O","ceu":"Ceuta|CE","alb":"Albacete|AB","and":"Andorra la Vella|AND","gra":"Granada|GR","rsb":"San Sebastián|SS","leg":"Leganés|M","vld":"Valladolid|VA","cad":"Cádiz|CA","ten":"Santa Cruz de Tenerife|TF","eld":"Elda|A","sab":"Sabadell|B","clt":"Vigo|PO","mlc":"Palma|IB","mer":"Mérida|BA","are":"Getxo|BI","atb":"Bilbao|BI","bkl":"Barakaldo|BI","coa":"Coria|CC","ext":"Almendralejo|BA","cac":"Cáceres|CC","pnt":"Pontevedra|PO","dfa":"A Coruña|C","avi":"Avilés|O","lgr":"Logroño|LO","our":"Ourense|OR","uni":"Salamanca|SA","zam":"Zamora|ZA","agu":"Águilas|MU","alg":"Algeciras|CA","atl":"Majadahonda|M","ter":"Teruel|TE","eur":"Barcelona|B","rmj":"Majadahonda|M","her":"Alicante|A","jtm":"Torremolinos|MA","jae":"Jaén|J","rmc":"Madrid|M","san":"Barcelona|B","vib":"Villarreal|CS","aro":"Vilagarcía de Arousa|PO","bgt":"Carballo|C","cxo":"Vigo|PO","cmp":"Santiago de Compostela|C","rcb":"Santander|S","gmt":"Torrelavega|S","mrl":"Luanco|O","lln":"Lugo de Llanera|O","bsc":"Basauri|BI","prt":"Portugalete|BI","grk":"Gernika|BI","sst":"Sestao|BI","amo":"Amorebieta-Etxano|BI","tud":"Tudela|NA","pen":"Tafalla|NA","reu":"Reus|T","man":"Manresa|B","tea":"Terrassa|B","olo":"Olot|GI","ovv":"Oviedo|O","eibb":"Eibar|SS","alvb":"Vitoria-Gasteiz|VI","osab":"Pamplona|NA","espb":"Sant Adrià de Besòs|B","girb":"Girona|GI","mur":"Murcia|MU","fer":"Ferrol|C","cul":"León|LE","hue":"Huesca|HU","zar":"Zaragoza|Z","run":"Irun|SS","pon":"Ponferrada|LE","bca":"Sant Joan Despí|B","ant":"Antequera|MA","alc":"Alcorcón|M","car":"Cartagena|MU","mir":"Miranda de Ebro|BU","lug":"Lugo|LU","bal":"Palma|IB","tar":"Tarragona|T","ibz":"Ibiza|IB","ocf":"Ourense|OR","ard":"Arnedo|LO","lgb":"Logroño|LO","sdl":"Logroño|LO","nax":"Nájera|LO","ebr":"Zaragoza|Z","brb":"Barbastro|HU","ute":"Utebo|Z","alo":"Alcoy|A","cst":"Villanueva de Castellón|V","ori":"Orihuela|A","itc":"Sant Joan d'Alacant|A","nuc":"La Nucía|A","eli":"Elche|A","vme":"Paterna|V","lor":"Lorca|MU","dmi":"Llano del Beal (Cartagena)|MU","yec":"Yecla|MU","ucm":"Murcia|MU","mim":"Murcia|MU","cstb":"Castellón de la Plana|CS","pgn":"Puente Genil|CO","rmcc":"Madrid|M","cie":"Cieza|MU","mlb":"Palma|IB","pob":"Sa Pobla|IB","ped":"Santa Eulària des Riu|IB","sql":"Sanlúcar de Barrameda|CA","acn":"Sevilla|SE","btb":"Sevilla|SE","mij":"Mijas|MA","ato":"Lebrija|SE","lin":"Linares|J","mbl":"Marbella|MA","rec":"Huelva|H","luc":"Lucena|CO","sea":"Sevilla|SE","est":"Estepona|MA","xer":"Jerez de la Frontera|CA","apa":"Los Llanos de Aridane|TF","lpb":"Las Palmas de Gran Canaria|GC","teb":"Santa Cruz de Tenerife|TF","tam":"Las Palmas de Gran Canaria|GC","bad":"Badajoz|BA","dbe":"Don Benito|BA","aba":"Albacete|AB","tal":"Talavera de la Reina|TO","cvs":"Puertollano|CR","gua":"Guadalajara|GU","cnq":"Cuenca|CU","ast":"Astorga|LE","seg":"Segovia|SG","tor":"Tordesillas|VA","rav":"Ávila|AV","vlp":"Valladolid|VA","sal":"Salamanca|SA","num":"Soria|SO","gtb":"Getafe|M","atc":"Madrid|M","ssr":"San Sebastián de los Reyes|M","alca":"Alcalá de Henares|M","nav":"Navalcarnero|M","clm":"Calamocha|TE","t1_boiro":"Boiro|C","t1_silvasd":"A Coruña|C","t1_barco":"O Barco de Valdeorras|OR","t1_sdsarri":"Sarria|LU","t1_cdlalin":"Lalín|PO","t1_ponteve":"Pontevedra|PO","t1_atartei":"Arteixo|C","t1_antelaf":"Xinzo de Limia|OR","t1_portono":"Portonovo|PO","t1_rcvilla":"Vilalba|LU","t1_cdestra":"A Estrada|PO","t1_somozas":"As Somozas|C","t1_celtiga":"A Illa de Arousa|PO","t1_alondra":"Cangas|PO","t1_granpen":"Vigo|PO","t1_arentei":"O Carballiño|OR","t1_atcorun":"A Coruña|C","t1_viveiro":"Viveiro|LU","t1_rbarbad":"Barbadás|OR","t1_rjuvent":"Cambados|PO","t1_rcfnoia":"Noia|C","t1_rbetanz":"Betanzos|C","t1_rsdnegr":"Negreira|C","t2_cdcovad":"Oviedo|O","t2_sportin":"Gijón|O","t2_lealtad":"Villaviciosa|O","t2_condal":"Noreña|O","t2_caudald":"Mieres|O","t2_cdpravi":"Pravia|O","t2_cdmosco":"Grado|O","t2_udgijon":"Gijón|O","t2_elsanma":"Sotrondio|O","t2_uplangr":"Langreo|O","t2_cdcolun":"Colunga|O","t2_llanes":"Llanes|O","t2_aviless":"Avilés|O","t2_clubsie":"Pola de Siero|O","t2_ucceare":"Gijón|O","t2_lentreg":"El Entrego|O","t2_astur":"Oviedo|O","t2_andes":"Andés|O","t2_rsdlene":"Pola de Lena|O","t2_rnavarr":"Avilés|O","t2_rcdtuil":"Tuilla|O","t2_rrealti":"Pola de Laviana|O","t2_rcandas":"Candás|O","t3_tropezo":"Tanos|S","t3_cdlared":"Laredo|S","t3_cayon":"Sarón|S","t3_cfvimen":"Vioño de Piélagos|S","t3_samano":"Sámano|S","t3_cdbezan":"Santa Cruz de Bezana|S","t3_revilla":"Revilla|S","t3_sdtorin":"Bárcena de Pie de Concha|S","t3_atletic":"Puente San Miguel|S","t3_atletic2":"Santander|S","t3_umescob":"Escobedo|S","t3_cdguarn":"Guarnizo|S","t3_velarde":"Muriedas|S","t3_barquer":"San Vicente de la Barquera|S","t3_cdnaval":"Reinosa|S","t3_selaya":"Selaya|S","t3_castro":"Castro Urdiales|S","t3_sdsolar":"Solares|S","t3_ruccart":"Cartes|S","t3_rcdcoli":"Colindres|S","t3_rmontan":"Vega de Pas|S","t3_rsdnoja":"Noja|S","t3_rbarred":"Barreda|S","t4_leioa":"Leioa|BI","t4_cdaurre":"Vitoria-Gasteiz|VI","t4_deporti":"Vitoria-Gasteiz|VI","t4_realsoc":"San Sebastián|SS","t4_scddura":"Durango|BI","t4_touring":"Errenteria|SS","t4_cdderio":"Derio|BI","t4_beasain":"Beasain|SS","t4_sanigna":"Vitoria-Gasteiz|VI","t4_eibarc":"Eibar|SS","t4_aretxab":"Aretxabaleta|SS","t4_sodupe":"Sodupe|BI","t4_realuni":"Irun|SS","t4_cdlagun":"Azpeitia|SS","t4_pasaiak":"Pasaia|SS","t4_santurt":"Santurtzi|BI","t4_sderand":"Erandio|BI","t4_amurrio":"Amurrio|VI","t4_ranorga":"San Sebastián|SS","t4_rsddeus":"Bilbao|BI","t4_rsdzamu":"Zamudio|BI","t4_rzaraut":"Zarautz|SS","t4_rcdgetx":"Getxo|BI","t5_montane":"Barcelona|B","t5_cerdany":"Cerdanyola del Vallès|B","t5_vilanov":"Vilanova i la Geltrú|B","t5_atletic":"Lleida|L","t5_lhospit":"L'Hospitalet de Llobregat|B","t5_ceeurop":"Barcelona|B","t5_badalon":"Badalona|B","t5_uetona":"Tona|B","t5_fegrama":"Santa Coloma de Gramenet|B","t5_cfpobla":"La Pobla de Mafumet|T","t5_uecorne":"Cornellà de Llobregat|B","t5_cfperal":"Peralada|GI","t5_sanjuan":"Montcada i Reixac|B","t5_martine":"Barcelona|B","t5_uevilas":"Vilassar de Mar|B","t5_cfjmoll":"Mollerussa|L","t5_lescala":"L'Escala|GI","t5_cpsancr":"Terrassa|B","t5_recgran":"Granollers|B","t5_ruefigu":"Figueres|GI","t5_rpalamo":"Palamós|GI","t5_rgimnas":"Manresa|B","t5_rcfigua":"Igualada|B","t6_villarr":"Villarreal|CS","t6_atlevan":"Valencia|V","t6_hercule":"Alicante|A","t6_udvalld":"La Vall d'Uixó|CS","t6_crevill":"Crevillent|A","t6_atsagun":"Sagunto|V","t6_torrent":"Torrent|V","t6_bunol":"Buñol|V","t6_cdacero":"Sagunto|V","t6_cdroda":"Villarreal|CS","t6_eldense":"Elda|A","t6_atzenet":"Atzeneta d'Albaida|V","t6_ontinye":"Ontinyent|V","t6_actorre":"Elche|A","t6_soneja":"Soneja|CS","t6_espanol":"San Vicente del Raspeig|A","t6_cdutiel":"Utiel|V","t6_sctorre":"Torrevieja|A","t6_rmutxam":"Mutxamel|A","t6_rvillaj":"La Vila Joiosa|A","t6_rcdbeti":"Alicante|A","t6_rcdelca":"El Campello|A","t6_rnoveld":"Novelda|A","t7_cdmosto":"Móstoles|M","t7_cdcolon":"Madrid|M","t7_lasroza":"Las Rozas|M","t7_leganes":"Leganés|M","t7_galapag":"Galapagar|M","t7_calapoz":"Pozuelo de Alarcón|M","t7_unionad":"Madrid|M","t7_fuenlab":"Fuenlabrada|M","t7_cfpozue":"Pozuelo de Alarcón|M","t7_trivalv":"Alcorcón|M","t7_adtorre":"Torrejón de Ardoz|M","t7_realara":"Aranjuez|M","t7_rayoval":"Madrid|M","t7_cpparla":"Parla|M","t7_rayocal":"Alcobendas|M","t7_udsanse":"San Sebastián de los Reyes|M","t7_mexicof":"Paracuellos de Jarama|M","t7_siellof":"Madrid|M","t7_rvillan":"Villanueva de la Cañada|M","t7_rdavsan":"Madrid|M","t7_rjuvent":"San Sebastián de los Reyes|M","t7_rchoper":"Alcobendas|M","t7_radcarr":"Madrid|M","t8_udsanta":"Santa Marta de Tormes|SA","t8_palenci":"Palencia|P","t8_burgosc":"Burgos|BU","t8_jupiter":"León|LE","t8_lavirge":"La Virgen del Camino|LE","t8_atlmans":"Mansilla de las Mulas|LE","t8_sdalmaz":"Almazán|SO","t8_palenci2":"Palencia|P","t8_guijuel":"Guijuelo|SA","t8_atlbemb":"Bembibre|LE","t8_cdvilla":"Villaralbo|ZA","t8_arandin":"Aranda de Duero|BU","t8_turegan":"Turégano|SG","t8_unionis":"Salamanca|SA","t8_calasan":"Soria|SO","t8_cdcoleg":"Ávila|AV","t8_salaman":"Salamanca|SA","t8_mirande":"Miranda de Ebro|BU","t8_rcdbece":"Becerril de Campos|P","t8_rcdmoja":"Mojados|VA","t8_rcdsanj":"Soria|SO","t8_rlabane":"La Bañeza|LE","t8_rbejari":"Béjar|SA","t9_udmelil":"Melilla|ME","t9_udctorr":"Torredonjimeno|J","t9_arenasd":"Armilla|GR","t9_cfmotri":"Motril|GR","t9_atmalag":"Málaga|MA","t9_almeria":"Almería|AL","t9_udsanpe":"San Pedro de Alcántara|MA","t9_recreat":"Granada|GR","t9_churria":"Churriana de la Vega|GR","t9_fcmarbe":"Marbella|MA","t9_huetorv":"Huétor Vega|GR","t9_atletic":"Porcuna|J","t9_udtorre":"Torre del Mar|MA","t9_cdalhau":"Alhaurín el Grande|MA","t9_manchar":"Mancha Real|J","t9_atmarbe":"Marbella|MA","t9_cdcanto":"Cantoria|AL","t9_malagaj":"Málaga|MA","t9_rcdelpa":"Málaga|MA","t9_rhuetor":"Huétor Tájar|GR","t9_rmartos":"Martos|J","t9_rtorrep":"Torreperogil|J","t9_rudmeli":"Melilla|ME","t10_dosherm":"Dos Hermanas|SE","t10_sanroqu":"Lepe|H","t10_rcportu":"El Puerto de Santa María|CA","t10_realbet":"Sevilla|SE","t10_xerezde":"Jerez de la Frontera|CA","t10_utrera":"Utrera|SE","t10_egabren":"Cabra|CO","t10_udtomar":"Tomares|SE","t10_cdpozob":"Pozoblanco|CO","t10_rblinen":"La Línea de la Concepción|CA","t10_adceuta":"Ceuta|CE","t10_chiclan":"Chiclana de la Frontera|CA","t10_conil":"Conil de la Frontera|CA","t10_cadizcf":"Cádiz|CA","t10_cordoba":"Córdoba|CO","t10_sevilla":"Sevilla|SE","t10_atletic":"Huelva|H","t10_bollull":"Bollullos Par del Condado|H","t10_rcastil":"Castilleja de la Cuesta|SE","t10_rcoriac":"Coria del Río|SE","t10_rarcosc":"Arcos de la Frontera|CA","t10_ratlpal":"Palma del Río|CO","t10_rcdcabe":"Las Cabezas de San Juan|SE","t11_sdibiza":"Ibiza|IB","t11_platges":"Calvià|IB","t11_manacor":"Manacor|IB","t11_constan":"Inca|IB","t11_pesantj":"Sant Jordi de ses Salines|IB","t11_ueporre":"Porreres|IB","t11_cardass":"Sant Llorenç des Cardassar|IB","t11_santany":"Santanyí|IB","t11_sdforme":"Formentera|IB","t11_llosete":"Lloseta|IB","t11_binissa":"Binissalem|IB","t11_uealcud":"Alcúdia|IB","t11_sineu":"Sineu|IB","t11_ceandra":"Andratx|IB","t11_mercada":"Es Mercadal|IB","t11_cdmigjo":"Es Migjorn Gran|IB","t11_udarena":"S'Arenal|IB","t11_interib":"Ibiza|IB","t11_rcoller":"Palma|IB","t11_rfelani":"Felanitx|IB","t11_rportma":"Sant Antoni de Portmany|IB","t11_rrotlet":"Palma|IB","t11_rsoncla":"Palma|IB","t12_panader":"Vega de San Mateo|GC","t12_udsanfe":"Maspalomas|GC","t12_cdsanmi":"San Miguel de Abona|TF","t12_realuni":"Santa Cruz de Tenerife|TF","t12_udlaspa":"Las Palmas de Gran Canaria|GC","t12_unionsu":"Yaiza|GC","t12_marino":"Los Cristianos|TF","t12_llanosa":"Los Llanos de Aridane|TF","t12_tenerif":"Santa Cruz de Tenerife|TF","t12_cdmensa":"Santa Cruz de La Palma|TF","t12_estrell":"Santa Lucía de Tirajana|GC","t12_lanzaro":"Arrecife|GC","t12_sanbart":"San Bartolomé|GC","t12_villasa":"Santa Brígida|GC","t12_udanaza":"Santa Cruz de Tenerife|TF","t12_playasd":"Pájara|GC","t12_cdlagun":"San Cristóbal de La Laguna|TF","t12_sdvilla":"La Oliva|GC","t12_rarucas":"Arucas|GC","t12_rcdherb":"Puerto del Rosario|GC","t12_rsdteni":"Los Llanos de Aridane|TF","t12_rudteld":"Telde|GC","t12_rcduniv":"Las Palmas de Gran Canaria|GC","t13_santome":"Santomera|MU","t13_aguilas":"Águilas|MU","t13_atlsant":"Murcia|MU","t13_marmeno":"San Javier|MU","t13_alcanta":"Alcantarilla|MU","t13_unionmo":"Molina de Segura|MU","t13_balaazu":"Mazarrón|MU","t13_ucammur":"Sangonera la Verde|MU","t13_atletic":"Pulpí|MU","t13_olimpic":"Totana|MU","t13_udlosga":"Murcia|MU","t13_deporti":"Cartagena|MU","t13_fccarta":"Cartagena|MU","t13_minerva":"Alumbres|MU","t13_mazarro":"Mazarrón|MU","t13_cdcotil":"Las Torres de Cotillas|MU","t13_cdalgar":"El Algar|MU","t13_bullasd":"Bullas|MU","t13_rudcara":"Caravaca de la Cruz|MU","t13_rmuleno":"Mula|MU","t13_refalha":"Alhama de Murcia|MU","t13_rabaran":"Abarán|MU","t13_rarchen":"Archena|MU","t14_cdazuag":"Azuaga|BA","t14_castuer":"Castuera|BA","t14_adllere":"Llerena|BA","t14_cfvilla":"Villanueva de la Serena|BA","t14_moralo":"Navalmoral de la Mata|CC","t14_efpuebl":"Puebla de la Calzada|BA","t14_cfjarai":"Jaraíz de la Vera|CC","t14_cdgevor":"Gévora|BA","t14_jerez":"Jerez de los Caballeros|BA","t14_cdquint":"Quintana de la Serena|BA","t14_villafr":"Villafranca de los Barros|BA","t14_cdzafra":"Zafra|BA","t14_cabezad":"Cabeza del Buey|BA","t14_santaam":"Santa Amalia|BA","t14_plasenc":"Plasencia|CC","t14_udmonti":"Montijo|BA","t14_pueblon":"Pueblonuevo del Guadiana|BA","t14_guadian":"Guadiana|BA","t14_rcdcala":"Calamonte|BA","t14_rcddioc":"Cáceres|CC","t14_rcpmont":"Montehermoso|CC","t14_rcpmalp":"Malpartida de Plasencia|CC","t14_rcptorr":"Torreorgaz|CC","t15_izarra":"Estella|NA","t15_mutilve":"Aranguren|NA","t15_subiza":"Subiza|NA","t15_donezte":"Doneztebe|NA","t15_adsanju":"Pamplona|NA","t15_cdvalle":"Egüés|NA","t15_gaztebe":"Ansoáin|NA","t15_betikoz":"Lekunberri|NA","t15_cirbone":"Cintruénigo|NA","t15_avancee":"Ezcabarte|NA","t15_aoiz":"Aoiz|NA","t15_udctxan":"Pamplona|NA","t15_cantola":"Sangüesa|NA","t15_betiona":"Villava|NA","t15_cdpampl":"Pamplona|NA","t15_cdcorte":"Cortes|NA","t15_fcbidez":"Noáin|NA","t15_cdhuart":"Huarte|NA","t15_rcfardo":"Zizur Mayor|NA","t15_rcdober":"Pamplona|NA","t15_ratlart":"Artajona|NA","t15_rcdlour":"Tudela|NA","t15_rburlad":"Burlada|NA","t16_harodep":"Haro|LO","t16_lacalza":"Santo Domingo de la Calzada|LO","t16_cdcalah":"Calahorra|LO","t16_cdalfar":"Alfaro|LO","t16_anguian":"Anguiano|LO","t16_oyonesa":"Oyón|VI","t16_cdvarea":"Varea|LO","t16_cdberce":"Logroño|LO","t16_agoncil":"Agoncillo|LO","t16_sanmarc":"Lardero|LO","t16_pradejo":"Pradejón|LO","t16_yague":"Logroño|LO","t16_calasan":"Logroño|LO","t16_cenicer":"Cenicero|LO","t16_rivereb":"Rincón de Soto|LO","t16_vianes":"Viana|NA","t16_comilla":"Logroño|LO","t16_casalar":"Casalarreina|LO","t16_rcdauto":"Autol|LO","t16_rpenaba":"Logroño|LO","t16_rcdvill":"Logroño|LO","t16_rcdbanu":"Logroño|LO","t16_rcdalbe":"Alberite|LO","t17_deporti":"Zaragoza|Z","t17_ejea":"Ejea de los Caballeros|Z","t17_cdcuart":"Cuarte de Huerva|Z","t17_cdlaalm":"La Almunia de Doña Godina|Z","t17_cdcaspe":"Caspe|Z","t17_brea":"Brea de Aragón|Z","t17_huescab":"Huesca|HU","t17_atletic":"Monzón|HU","t17_almudev":"Almudévar|HU","t17_udfraga":"Fraga|HU","t17_cdbinef":"Binéfar|HU","t17_cfepila":"Épila|Z","t17_interna":"Huesca|HU","t17_andorra":"Andorra|TE","t17_illueca":"Illueca|Z","t17_cdjtama":"Tamarite de Litera|HU","t17_robres":"Robres|HU","t17_cdbelch":"Belchite|Z","t17_rcarine":"Cariñena|Z","t17_rudcase":"Zaragoza|Z","t17_rutrill":"Utrillas|TE","t17_rzuera":"Zuera|Z","t17_rsdborj":"Borja|Z","t18_cdmanch":"Ciudad Real|CR","t18_cdtoled":"Toledo|TO","t18_cdvilla":"Villacañas|TO","t18_cpvilla":"Villarrobledo|AB","t18_adsancl":"San Clemente|CU","t18_villacd":"Villa de Don Fadrique|TO","t18_cdilles":"Illescas|TO","t18_villarr":"Villarrubia de los Ojos|CR","t18_udalman":"Almansa|AB","t18_cdtaran":"Tarancón|CU","t18_cdnoble":"Noblejas|TO","t18_cdtorri":"Torrijos|TO","t18_udyugos":"Socuéllamos|CR","t18_cflasol":"La Solana|CR","t18_cdmarch":"Marchamalo|GU","t18_huracan":"Balazote|AB","t18_cdquint":"Quintanar del Rey|CU","t18_guadala":"Guadalajara|GU","t18_rcdazuq":"Azuqueca de Henares|GU","t18_rcdpedr":"Las Pedroñeras|CU","t18_rcdsons":"Sonseca|TO","t18_rcdcaza":"Cazalegas|TO","t18_rmanzan":"Manzanares|CR","t1_rsdriba":"Ribadeo|LU","t1_rcdaspo":"As Pontes|C","t1_rrapido":"Vigo|PO","t1_rcdchoc":"Redondela|PO","t1_rjuveni":"Ponteareas|PO","t2_rasturi":"Blimea|O","t2_runiver":"Oviedo|O","t2_rcdvall":"Oviedo|O","t2_rberron":"El Berrón|O","t2_rtskroc":"Gijón|O","t3_rcdrama":"Ramales de la Victoria|S","t3_rayronc":"Cudón|S","t3_ratleti":"Santander|S","t3_rampuer":"Ampuero|S","t3_rcdpont":"Pontejos|S","t4_rtolosa":"Tolosa|SS","t4_rbergar":"Bergara|SS","t4_ranaita":"Azkoitia|SS","t4_roiartz":"Oiartzun|SS","t4_rsdinda":"Bilbao|BI","t5_rcfripo":"Ripollet|B","t5_rcejupi":"Barcelona|B","t5_rsantfe":"Sant Feliu de Llobregat|B","t5_rcdrapi":"La Ràpita|T","t5_rcfllor":"Lloret de Mar|GI","t6_rcfllut":"Llutxent|V","t6_rudcarc":"Carcaixent|V","t6_rcfprom":"Sueca|V","t6_ralgeme":"Algemesí|V","t6_rcelafo":"La Font d'en Carròs|V","t7_rfutbol":"Madrid|M","t7_rcdavan":"Madrid|M","t7_runionv":"Madrid|M","t7_rcdsanr":"Madrid|M","t7_refconc":"Madrid|M","t8_rcdbupo":"Burgos|BU","t8_rcfbriv":"Briviesca|BU","t8_rsdhull":"La Robla|LE","t8_rcdvill":"Villamuriel de Cerrato|P","t8_rcdlagr":"Real Sitio de San Ildefonso|SG","t9_rlojacd":"Loja|GR","t9_rudmara":"Maracena|GR","t9_ralmune":"Almuñécar|GR","t9_ralhaur":"Alhaurín de la Torre|MA","t9_rpolide":"El Ejido|AL","t10_rcdsanr":"San Roque|CA","t10_rudlosb":"Los Barrios|CA","t10_rcdgere":"Gerena|SE","t10_rislacr":"Isla Cristina|H","t10_rcdrota":"Rota|CA","t11_rcdferr":"Palma|IB","t11_rceespo":"Esporles|IB","t11_rcdmure":"Muro|IB","t11_rudalar":"Alaró|IB","t11_rcesoll":"Sóller|IB","t12_rudibar":"Las Chafiras|TF","t12_rudguia":"Santa María de Guía|GC","t12_rcfunio":"Las Palmas de Gran Canaria|GC","t12_ratunio":"Güímar|TF","t12_rudorot":"La Orotava|TF","t13_rcdbull":"Bullas|MU","t13_rcdplus":"Llano de Brujas|MU","t13_rcdbeni":"Beniel|MU","t13_redmfch":"Churra|MU","t13_rudpina":"San Pedro del Pinatar|MU","t14_rarroyo":"Arroyo de la Luz|CC","t14_rracing":"Valverde de Leganés|BA","t14_rcdmora":"Moraleja|CC","t14_rudfuen":"Fuente de Cantos|BA","t14_rcpvald":"Valdivia|BA","t15_rcdirun":"Pamplona|NA","t15_rcdmurc":"Murchante|NA","t15_rcdcast":"Castejón|NA","t15_rcdvalt":"Valtierra|NA","t15_rcdriba":"Ribaforada|NA","t16_rsdezca":"Ezcaray|LO","t16_rcdarne":"Arnedo|LO","t16_rcdtede":"Navarrete|LO","t16_rudsant":"Santo Domingo de la Calzada|LO","t16_rcfrapi":"Murillo de Río Leza|LO","t17_rcdvald":"Zaragoza|Z","t17_rcdlamu":"La Muela|Z","t17_rcdalca":"Alcañiz|TE","t17_rudmont":"Zaragoza|Z","t17_rcdsari":"Sariñena|HU","t18_ratleti":"Casas-Ibáñez|AB","t18_rcdmadr":"Madridejos|TO","t18_rcdmora":"Mora|TO","t18_rcdbarg":"Bargas|TO","t18_rcdhere":"Herencia|CR","t6_rcdalma":"Almassora|CS","t6_rudalda":"Aldaia|V","t6_rribarr":"Riba-roja de Túria|V","t6_rpaipor":"Paiporta|V","t6_rcdonda":"Onda|CS","t6_rmassan":"Massanassa|V","t6_ralquer":"Les Alqueries|CS","t6_rquartd":"Quart de les Valls|V","t6_rsillac":"Silla|V","t6_rmanise":"Manises|V","t6_rrecamb":"Catarroja|V","t6_rcdburr":"Burriana|CS","t6_rodisea":"Valencia|V","t6_ratlalu":"Xirivella|V","t6_rlalcor":"L'Alcora|CS","t6_rnoujov":"Castellón de la Plana|CS","t6_rcfbeni":"Benidorm|A","t6_rcdjave":"Xàbia|A","t6_rudalzi":"Alzira|V","t6_rolimpi":"Xàtiva|V","t6_rudcalp":"Calp|A","t6_rcdalbe":"Alberic|V","t6_rredova":"Redován|A","t6_rcfgand":"Gandia|V","t6_rcdthad":"Rojales|A","t6_rcfiali":"Alicante|A","t6_rnoveld2":"Novelda|A","t6_rudrayo":"Ibi|A","t6_rtavern":"Tavernes de la Valldigna|V","t6_rsantap":"Santa Pola|A","t6_ralmora":"Almoradí|A","t6_rbeniga":"Benigànim|V","t6_rcdfble":"L'Eliana|V","t6_rbetera":"Bétera|V","t6_rsanant":"San Antonio de Benagéber|V","t6_rpatern":"Paterna|V","t6_rgodell":"Godella|V","t6_rcdvall":"Vall d'Alba|CS","t6_rvinaro":"Vinaròs|CS","t6_rfbsagu":"Sagunto|V","t6_rcfnule":"Nules|CS","t6_rcdelsi":"Sant Joan de Moró|CS","t5_rmartor":"Martorell|B","t5_rcfsing":"Santa Coloma de Gramenet|B","t5_ruahort":"Barcelona|B","t5_rudvila":"Viladecans|B","t5_raeprat":"El Prat de Llobregat|B","t5_ruevall":"Valls|T","t5_rsanmau":"Santa Coloma de Gramenet|B","t5_rturope":"Barcelona|B","t5_ruevic":"Vic|B","t5_rargent":"Argentona|B","t5_raecman":"Manlleu|B","t5_ruecast":"Castelldefels|B","t5_ruerubi":"Rubí|B","t5_ratleti":"Sant Just Desvern|B","t5_rsabade":"Sabadell|B","t5_rcfcanv":"Esplugues de Llobregat|B","t7_runiona":"Madrid|M","t7_rperiso":"Madrid|M","t7_ralcobe":"Alcobendas|M","t7_rcfsana":"San Agustín del Guadalix|M","t7_raravac":"Madrid|M","t7_radcolm":"Colmenar Viejo|M","t7_rcdcani":"Madrid|M","t7_rcdvica":"Madrid|M","t7_rcddaga":"Daganzo de Arriba|M","t7_rtresca":"Tres Cantos|M","t7_rlasroz":"Las Rozas de Madrid|M","t7_rcoslad":"Coslada|M","t7_rcdsanf":"San Fernando de Henares|M","t7_radmora":"Madrid|M","t7_rcdnuev":"Nuevo Baztán|M","t7_rcfpozu":"Pozuelo de Alarcón|M","t7_rsporti":"Madrid|M","t7_rcdrobl":"Robledo de Chavela|M","t7_ralcorc":"Alcorcón|M","t7_radparl":"Parla|M","t7_rcdelal":"El Álamo|M","t7_rcaraba":"Madrid|M","t7_rcdciem":"Ciempozuelos|M","t7_ruduser":"Madrid|M","t7_rvillav":"Madrid|M","t7_radvill":"Villaviciosa de Odón|M","t7_rtrival":"Alcorcón|M","t7_rnavalc":"Navalcarnero|M","t7_rcdgrin":"Griñón|M","t7_rracing":"Madrid|M","t7_rinterd":"Valdemoro|M","t7_rmunici":"Arroyomolinos|M","t7_ratleti2":"San Martín de Valdeiglesias|M","t7_rcdfort":"Leganés|M","t7_remfalu":"Madrid|M","t7_ratleti":"Pinto|M","t7_rciudad":"Pinto|M","t7_rrivasf":"Rivas-Vaciamadrid|M","t7_rciudad2":"Getafe|M","t7_refatca":"Casarrubuelos|M","t7_rorcasi":"Madrid|M","t7_rfuenla":"Fuenlabrada|M","t7_rcdmost":"Móstoles|M","t7_rcfhuma":"Humanes de Madrid|M","t7_rcdlosy":"Madrid|M","t7_runionf":"Madrid|M"};const VLAT={"Almassora": 39.95, "Aldaia": 39.46, "Riba-roja de Túria": 39.55, "Paiporta": 39.43, "Onda": 39.96, "Massanassa": 39.41, "Les Alqueries": 39.98, "Quart de les Valls": 39.74, "Silla": 39.36, "Manises": 39.49, "Catarroja": 39.4, "Burriana": 39.89, "Valencia": 39.47, "Xirivella": 39.46, "L'Alcora": 40.07, "Castellón de la Plana": 39.99, "Benidorm": 38.54, "Xàbia": 38.79, "Alzira": 39.15, "Xàtiva": 38.99, "Calp": 38.64, "Alberic": 39.12, "Redován": 38.12, "Gandia": 38.97, "Rojales": 38.09, "Alicante": 38.35, "Novelda": 38.38, "Ibi": 38.63, "Tavernes de la Valldigna": 39.07, "Santa Pola": 38.19, "Almoradí": 38.11, "Benigànim": 38.94, "Mutxamel": 38.41, "La Vila Joiosa": 38.51, "El Campello": 38.43, "Llutxent": 38.94, "Carcaixent": 39.12, "Sueca": 39.2, "Algemesí": 39.19, "La Font d'en Carròs": 38.92, "L'Eliana": 39.57, "Bétera": 39.59, "San Antonio de Benagéber": 39.57, "Paterna": 39.5, "Godella": 39.52, "Vall d'Alba": 40.17, "Vinaròs": 40.47, "Sagunto": 39.68, "Nules": 39.85, "Sant Joan de Moró": 40.06, "Villarreal": 39.94, "La Vall d'Uixó": 39.82, "Crevillent": 38.25, "Torrent": 39.44, "Buñol": 39.42, "Elda": 38.48, "Atzeneta d'Albaida": 38.83, "Ontinyent": 38.82, "Elche": 38.27, "Soneja": 39.81, "San Vicente del Raspeig": 38.4, "Utiel": 39.57, "Torrevieja": 37.98, "Alcoy": 38.7, "Villanueva de Castellón": 39.08, "Orihuela": 38.08, "Sant Joan d'Alacant": 38.4, "La Nucía": 38.61, "Dénia": 38.84};const TLAT={"t7_runiona": 40.48, "t7_rperiso": 40.49, "t7_ralcobe": 40.54, "t7_rcfsana": 40.68, "t7_raravac": 40.46, "t7_radcolm": 40.66, "t7_rcdcani": 40.46, "t7_rcdvica": 40.4, "t7_rcddaga": 40.54, "t7_rtresca": 40.6, "t7_rlasroz": 40.49, "t7_rcoslad": 40.42, "t7_rcdsanf": 40.42, "t7_radmora": 40.41, "t7_rcdnuev": 40.37, "t7_rcfpozu": 40.43, "t7_rsporti": 40.47, "t7_rcdrobl": 40.5, "t7_ralcorc": 40.35, "t7_radparl": 40.24, "t7_rcdelal": 40.23, "t7_rcaraba": 40.38, "t7_rcdciem": 40.16, "t7_ruduser": 40.38, "t7_rvillav": 40.35, "t7_radvill": 40.36, "t7_rtrival": 40.34, "t7_rnavalc": 40.29, "t7_rcdgrin": 40.21, "t7_rracing": 40.39, "t7_rinterd": 40.19, "t7_rmunici": 40.27, "t7_ratleti2": 40.36, "t7_rcdfort": 40.33, "t7_remfalu": 40.39, "t7_ratleti": 40.24, "t7_rvillan": 40.45, "t7_rdavsan": 40.36, "t7_rjuvent": 40.55, "t7_rchoper": 40.53, "t7_radcarr": 40.4, "t7_rfutbol": 40.46, "t7_rcdavan": 40.39, "t7_runionv": 40.4, "t7_rcdsanr": 40.4, "t7_refconc": 40.43, "t7_rciudad": 40.24, "t7_rrivasf": 40.36, "t7_rciudad2": 40.31, "t7_refatca": 40.17, "t7_rorcasi": 40.37, "t7_rfuenla": 40.28, "t7_rcdmost": 40.32, "t7_rcfhuma": 40.25, "t7_rcdlosy": 40.38, "t7_runionf": 40.4};
 const latOf=id=>{if(TLAT[id]!=null)return TLAT[id];const l=LOC[id];if(l){const [c,p]=l.split('|');if(VLAT[c]!=null)return VLAT[c];if(p==='CS')return 40.0;if(p==='V')return 39.4;if(p==='A')return 38.4;}return (GEO[id]||T3G[id]||[39,0])[0];};
 const TM=Object.fromEntries(Object.keys(NAMES).map(id=>[id,{id,name:NAMES[id][0],short:NAMES[id][1]}]));
@@ -854,8 +857,8 @@ const S5_0=['aba','tal','cvs','gua','cnq','apa','seg','tor','rav','vlp','sal','n
 // Filiales -> primer equipo (un filial nunca puede estar en la categoría de su primer equipo ni en una superior)
 const FIL={rsb:'rso',clt:'cel',bca:'bar',atb:'ath',dfa:'dep',rmc:'rma',atl:'atm',vib:'vil',eibb:'eib',alvb:'ala',osab:'osa',espb:'esp',girb:'gir',ovv:'ovi',lgb:'lgr',rcb:'ray',eli:'elc',vme:'val',mlb:'mlc',btb:'bet',sea:'sev',lpb:'lpa',teb:'ten',gtb:'get',atc:'atl',vlp:'vld',cstb:'cas',rmcc:'rmc'};
 Object.assign(FIL,T3F); FIL.t5_rsabade='sab'; Object.assign(FIL,{t7_runiona:'t7_unionad',t7_rlasroz:'t7_lasroza',t7_rcfpozu:'t7_cfpozue',t7_ralcorc:'alc',t7_rnavalc:'nav',t7_rtrival:'t7_trivalv'}); FIL.rcb='rac'; FIL.mim='mur'; FIL.t9_rudmeli='t9_udmelil';   // Real Murcia Imperial y UD Melilla B
-const SG=['s1','s2','s3','s4','s5'], TG=Array.from({length:18},(_,i)=>'t'+(i+1)), RG=['r5','r6n','r6s','r7a','r7b'];   // RG: ligas regionales (Lliga Elit, Lliga Comunitat, Primera Autonómica)
-const LGS=['pd','sd','f1','f2',...SG,...TG,...RG], POK=['po','fp','sp','sr','tp','rp5','rp6','rp7'], ALLC=[...LGS,...POK];
+const SG=['s1','s2','s3','s4','s5'], TG=Array.from({length:18},(_,i)=>'t'+(i+1)), RG=['r5','r6n','r6s','r7a','r7b'];   // RG: ligas regionales (Lliga Elit, Lliga Comunitat, Primera Autonómica Madrid)
+const LGS=['pd','sd','f1','f2',...SG,...TG,...RG,'pg','pc'], POK=['po','fp','sp','sr','tp','rp5','rp6','rp7','pgk','pck','pcc'], KOK=['pgk','pck'], isKO=l=>KOK.includes(l), ALLC=[...LGS,...POK];
 const isPO=l=>POK.includes(l), isSG=l=>SG.includes(l), isTG=l=>TG.includes(l), isRG=l=>RG.includes(l);
 const RGCOM={r5:5,r6n:6,r6s:6,r7a:7,r7b:7}, RGOF={5:['r5'],6:['r6n','r6s'],7:['r7a','r7b']};   // comunidad de cada regional
 // formato: dir = ascensos directos (por grupo si hay varios), rel = descensos por grupo
@@ -915,7 +918,7 @@ function geoSplit(ids,refs,cap){
   }
   return refs.map((r,g)=>ids.filter((t,i)=>A[i]===g));
 }
-const LDEF={pd:PD0,sd:SD0,f1:F1_0,f2:F2_0,s1:S1_0,s2:S2_0,s3:S3_0,s4:S4_0,s5:S5_0}; TG.forEach((l,i)=>LDEF[l]=T3L[i+1]); for(const c in T3RG)for(const l in T3RG[c])LDEF[l]=T3RG[c][l];
+const LDEF={pg:PG0,pc:PG0,pd:PD0,sd:SD0,f1:F1_0,f2:F2_0,s1:S1_0,s2:S2_0,s3:S3_0,s4:S4_0,s5:S5_0}; TG.forEach((l,i)=>LDEF[l]=T3L[i+1]); for(const c in T3RG)for(const l in T3RG[c])LDEF[l]=T3RG[c][l];
 const LGC={pd:{n:'Primera División',sub:'20 Equipos',rel:3},sd:{n:'Segunda División',sub:'22 Equipos',rel:4},
  f1:{n:'Primera Federación · Grupo 1',t:'Primera Federación',g:'Grupo 1',sub:'20 Equipos',rel:5},f2:{n:'Primera Federación · Grupo 2',t:'Primera Federación',g:'Grupo 2',sub:'20 Equipos',rel:5},
  po:{n:'Segunda - Play Offs Ascenso',sub:'4 Equipos',rel:0},fp:{n:'Primera Federación - Play Offs Ascenso',sub:'8 Equipos',rel:0},
@@ -924,16 +927,17 @@ const LGC={pd:{n:'Primera División',sub:'20 Equipos',rel:3},sd:{n:'Segunda Divi
  sp:{n:'Segunda Federación - Play Offs Ascenso',sub:'20 Equipos',rel:0},sr:{n:'Segunda Federación - Play Off Permanencia',sub:'4 Equipos',rel:0},
  tp:{n:'Tercera Federación - Play Offs Ascenso',sub:'72 Equipos',rel:0},
  r6n:{n:'Lliga Comunitat · Norte',t:'Lliga Comunitat',g:'Norte',r:'C. Valenciana',sub:'16 Equipos',rel:3},r6s:{n:'Lliga Comunitat · Sur',t:'Lliga Comunitat',g:'Sur',r:'C. Valenciana',sub:'16 Equipos',rel:3},
- rp6:{n:'Lliga Comunitat - Play Off Ascenso',sub:'4 Equipos',rel:0}, rp7:{n:'Primera Autonómica - Play Off Ascenso',sub:'6 Equipos',rel:0},
+ rp6:{n:'Lliga Comunitat - Play Off Ascenso',sub:'4 Equipos',rel:0}, rp7:{n:'Primera Autonómica Madrid - Play Off Ascenso',sub:'6 Equipos',rel:0}, pg:{n:'POLLAGOLDA Apertura · Fase de liga',t:'POLLAGOLDA Apertura',g:'Fase de liga',sub:'12 Equipos',rel:0}, pgk:{n:'POLLAGOLDA Apertura · Fase eliminatoria',t:'POLLAGOLDA Apertura',g:'Fase eliminatoria',sub:'8 Equipos',rel:0}, pc:{n:'POLLAGOLDA Clausura · Fase de liga',t:'POLLAGOLDA Clausura',g:'Fase de liga',sub:'12 Equipos',rel:0}, pcc:{n:'Copa de Campeones',sub:'2 Equipos',rel:0}, pt:{n:'Tabla Anual',sub:'12 Equipos',rel:0}, pck:{n:'POLLAGOLDA Clausura · Fase eliminatoria',t:'POLLAGOLDA Clausura',g:'Fase eliminatoria',sub:'8 Equipos',rel:0},
  r5:{n:'Lliga Elit',t:'Lliga Elit',r:'Cataluña',sub:'16 Equipos',rel:4},
- r7a:{n:'Primera Autonómica · Grupo 1',t:'Primera Autonómica',g:'Grupo 1',r:'Madrid',sub:'18 Equipos',rel:4},r7b:{n:'Primera Autonómica · Grupo 2',t:'Primera Autonómica',g:'Grupo 2',r:'Madrid',sub:'18 Equipos',rel:4}, rp5:{n:'Lliga Elit - Play Off Ascenso',sub:'4 Equipos',rel:0}};
+ r7a:{n:'Primera Autonómica Madrid · Grupo 1',t:'Primera Autonómica Madrid',g:'Grupo 1',r:'Madrid',sub:'18 Equipos',rel:4},r7b:{n:'Primera Autonómica Madrid · Grupo 2',t:'Primera Autonómica Madrid',g:'Grupo 2',r:'Madrid',sub:'18 Equipos',rel:4}, rp5:{n:'Lliga Elit - Play Off Ascenso',sub:'4 Equipos',rel:0}};
 TG.forEach((l,i)=>LGC[l]={n:'Tercera Federación · Grupo '+(i+1),t:'Tercera Federación',g:'Grupo '+(i+1),r:T3R[i+1],sub:'18 Equipos',rel:3});
 const RN={1:'Primer partido',2:'Segundo partido',3:'Primer partido',4:'Segundo partido',5:'Primer partido',6:'Segundo partido'}, RNF={1:'Semifinal · primer partido',2:'Semifinal · segundo partido',3:'Final · primer partido',4:'Final · segundo partido'};
 const RNS={1:'Eliminatoria · primer partido',2:'Eliminatoria · segundo partido'};
 const RNT={1:'1ª eliminatoria · ida',2:'1ª eliminatoria · vuelta',3:'2ª eliminatoria · ida',4:'2ª eliminatoria · vuelta',5:'Final · ida',6:'Final · vuelta'};
-const rn=(l,j)=>isPO(l)?((l==='tp'?RNT[j]:l==='sr'?RNS[j]:RNF[j])||'Ronda '+j):`Jornada ${j}`;
-const poJN=l=>l==='tp'||l==='rp7'?6:PO_SPEC[l].nf?4:2;
-const SEED_SD0=20260, SEED_F1=20261, SEED_F2=20262, LSEED={pd:null,sd:SEED_SD0,f1:SEED_F1,f2:SEED_F2,s1:20263,s2:20264,s3:20265,s4:20266,s5:20267}; TG.forEach((l,i)=>LSEED[l]=20270+i); LSEED.r6n=20300; LSEED.r6s=20301; LSEED.r5=20302; LSEED.r7a=20303; LSEED.r7b=20304;
+const RNK={1:'Cuartos de final',2:'Semifinal · ida',3:'Semifinal · vuelta',4:'Final'};
+const rn=(l,j)=>l==='pt'?(j<=22?'Apertura · Jornada '+j:'Clausura · Jornada '+(j-22)):isPO(l)?((l==='pcc'?'Final':isKO(l)?RNK[j]:l==='tp'?RNT[j]:l==='sr'?RNS[j]:RNF[j])||'Ronda '+j):`Jornada ${j}`;
+const poJN=l=>l==='pcc'?1:isKO(l)?4:l==='tp'||l==='rp7'?6:PO_SPEC[l].nf?4:2;
+const SEED_SD0=20260, SEED_F1=20261, SEED_F2=20262, LSEED={pg:20290,pc:20291,pd:null,sd:SEED_SD0,f1:SEED_F1,f2:SEED_F2,s1:20263,s2:20264,s3:20265,s4:20266,s5:20267}; TG.forEach((l,i)=>LSEED[l]=20270+i); LSEED.r6n=20300; LSEED.r6s=20301; LSEED.r5=20302; LSEED.r7a=20303; LSEED.r7b=20304;
 
 /* ---------- Calendarios ---------- */
 function mkJ(a){const J={};for(const j in a)J[j]=a[j].map((p,i)=>({id:j+'-'+(i+1),h:p[0],a:p[1]}));return J;}
@@ -982,6 +986,7 @@ const PO_SPEC={
   sr:{semis:[[0,3],[1,2]],finals:[],nf:0,rk:i=>i},
   rp6:{semis:[[0,3],[1,2]],finals:[[0,1]],nf:1,rk:i=>i},
   rp7:{semis:[],finals:[],nf:1,rk:i=>i>>1},
+  pgk:{semis:[],finals:[],nf:1,rk:i=>i}, pcc:{semis:[],finals:[],nf:1,rk:i=>i}, pck:{semis:[],finals:[],nf:1,rk:i=>i},
   rp5:{semis:[[0,3],[1,2]],finals:[[0,1]],nf:1,rk:i=>i},   // semillas [3º,4º,5º,6º]: 3º-6º y 4º-5º, final   // semillas [2º N, 2º S, 3º N, 3º S]: 2ºN-3ºS y 2ºS-3ºN, final
   tp:{semis:[],finals:[],nf:9,rk:i=>i}
 };
@@ -1025,7 +1030,7 @@ function tpBuild(seeds,res,pen,mut){
   E.winners=t3.filter(Boolean).map(t=>t.w);
   return E;
 }
-const tieLbl=(kind,key)=>kind==='rp7'&&key[0]==='a'?'Eliminatoria '+key.slice(1):kind==='tp'?(key[0]==='a'?'1ª eliminatoria':key[0]==='b'?'2ª eliminatoria':'Final')+' '+key.slice(1):kind==='sr'?'Eliminatoria '+key.slice(2):key[0]==='f'?(key.length>1?'Final '+key.slice(1):'Final'):'Semifinal '+key.slice(2);
+const tieLbl=(kind,key)=>kind==='pcc'?'Final':isKO(kind)?(key[0]==='q'?'Cuartos '+key.slice(2):key[0]==='s'?'Semifinal '+key.slice(2):'Final'):kind==='rp7'&&key[0]==='a'?'Eliminatoria '+key.slice(1):kind==='tp'?(key[0]==='a'?'1ª eliminatoria':key[0]==='b'?'2ª eliminatoria':'Final')+' '+key.slice(1):kind==='sr'?'Eliminatoria '+key.slice(2):key[0]==='f'?(key.length>1?'Final '+key.slice(1):'Final'):'Semifinal '+key.slice(2);
 // Play off de 6 (2º-4º de dos grupos): eliminatoria cruzada 3º-4º, semifinales con los 2º y final
 function rp6Build(kind,seeds,res,pen,mut){
   const E={kind,cal:{1:[],2:[],3:[],4:[],5:[],6:[]},teams:[],ties:[],winner:null,winners:[],losers:[]};
@@ -1053,8 +1058,49 @@ function rp6Build(kind,seeds,res,pen,mut){
   Object.keys(E.cal).forEach(j=>E.cal[j]=E.cal[j].filter(Boolean));
   return E;
 }
+// POLLAGOLDA: cuartos a partido único (1-8, 2-7, 3-6, 4-5), semifinales por sorteo puro a ida y vuelta y final a partido único
+function koBuild(kind,seeds,res,pen,mut){
+  const E={kind,cal:{1:[],2:[],3:[],4:[]},teams:[],ties:[],winner:null,winners:[],losers:[]};
+  if(!seeds||seeds.length!==8)return E;
+  E.teams=seeds.slice();
+  const pens=(key,a,b)=>{if(pen[key]!==a&&pen[key]!==b){if(mut)pen[key]=Math.random()<1/(1+Math.exp(-(elo(a)-elo(b))/1200))?a:b;else pen[key]=undefined;}return pen[key]||a;};
+  const one=(key,j,k,A,B)=>{E.cal[j][k-1]={id:j+'-'+k,h:A,a:B};const r=res[j+'-'+k];if(!ok(r))return null;
+    const ga=+r.h,gb=+r.a,p=ga===gb,w=p?pens(key,A,B):ga>gb?A:B,t={key,a:A,b:B,ga,gb,w,pen:p,bc:false};E.ties.push(t);return t;};
+  const two=(key,k,A,B)=>{E.cal[2][k-1]={id:'2-'+k,h:A,a:B};E.cal[3][k-1]={id:'3-'+k,h:B,a:A};const r1=res['2-'+k],r2=res['3-'+k];if(!ok(r1)||!ok(r2))return null;
+    const ga=(+r1.h)+(+r2.a),gb=(+r1.a)+(+r2.h),p=ga===gb,w=p?pens(key,A,B):ga>gb?A:B,t={key,a:A,b:B,ga,gb,w,pen:p,bc:false};E.ties.push(t);return t;};
+  const clr=(j,keys)=>{if(!mut)return;Object.keys(res).forEach(k=>{if(+k.split('-')[0]>=j)delete res[k];});keys.forEach(k=>delete pen[k]);};
+  const Q=[[0,7],[1,6],[2,5],[3,4]].map(([a,b],k)=>one('qf'+(k+1),1,k+1,seeds[a],seeds[b]));
+  if(Q.some(t=>!t)){if(mut&&pen._s2){clr(2,['sf1','sf2','f']);delete pen._s2;delete pen._s3;}return E;}
+  const W=Q.map(t=>t.w), o=shuf(W,rng(hashS(kind+'sorteo'+W.join()))), sg=JSON.stringify(o);
+  if(mut&&pen._s2!==sg){clr(2,['sf1','sf2','f']);pen._s2=sg;delete pen._s3;}
+  const s1=two('sf1',1,o[0],o[1]), s2=two('sf2',2,o[2],o[3]);
+  if(!s1||!s2){Object.keys(E.cal).forEach(j=>E.cal[j]=E.cal[j].filter(Boolean));return E;}
+  const sg3=JSON.stringify([s1.w,s2.w]); if(mut&&pen._s3!==sg3){clr(4,['f']);pen._s3=sg3;}
+  const f=one('f',4,1,s1.w,s2.w); if(f){E.winners=[f.w];E.winner=f.w;}
+  return E;
+}
+// Copa de Campeones: campeón del Apertura contra campeón del Clausura, a partido único (empate: penaltis)
+function ccBuild(kind,seeds,res,pen,mut){
+  const E={kind,cal:{1:[]},teams:[],ties:[],winner:null,winners:[],losers:[]};
+  if(!seeds||seeds.length!==2)return E;
+  E.teams=seeds.slice(); const [A,B]=seeds; E.cal[1][0]={id:'1-1',h:A,a:B};
+  const r=res['1-1']; if(!ok(r))return E;
+  const ga=+r.h,gb=+r.a,p=ga===gb;
+  if(p&&pen.f!==A&&pen.f!==B){if(mut)pen.f=Math.random()<1/(1+Math.exp(-(elo(A)-elo(B))/1200))?A:B;else pen.f=undefined;}
+  const w=p?(pen.f||A):ga>gb?A:B; E.ties.push({key:'f',a:A,b:B,ga,gb,w,pen:p,bc:false}); E.winner=w; E.winners=[w]; return E;
+}
+// Tabla Anual: suma la fase de liga del Apertura y del Clausura (solo clasificación)
+function ptCtx(n){
+  const a=ctxN(n,'pg'), b=ctxN(n,'pc'), cal={}, res={}, J=a.jn||0;
+  for(let j=1;j<=J;j++)cal[j]=(a.cal[j]||[]).map(m=>({id:'a'+m.id,h:m.h,a:m.a}));
+  for(let j=1;j<=(b.jn||0);j++)cal[J+j]=(b.cal[j]||[]).map(m=>({id:'c'+m.id,h:m.h,a:m.a}));
+  for(const k in a.res)res['a'+k]=a.res[k]; for(const k in b.res)res['c'+k]=b.res[k];
+  return {teams:(a.teams.length?a.teams:b.teams).slice(),seed:null,cal,jn:J+(b.jn||0),res};
+}
 function poBuild(kind,seeds,res,pen,mut){
+  if(kind==='pcc')return ccBuild(kind,seeds,res,pen,mut);
   if(kind==='tp')return tpBuild(seeds,res,pen,mut);
+  if(isKO(kind))return koBuild(kind,seeds,res,pen,mut);
   if(kind==='rp7')return rp6Build(kind,seeds,res,pen,mut);
   const S=PO_SPEC[kind], ns=S.semis.length, nf=S.nf;
   const E={kind,cal:{1:[],2:[],3:[],4:[]},teams:[],ties:[],winner:null,winners:[],losers:[]};
@@ -1184,6 +1230,9 @@ function computeMoves(n,pre){
 }
 function poSeeds(kind,n){
   if(n===CUR){
+    if(kind==='pcc'){ if(leftOf('pgk')>0||leftOf('pck')>0)return null; const A=curCtx('pgk').po.winner,C=curCtx('pck').po.winner; if(!A||!C)return null; if(A!==C)return [A,C];
+      const t=withCtx(n,'pt',()=>standings(JN,'all').rows).map(x=>x.t.id).find(x=>x!==A); return t?[A,t]:null; }
+    if(isKO(kind)){ const l=kind==='pgk'?'pg':'pc'; if(leftOf(l)>0)return null; return standR(l,n).slice(0,8).map(x=>x.t.id); }
     if(kind==='po'){ if(leftOf('sd')>0)return null; return computeMoves(n,true).seedsSD; }
     if(kind==='tp'){ if(TG.some(g=>leftOf(g)>0))return null; return computeMoves(n,true).tpSeeds; }
     if(kind.startsWith('rp')){ const c=kind.slice(2); if(RGOF[c].some(g=>leftOf(g)>0))return null; return computeMoves(n,true).rpSeeds[c]; }
@@ -1201,7 +1250,7 @@ function poSeeds(kind,n){
 const ZC={W:'#a3d936',D:'#4ccb2e',P:'#3d86d8',N:'#bdbdbd',R:'#e0483e',L:'#f3a6a0'}, ZR={W:5,D:5,P:3,N:2,L:1,R:0};
 // Colores y flechas de una liga ya terminada (con la regla de filiales aplicada)
 function marksFor(l,n){
-  if(l==='pd'||isPO(l))return null;
+  if(l==='pd'||l==='pg'||l==='pc'||l==='pt'||isPO(l))return null;
   if(isTG(l)){
     const M=computeMoves(n,true), g=TG.indexOf(l), S=M.tS[g], el=M.eT[g], rel=M.relTg[g].rel, out={};
     // descensos compensatorios previstos: los que bajan de Segunda Federación a esta comunidad
@@ -1262,7 +1311,7 @@ function marksFor(l,n){
 
 /* ---------- Estado ---------- */
 const KEY='calc-futbol-pd-res-v4', KEYSD='calc-futbol-sd-res-v4', KEYF1='calc-futbol-f1-res-v4', KEYF2='calc-futbol-f2-res-v4', KEYPO='calc-futbol-po-v4', KEYFP='calc-futbol-fp-v4', KEYSP='calc-futbol-sp-v4', KEYSR='calc-futbol-sr-v4', SKEY='calc-futbol-seasonstate-v4', EKEY='calc-futbol-elo-v4', HKEY='calc-futbol-hist-v4';
-const KEYL={r7a:'calc-futbol-r7a-res-v4',r7b:'calc-futbol-r7b-res-v4',rp5:'calc-futbol-rp5-v4',r5:'calc-futbol-r5-res-v4',rp6:'calc-futbol-rp6-v4',rp7:'calc-futbol-rp7-v4',r6n:'calc-futbol-r6n-res-v4',r6s:'calc-futbol-r6s-res-v4',tp:'calc-futbol-tp-v4',pd:KEY,sd:KEYSD,f1:KEYF1,f2:KEYF2,s1:'calc-futbol-s1-res-v4',s2:'calc-futbol-s2-res-v4',s3:'calc-futbol-s3-res-v4',s4:'calc-futbol-s4-res-v4',s5:'calc-futbol-s5-res-v4',po:KEYPO,fp:KEYFP,sp:KEYSP,sr:KEYSR};
+const KEYL={pcc:'calc-futbol-pcc-v4',pg:'calc-futbol-pg-res-v4',pc:'calc-futbol-pc-res-v4',pgk:'calc-futbol-pgk-v4',pck:'calc-futbol-pck-v4',r7a:'calc-futbol-r7a-res-v4',r7b:'calc-futbol-r7b-res-v4',rp5:'calc-futbol-rp5-v4',r5:'calc-futbol-r5-res-v4',rp6:'calc-futbol-rp6-v4',rp7:'calc-futbol-rp7-v4',r6n:'calc-futbol-r6n-res-v4',r6s:'calc-futbol-r6s-res-v4',tp:'calc-futbol-tp-v4',pd:KEY,sd:KEYSD,f1:KEYF1,f2:KEYF2,s1:'calc-futbol-s1-res-v4',s2:'calc-futbol-s2-res-v4',s3:'calc-futbol-s3-res-v4',s4:'calc-futbol-s4-res-v4',s5:'calc-futbol-s5-res-v4',po:KEYPO,fp:KEYFP,sp:KEYSP,sr:KEYSR};
 const ok=r=>!!r&&r.h!==''&&r.a!==''&&r.h!=null&&r.a!=null;
 const $=s=>document.querySelector(s);
 let ELO={}, CUR=0, HIST=[], VIEW=0, LG='pd', DC={}, PFQ=[], POOL=JSON.parse(JSON.stringify(T3P));
@@ -1507,13 +1556,13 @@ function pastCtx(n,l){
     if(Object.keys(DC).length>5)DC={}; DC[k]=c; return c;
   }
   const h=HIST[n]&&HIST[n][l];
-  const teams=h?h.teams:(HIST[n]&&isRG(l)?[]:LDEF[l]), seed=h?h.seed:LSEED[l];
+  const teams=h?h.teams:(HIST[n]&&(isRG(l)||l==='pg'||l==='pc')?[]:LDEF[l]), seed=h?h.seed:LSEED[l];
   if(!teams.length){const c={teams:[],seed,cal:{},jn:0,res:{}};DC[k]=c;return c;}
   const cal=calFor(teams,seed), jn=jnOf(teams);
   const c={teams,seed,cal,jn,res:h&&h.code?dec(h.code,cal,jn):{}};
   if(Object.keys(DC).length>5)DC={}; DC[k]=c; return c;
 }
-const ctxN=(n,l)=>n===CUR?curCtx(l):pastCtx(n,l);
+const ctxN=(n,l)=>l==='pt'?ptCtx(n):n===CUR?curCtx(l):pastCtx(n,l);
 let RES={},JORN={},JN=38,T=[],NX=0;
 function applyCtx(){const x=ctxN(VIEW,LG);LGX=LG;NX=VIEW;RES=x.res;JORN=x.cal;JN=x.jn;T=x.teams.map(id=>TM[id]);}
 function withCtx(n,l,fn){const s=[RES,JORN,JN,T,LGX,NX];const x=ctxN(n,l);LGX=l;NX=n;RES=x.res;JORN=x.cal;JN=x.jn;T=x.teams.map(id=>TM[id]);try{return fn();}finally{[RES,JORN,JN,T,LGX,NX]=s;}}
@@ -1531,6 +1580,8 @@ const POSCOL=p=>{
   const n=T.length, rel=LGC[LGX].rel;
   if(isPO(LGX))return '#bdbdbd';
   if(p>n-rel)return '#e0483e';
+  if(LGX==='pt')return p===1?'#a3d936':'#bdbdbd';
+  if(LGX==='pg'||LGX==='pc')return p<=8?'#3d86d8':'#bdbdbd';
   if(LGX==='pd')return p===1?'#a3d936':p<=5?'#4ccb2e':p<=7?'#2fd69b':p===8?'#3d86d8':'#bdbdbd';
   if(LGX==='f1'||LGX==='f2')return p===1?'#a3d936':p<=5?'#3d86d8':'#bdbdbd';
   if(isSG(LGX))return p===1?'#a3d936':p<=5?'#3d86d8':p===n-rel?'#f3a6a0':'#bdbdbd';
@@ -1703,9 +1754,11 @@ const PO_PH={
   sr:[['Eliminatoria',[['sf1',1,2,1],['sf2',1,2,2]],1]],
   rp6:[['Semifinal',[['sf1',1,2,1],['sf2',1,2,2]],1],['Final',[['f',3,4,1]],3]],
   rp5:[['Semifinal',[['sf1',1,2,1],['sf2',1,2,2]],1],['Final',[['f',3,4,1]],3]],
+  pgk:[['Cuartos de final',[1,2,3,4].map(k=>['qf'+k,1,0,k]),1],['Semifinal',[['sf1',2,3,1],['sf2',2,3,2]],2],['Final',[['f',4,0,1]],4]],
   rp7:[['Eliminatoria',[['a1',1,2,1],['a2',1,2,2]],1],['Semifinal',[['sf1',3,4,1],['sf2',3,4,2]],3],['Final',[['f',5,6,1]],5]],
   tp:[['1ª eliminatoria',Array.from({length:36},(_,k)=>['a'+(k+1),1,2,k+1]),1],['2ª eliminatoria',Array.from({length:18},(_,k)=>['b'+(k+1),3,4,k+1]),3],['Final',Array.from({length:9},(_,k)=>['c'+(k+1),5,6,k+1]),5]]
 };
+PO_PH.pck=PO_PH.pgk; PO_PH.pcc=[['Final',[['f',1,0,1]],1]];
 function renderMatchesPO(){
   $('#simM').style.display='none';
   $('#v-partidos').classList.add('po');
@@ -1726,7 +1779,7 @@ function renderMatchesPO(){
         else if(t.bc)pen=`<div class="tpen">Empate: pasa ${MN(t.w)} (mejor clasificado)</div>`;
       }
       html+=`<div class="tsum"><span class="a ${wa}">${MN(m1.h)}</span><span class="sc">${sc}</span><span class="b ${wb}">${MN(m1.a)}</span></div>${pen}`;
-      html+=mrow(m1,RN[j1])+(m2?mrow(m2,RN[j2]):'');
+      html+=mrow(m1,m2?'Primer partido':'Partido único')+(m2?mrow(m2,'Segundo partido'):'');
     });
     html+='</div>';
   });
@@ -1736,6 +1789,8 @@ function renderMatchesPO(){
   $('#jNav').value=poPh;
 }
 function renderMatches(){
+  $('#v-partidos').classList.toggle('pt',LG==='pt');
+  if(LG==='pt'){$('#v-partidos').classList.remove('po');$('#matches').innerHTML='<div class="empty" style="padding:26px 16px">La Tabla Anual no tiene partidos propios: suma los puntos de la fase de liga del Apertura y del Clausura. Mírala en Clasificación.</div>';$('#jh').textContent='Tabla Anual';return;}
   if(isPO(LG)){renderMatchesPO();return;}
   $('#simM').style.display=''; $('#v-partidos').classList.remove('po'); $('#clearJ').textContent='Borrar resultados de la jornada';
   let html='';
@@ -1951,13 +2006,13 @@ document.querySelectorAll('.step button[data-k]').forEach(b=>b.onclick=()=>{
 });
 $('#rndBtn').onclick=()=>{if(editM){draft=simScore(editM.h,editM.a);paintDraft();}};
 $('#okBtn').onclick=()=>{
-  if(editId){const id=editId, fsig=()=>JSON.stringify([curCtx(editL).cal[3],curCtx(editL).cal[4]]), sig=isPO(editL)?fsig():'';
+  if(editId){const id=editId, fsig=()=>JSON.stringify([curCtx(editL).cal[3],curCtx(editL).cal[4]]), own=isKO(editL)||editL==='pcc'||editL==='rp7'||editL==='tp', sig=isPO(editL)&&!own?fsig():'';
     editX.res[id]={h:String(draft.h),a:String(draft.a)};
-    if(isPO(editL)&&fsig()!==sig){const c=CS[editL];Object.keys(c.res).filter(k=>+k[0]>=3).forEach(k=>delete c.res[k]);Object.keys(c.pen).filter(k=>k[0]==='f').forEach(k=>delete c.pen[k]);}
+    if(isPO(editL)&&!own&&fsig()!==sig){const c=CS[editL];Object.keys(c.res).filter(k=>+k[0]>=3).forEach(k=>delete c.res[k]);Object.keys(c.pen).filter(k=>k[0]==='f').forEach(k=>delete c.pen[k]);}
     saveL(editL);afterChange(id);}
   closeSheet();
 };
-$('#delBtn').onclick=()=>{if(editId){const id=editId;delete editX.res[id];if(isPO(editL)){const [j,k]=id.split('-'),nf=PO_SPEC[editL].nf;delete CS[editL].pen[editL==='rp7'?(+j<=2?'a'+k:+j<=4?'sf'+k:'f'):editL==='tp'?(+j<=2?'a':+j<=4?'b':'c')+k:+j<=2?'sf'+k:(nf>1?'f'+k:'f')];curCtx(editL);}saveL(editL);afterChange(id);}closeSheet();};
+$('#delBtn').onclick=()=>{if(editId){const id=editId;delete editX.res[id];if(isPO(editL)){const [j,k]=id.split('-'),nf=PO_SPEC[editL].nf;delete CS[editL].pen[editL==='pcc'?'f':isKO(editL)?(+j===1?'qf'+k:+j<=3?'sf'+k:'f'):editL==='rp7'?(+j<=2?'a'+k:+j<=4?'sf'+k:'f'):editL==='tp'?(+j<=2?'a':+j<=4?'b':'c')+k:+j<=2?'sf'+k:(nf>1?'f'+k:'f')];curCtx(editL);}saveL(editL);afterChange(id);}closeSheet();};
 $('#jNav').innerHTML=jOptions();
 $('#jNav').onchange=function(){
   curJ=+this.value;
@@ -1968,7 +2023,7 @@ $('#nextJ').onclick=()=>{if(curJ<JN){curJ++;renderMatches();}};
 $('#simJ').onclick=()=>{
   if(isPO(LG)){
     if(leftOf(LG)===0){Object.keys(CS[LG].res).forEach(k=>delete CS[LG].res[k]);CS[LG].pen={};}
-    for(let j=1;j<=4;j++){applyCtx();(JORN[j]||[]).filter(m=>!ok(RES[m.id])).forEach(m=>{const q=simScore(m.h,m.a);RES[m.id]={h:String(q.h),a:String(q.a)};});}
+    for(let j=1;j<=poJN(LG);j++){applyCtx();(JORN[j]||[]).filter(m=>!ok(RES[m.id])).forEach(m=>{const q=simScore(m.h,m.a);RES[m.id]={h:String(q.h),a:String(q.a)};});}
     save(); renderMatches(); checkDone(); return;
   }
   const all=JORN[curJ], empty=all.filter(m=>!ok(RES[m.id]));
@@ -2023,11 +2078,16 @@ const LOGO_T=LOGO_F.replace(/#e9483a/g,'#1f9d55').replace('PRIMERA','TERCERA');
 const LOGO_E=LOGO_F.replace(/#e9483a/g,'#2b2b2b').replace('>PRIMERA<','>LLIGA<').replace('>FEDERACIÓN<','>ELIT<');
 const LOGO_M=LOGO_F.replace(/#e9483a/g,'#c8102e').replace('>PRIMERA<','>1ª AUTON.<').replace('>FEDERACIÓN<','>MADRID<');
 const LOGO_R=LOGO_F.replace(/#e9483a/g,'#f29400').replace('>PRIMERA<','>LLIGA<').replace('>FEDERACIÓN<','>COMUNITAT<');
-const LOGOS={pd:LOGO,sd:LOGO_SD,po:LOGO_SD,f1:LOGO_F,f2:LOGO_F,fp:LOGO_F,s1:LOGO_S,s2:LOGO_S,s3:LOGO_S,s4:LOGO_S,s5:LOGO_S,sp:LOGO_S,sr:LOGO_S,tp:LOGO_T}; TG.forEach(l=>LOGOS[l]=LOGO_T); RG.forEach(l=>LOGOS[l]=LOGO_R); LOGOS.rp6=LOGO_R; LOGOS.r5=LOGO_E; LOGOS.rp5=LOGO_E; LOGOS.rp7=LOGO_M; LOGOS.r7a=LOGO_M; LOGOS.r7b=LOGO_M;
+// Logos POLLAGOLDA (anillo fino; Apertura: sol naciente · Clausura: luna · Copa de Campeones: copa · Tabla Anual: laurel)
+const LOGO_PG="<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><rect width=\"48\" height=\"48\" rx=\"10\" fill=\"#061533\"/><path d=\"M10 0h28a10 10 0 0 1 10 10v12C34 26 14 26 0 22V10A10 10 0 0 1 10 0z\" fill=\"#0d2a6b\" opacity=\".85\"/><rect x=\"1.6\" y=\"1.6\" width=\"44.8\" height=\"44.8\" rx=\"8.6\" fill=\"none\" stroke=\"#e9c46a\" stroke-opacity=\".55\" stroke-width=\".6\"/><circle cx=\"24\" cy=\"20.5\" r=\"13.4\" fill=\"none\" stroke=\"#e9c46a\" stroke-width=\".7\"/><circle cx=\"24\" cy=\"20.5\" r=\"12.1\" fill=\"none\" stroke=\"#e9c46a\" stroke-opacity=\".45\" stroke-width=\".4\"/><path d=\"M24 5.6l1.2 1.5-1.2 1.5-1.2-1.5z\" fill=\"#e9c46a\"/><path d=\"M24 32.4l1.2 1.5-1.2 1.5-1.2-1.5z\" fill=\"#e9c46a\"/><circle cx=\"10.6\" cy=\"20.5\" r=\".7\" fill=\"#e9c46a\"/><circle cx=\"37.4\" cy=\"20.5\" r=\".7\" fill=\"#e9c46a\"/><g fill=\"none\" stroke=\"#e9c46a\" stroke-width=\".9\" stroke-linecap=\"round\"><line x1=\"31.34\" y1=\"23.03\" x2=\"33.66\" y2=\"22.41\"/><line x1=\"29.82\" y1=\"20.11\" x2=\"31.66\" y2=\"18.57\"/><line x1=\"27.21\" y1=\"18.11\" x2=\"28.23\" y2=\"15.94\"/><line x1=\"24.00\" y1=\"17.40\" x2=\"24.00\" y2=\"15.00\"/><line x1=\"20.79\" y1=\"18.11\" x2=\"19.77\" y2=\"15.94\"/><line x1=\"18.18\" y1=\"20.11\" x2=\"16.34\" y2=\"18.57\"/><line x1=\"16.66\" y1=\"23.03\" x2=\"14.34\" y2=\"22.41\"/></g><path d=\"M17.6 25a6.4 6.4 0 0 1 12.8 0z\" fill=\"#e9c46a\"/><line x1=\"14\" y1=\"25.6\" x2=\"34\" y2=\"25.6\" stroke=\"#e9c46a\" stroke-width=\".8\" stroke-linecap=\"round\"/><text x=\"24\" y=\"42.6\" text-anchor=\"middle\" font-family=\"Montserrat,Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"4.3\" letter-spacing=\".9\" fill=\"#e9c46a\">APERTURA</text></svg>";
+const LOGO_PC="<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><rect width=\"48\" height=\"48\" rx=\"10\" fill=\"#0c0820\"/><path d=\"M10 0h28a10 10 0 0 1 10 10v12C34 26 14 26 0 22V10A10 10 0 0 1 10 0z\" fill=\"#2a1450\" opacity=\".85\"/><rect x=\"1.6\" y=\"1.6\" width=\"44.8\" height=\"44.8\" rx=\"8.6\" fill=\"none\" stroke=\"#d9dde6\" stroke-opacity=\".55\" stroke-width=\".6\"/><circle cx=\"24\" cy=\"20.5\" r=\"13.4\" fill=\"none\" stroke=\"#d9dde6\" stroke-width=\".7\"/><circle cx=\"24\" cy=\"20.5\" r=\"12.1\" fill=\"none\" stroke=\"#d9dde6\" stroke-opacity=\".45\" stroke-width=\".4\"/><path d=\"M24 5.6l1.2 1.5-1.2 1.5-1.2-1.5z\" fill=\"#d9dde6\"/><path d=\"M24 32.4l1.2 1.5-1.2 1.5-1.2-1.5z\" fill=\"#d9dde6\"/><circle cx=\"10.6\" cy=\"20.5\" r=\".7\" fill=\"#d9dde6\"/><circle cx=\"37.4\" cy=\"20.5\" r=\".7\" fill=\"#d9dde6\"/><path d=\"M27.6 13.8a7.6 7.6 0 1 0 0 13.4a6 6 0 1 1 0-13.4z\" fill=\"#d9dde6\"/><circle cx=\"29.4\" cy=\"17.6\" r=\".7\" fill=\"#d9dde6\"/><text x=\"24\" y=\"42.6\" text-anchor=\"middle\" font-family=\"Montserrat,Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"4.3\" letter-spacing=\".9\" fill=\"#d9dde6\">CLAUSURA</text></svg>";
+const LOGO_CC="<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><rect width=\"48\" height=\"48\" rx=\"10\" fill=\"#000000\"/><path d=\"M10 0h28a10 10 0 0 1 10 10v12C34 26 14 26 0 22V10A10 10 0 0 1 10 0z\" fill=\"#1b1b1f\" opacity=\".85\"/><rect x=\"1.6\" y=\"1.6\" width=\"44.8\" height=\"44.8\" rx=\"8.6\" fill=\"none\" stroke=\"#e9c46a\" stroke-opacity=\".55\" stroke-width=\".6\"/><circle cx=\"24\" cy=\"20.5\" r=\"13.4\" fill=\"none\" stroke=\"#e9c46a\" stroke-width=\".7\"/><circle cx=\"24\" cy=\"20.5\" r=\"12.1\" fill=\"none\" stroke=\"#e9c46a\" stroke-opacity=\".45\" stroke-width=\".4\"/><path d=\"M24 5.6l1.2 1.5-1.2 1.5-1.2-1.5z\" fill=\"#e9c46a\"/><path d=\"M24 32.4l1.2 1.5-1.2 1.5-1.2-1.5z\" fill=\"#e9c46a\"/><circle cx=\"10.6\" cy=\"20.5\" r=\".7\" fill=\"#e9c46a\"/><circle cx=\"37.4\" cy=\"20.5\" r=\".7\" fill=\"#e9c46a\"/><g fill=\"none\" stroke=\"#e9c46a\" stroke-width=\".9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19.4 12.6h9.2v4.6a4.6 4.6 0 0 1-9.2 0z\"/><path d=\"M19.4 14h-2.4a2.4 2.4 0 0 0 2.7 3.4\"/><path d=\"M28.6 14h2.4a2.4 2.4 0 0 1-2.7 3.4\"/><path d=\"M24 21.8v3.4\"/><path d=\"M20.6 28.2h6.8l-.8-3h-5.2z\"/></g><path d=\"M24 14.2l.55 1.12 1.23.18-.89.87.21 1.23L24 17.02l-1.1.58.21-1.23-.89-.87 1.23-.18z\" fill=\"#e9c46a\"/><text x=\"24\" y=\"42.6\" text-anchor=\"middle\" font-family=\"Montserrat,Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"4.3\" letter-spacing=\".9\" fill=\"#e9c46a\">CAMPEONES</text></svg>";
+const LOGO_TA="<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><rect width=\"48\" height=\"48\" rx=\"10\" fill=\"#042620\"/><path d=\"M10 0h28a10 10 0 0 1 10 10v12C34 26 14 26 0 22V10A10 10 0 0 1 10 0z\" fill=\"#0b4a3f\" opacity=\".85\"/><rect x=\"1.6\" y=\"1.6\" width=\"44.8\" height=\"44.8\" rx=\"8.6\" fill=\"none\" stroke=\"#e9c46a\" stroke-opacity=\".55\" stroke-width=\".6\"/><circle cx=\"24\" cy=\"20.5\" r=\"13.4\" fill=\"none\" stroke=\"#e9c46a\" stroke-width=\".7\"/><circle cx=\"24\" cy=\"20.5\" r=\"12.1\" fill=\"none\" stroke=\"#e9c46a\" stroke-opacity=\".45\" stroke-width=\".4\"/><path d=\"M24 5.6l1.2 1.5-1.2 1.5-1.2-1.5z\" fill=\"#e9c46a\"/><path d=\"M24 32.4l1.2 1.5-1.2 1.5-1.2-1.5z\" fill=\"#e9c46a\"/><circle cx=\"10.6\" cy=\"20.5\" r=\".7\" fill=\"#e9c46a\"/><circle cx=\"37.4\" cy=\"20.5\" r=\".7\" fill=\"#e9c46a\"/><path d=\"M22.5 29.2C16 28.5 13.5 22 14.8 14.5\" fill=\"none\" stroke=\"#e9c46a\" stroke-width=\".8\" stroke-linecap=\"round\"/><ellipse cx=\"20.29\" cy=\"27.50\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-191.3 20.29 27.50)\" fill=\"#e9c46a\"/><ellipse cx=\"19.40\" cy=\"29.52\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-121.3 19.40 29.52)\" fill=\"#e9c46a\"/><ellipse cx=\"17.67\" cy=\"25.47\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-163.3 17.67 25.47)\" fill=\"#e9c46a\"/><ellipse cx=\"15.95\" cy=\"26.83\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-93.3 15.95 26.83)\" fill=\"#e9c46a\"/><ellipse cx=\"16.13\" cy=\"22.40\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-141.6 16.13 22.40)\" fill=\"#e9c46a\"/><ellipse cx=\"14.02\" cy=\"23.03\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-71.6 14.02 23.03)\" fill=\"#e9c46a\"/><ellipse cx=\"15.57\" cy=\"18.41\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-125.6 15.57 18.41)\" fill=\"#e9c46a\"/><ellipse cx=\"13.37\" cy=\"18.44\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-55.6 13.37 18.44)\" fill=\"#e9c46a\"/><path d=\"M25.5 29.2C32 28.5 34.5 22 33.2 14.5\" fill=\"none\" stroke=\"#e9c46a\" stroke-width=\".8\" stroke-linecap=\"round\"/><ellipse cx=\"28.60\" cy=\"29.52\" rx=\"1.5\" ry=\".6\" transform=\"rotate(11.3 28.60 29.52)\" fill=\"#e9c46a\"/><ellipse cx=\"27.71\" cy=\"27.50\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-58.7 27.71 27.50)\" fill=\"#e9c46a\"/><ellipse cx=\"32.05\" cy=\"26.83\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-16.7 32.05 26.83)\" fill=\"#e9c46a\"/><ellipse cx=\"30.33\" cy=\"25.47\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-86.7 30.33 25.47)\" fill=\"#e9c46a\"/><ellipse cx=\"33.98\" cy=\"23.03\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-38.4 33.98 23.03)\" fill=\"#e9c46a\"/><ellipse cx=\"31.87\" cy=\"22.40\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-108.4 31.87 22.40)\" fill=\"#e9c46a\"/><ellipse cx=\"34.63\" cy=\"18.44\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-54.4 34.63 18.44)\" fill=\"#e9c46a\"/><ellipse cx=\"32.43\" cy=\"18.41\" rx=\"1.5\" ry=\".6\" transform=\"rotate(-124.4 32.43 18.41)\" fill=\"#e9c46a\"/><rect x=\"19.9\" y=\"23.5\" width=\"1.5\" height=\"3.5\" rx=\".5\" fill=\"#e9c46a\" opacity=\"0.55\"/><rect x=\"22.3\" y=\"21.5\" width=\"1.5\" height=\"5.5\" rx=\".5\" fill=\"#e9c46a\" opacity=\"0.70\"/><rect x=\"24.7\" y=\"19.5\" width=\"1.5\" height=\"7.5\" rx=\".5\" fill=\"#e9c46a\" opacity=\"0.85\"/><rect x=\"27.1\" y=\"17.5\" width=\"1.5\" height=\"9.5\" rx=\".5\" fill=\"#e9c46a\" opacity=\"1.00\"/><text x=\"24\" y=\"42.6\" text-anchor=\"middle\" font-family=\"Montserrat,Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"4.3\" letter-spacing=\".9\" fill=\"#e9c46a\">ANUAL</text></svg>";
+const LOGOS={pcc:LOGO_CC,pt:LOGO_TA,pg:LOGO_PG,pgk:LOGO_PG,pc:LOGO_PC,pck:LOGO_PC,pd:LOGO,sd:LOGO_SD,po:LOGO_SD,f1:LOGO_F,f2:LOGO_F,fp:LOGO_F,s1:LOGO_S,s2:LOGO_S,s3:LOGO_S,s4:LOGO_S,s5:LOGO_S,sp:LOGO_S,sr:LOGO_S,tp:LOGO_T}; TG.forEach(l=>LOGOS[l]=LOGO_T); RG.forEach(l=>LOGOS[l]=LOGO_R); LOGOS.rp6=LOGO_R; LOGOS.r5=LOGO_E; LOGOS.rp5=LOGO_E; LOGOS.rp7=LOGO_M; LOGOS.r7a=LOGO_M; LOGOS.r7b=LOGO_M;
 /* Competiciones personalizadas (nombre y logo) */
-const LKEY='calc-futbol-leagues-v4', FAMS=['pd','sd','f','s','t','e','r','m'];
-const FAMN={pd:'Primera División',sd:'Segunda División',f:'Primera Federación',s:'Segunda Federación',t:'Tercera Federación',e:'Lliga Elit',r:'Lliga Comunitat',m:'Primera Autonómica'};
-const FAML={pd:['pd'],sd:['sd','po'],f:['f1','f2','fp'],s:[...SG,'sp','sr'],t:[...TG,'tp'],e:['r5','rp5'],r:['r6n','r6s','rp6'],m:['r7a','r7b','rp7']};
+const LKEY='calc-futbol-leagues-v4', FAMS=['pd','sd','f','s','t','e','r','m','pg','pc','pcc','pt'];
+const FAMN={pd:'Primera División',sd:'Segunda División',f:'Primera Federación',s:'Segunda Federación',t:'Tercera Federación',e:'Lliga Elit',r:'Lliga Comunitat',m:'Primera Autonómica Madrid',pg:'POLLAGOLDA Apertura',pc:'POLLAGOLDA Clausura',pcc:'Copa de Campeones',pt:'Tabla Anual'};
+const FAML={pd:['pd'],sd:['sd','po'],f:['f1','f2','fp'],s:[...SG,'sp','sr'],t:[...TG,'tp'],e:['r5','rp5'],r:['r6n','r6s','rp6'],m:['r7a','r7b','rp7'],pg:['pg','pgk'],pc:['pc','pck'],pcc:['pcc'],pt:['pt']};
 const LGDEF={}; for(const l in LGC)LGDEF[l]={n:LGC[l].n,t:LGC[l].t}; const LOGODEF={...LOGOS};
 let LGO=(()=>{const o=rd(LKEY);return o&&typeof o==='object'?o:{};})();
 const famOf=l=>FAMS.find(f=>FAML[f].includes(l))||'pd';
@@ -2050,7 +2110,7 @@ function mkTrophy(c1,c2,rib,lab,tall,lid){
 }
 const TROF={pd:mkTrophy('#ffe08a','#c9952b','#1d2228','PRIMERA',1,1),sd:mkTrophy('#f1f3f5','#9aa3ad','#24a3a8','SEGUNDA',1,0),
   f:mkTrophy('#f1f3f5','#9aa3ad','#e9483a','1ª RFEF',0,1),e:mkTrophy('#f4c28a','#b9783a','#2b2b2b','ELIT',0,1),m:mkTrophy('#f4c28a','#b9783a','#c8102e','MADRID',0,0),s:mkTrophy('#f1f3f5','#9aa3ad','#2f6fd6','2ª RFEF',0,0),
-  t:mkTrophy('#f1f3f5','#9aa3ad','#1f9d55','3ª RFEF',0,0),r:mkTrophy('#f4c28a','#b9783a','#f29400','LLIGA',0,0)};
+  t:mkTrophy('#f1f3f5','#9aa3ad','#1f9d55','3ª RFEF',0,0),r:mkTrophy('#f4c28a','#b9783a','#f29400','LLIGA',0,0),pg:mkTrophy('#ffe08a','#c9952b','#003399','APERTURA',1,1),pc:mkTrophy('#f1f3f5','#9aa3ad','#003399','CLAUSURA',1,1),pcc:mkTrophy('#ffe08a','#c9952b','#7a1fa2','CAMPEONES',1,1),pt:mkTrophy('#f4c28a','#b9783a','#003399','ANUAL',0,1)};
 function trophySrc(f){const o=LGO[f]||{},b=(BASEP.leagues||{})[f]||{};return o.t||b.t||null;}
 function trophyOf(f){const src=trophySrc(f);return src?`<img src="${src}" alt="">`:TROF[f];}
 function applyLeagues(){
@@ -2293,7 +2353,7 @@ function renderTeamInfo(){
   const cells=pl.map(x=>{
     const r=x.X.res[x.m.id],h=+r.h,a=+r.a,home=x.m.h===tId,gf=home?h:a,gc=home?a:h;
     const c=gf>gc?'w':gf<gc?'l':'d', opp=TM[home?x.m.a:x.m.h].short;
-    const dt=isPO(x.e.l)?(x.j<=2?'SF':'F'):'J'+x.j;
+    const dt=x.e.l==='pcc'?'F':isKO(x.e.l)?(x.j===1?'CF':x.j<=3?'SF':'F'):isPO(x.e.l)?(x.j<=2?'SF':'F'):'J'+x.j;
     return `<div class="pf ${c}"><small title="${opp}">${crest(home?x.m.a:x.m.h)}<span class="pl">${LOGOS[x.e.l]||''}</span></small><div class="sc2">${home?`<b>${h}</b>-${a}`:`${h}-<b>${a}</b>`}</div><div class="dt">${dt}</div></div>`;
   });
   while(cells.length<5)cells.push('<div class="pf"><small>&nbsp;</small><div class="sc2">-</div><div class="dt">&nbsp;</div></div>');
@@ -2364,6 +2424,8 @@ function renderTeamTable(){
   });
 }
 function champOf(n,l){
+  if(l==='pt'){ if(n===CUR&&(leftOf('pg')>0||leftOf('pc')>0))return null; const r=withCtx(n,'pt',()=>standings(JN,'all').rows); return r.length&&r[0].s.pj>0?r[0].t.id:null; }
+  if(isKO(l)||l==='pcc'){const B=ctxN(n,l).po;return B&&B.winner||null;}
   if(n<CUR){const h=HIST[n]&&HIST[n][l];return h?h.champ:null;}
   if(n===CUR&&leftOf(l)===0)return withCtx(CUR,l,()=>standings(JN,'all').rows[0].t.id);
   return null;
@@ -2416,10 +2478,10 @@ $('#t-tray').addEventListener('click',e=>{
 function renderTeamPal(){
   if(!tId)return;
   let h='';
-  for(const l of ['pd','sd','f','s','t','e','r','m']){
-    const ys=[];for(let n=CUR;n>=0;n--)if(l==='f'?(champOf(n,'f1')===tId||champOf(n,'f2')===tId):l==='s'?SG.some(g=>champOf(n,g)===tId):l==='t'?TG.some(g=>champOf(n,g)===tId):l==='r'?RGOF[6].some(g=>champOf(n,g)===tId):l==='e'?champOf(n,'r5')===tId:l==='m'?RGOF[7].some(g=>champOf(n,g)===tId):champOf(n,l)===tId)ys.push(n);
+  for(const l of ['pd','sd','f','s','t','e','r','m','pg','pc','pcc','pt']){
+    const ys=[];for(let n=CUR;n>=0;n--)if(l==='f'?(champOf(n,'f1')===tId||champOf(n,'f2')===tId):l==='s'?SG.some(g=>champOf(n,g)===tId):l==='t'?TG.some(g=>champOf(n,g)===tId):l==='r'?RGOF[6].some(g=>champOf(n,g)===tId):l==='e'?champOf(n,'r5')===tId:l==='m'?RGOF[7].some(g=>champOf(n,g)===tId):(l==='pg'||l==='pc')?champOf(n,l+'k')===tId:champOf(n,l)===tId)ys.push(n);
     if(!ys.length)continue;
-    h+=`<div class="pc"><div class="pal-h"><div class="pal-l">${l==='f'?LOGOS.f1:l==='s'?LOGOS.s1:l==='t'?LOGOS.t1:l==='r'?LOGOS.r6n:l==='e'?LOGOS.r5:l==='m'?LOGOS.r7a:LOGOS[l]}<span class="pal-b">${ys.length}</span></div><div class="pal-t">${l==='f'?LGC.f1.t:l==='s'?LGC.s1.t:l==='t'?LGC.t1.t:l==='r'?LGC.r6n.t:l==='e'?LGC.r5.t:l==='m'?LGC.r7a.t:LGC[l].n}</div></div>
+    h+=`<div class="pc"><div class="pal-h"><div class="pal-l">${l==='f'?LOGOS.f1:l==='s'?LOGOS.s1:l==='t'?LOGOS.t1:l==='r'?LOGOS.r6n:l==='e'?LOGOS.r5:l==='m'?LOGOS.r7a:LOGOS[l]}<span class="pal-b">${ys.length}</span></div><div class="pal-t">${l==='f'?LGC.f1.t:l==='s'?LGC.s1.t:l==='t'?LGC.t1.t:l==='r'?LGC.r6n.t:l==='e'?LGC.r5.t:l==='m'?LGC.r7a.t:LGC[l].t||LGC[l].n}</div></div>
       <div class="pal-g">${ys.map(n=>`<div class="pal-i"><span class="pal-tr">${trophyOf(l)}</span><span>${SL(n)}</span></div>`).join('')}</div></div>`;
   }
   $('#t-pal').innerHTML=h||'<div class="pc"><div class="empty" style="padding:26px 16px">Este equipo aún no tiene títulos</div></div>';
@@ -2519,7 +2581,10 @@ document.addEventListener('keydown',e=>{
 const flagOf=c=>String.fromCodePoint(...[...c].map(ch=>0x1F1E6+ch.charCodeAt(0)-65));
 const tagFlag=c=>String.fromCodePoint(0x1F3F4,...[...('gb'+c)].map(ch=>0xE0000+ch.charCodeAt(0)),0xE007F);
 // Solo los países que ya están creados. Para añadir otro: { code:'FR', n:'Francia', f:flagOf('FR') }
-const PAISES=[{code:'ES',n:'España',f:flagOf('ES')}];
+const PAISES=[{code:'ES',n:'España',f:flagOf('ES')},{code:'EU',n:'PZS',f:flagOf('EU')}];
+let CPAIS='ES', CSUB=null;
+// carpetas dentro de un país (cada una con su bandera y sus competiciones)
+const SUBS={EU:[{id:'PG',n:'POLLAGOLDA',f:flagOf('SC')}]};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const TROFEO='<span class="tro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 13v4"/><path d="M9 20h6"/><path d="M10 17h4"/></svg></span>';
 function renderCountries(){
@@ -2530,16 +2595,21 @@ function renderCountries(){
   list.forEach(c=>{
     const L=norm(c.n).charAt(0).toUpperCase();
     if(L!==last){if(last)html+='</div>';html+=`<div class="lc"><div class="lh">${L}</div>`;last=L;}
-    html+=`<div class="cr" data-c="${c.code}"><span class="flag">${c.f}</span><div class="ct"><b>${c.n}</b><small>${c.code==='ES'?COMPS.length+' competiciones':'Próximamente'}</small></div>${TROFEO}</div>`;
+    html+=`<div class="cr" data-c="${c.code}"><span class="flag">${c.f}</span><div class="ct"><b>${c.n}</b><small>${(n=>n?n+(n===1?' competición':' competiciones'):'Próximamente')(COMPS.filter(k=>(k.pais||'ES')===c.code).length)}</small></div>${TROFEO}</div>`;
   });
   $('#cList').innerHTML=html+'</div>';
 }
-const COMPS=[{id:'pd',n:'Primera División',sub:'20 Equipos',logo:LOGO},{id:'sd',n:'Segunda División',sub:'22 Equipos',logo:LOGO_SD},{id:'po',n:'Segunda - Play Offs Ascenso',sub:'4 Equipos',logo:LOGO_SD},{id:'f',n:'Primera Federación',sub:'2 Grupos',logo:LOGO_F},{id:'fp',n:'Primera Federación - Play Offs Ascenso',sub:'8 Equipos',logo:LOGO_F},{id:'s',n:'Segunda Federación',sub:'5 Grupos',logo:LOGO_S},{id:'sp',n:'Segunda Federación - Play Offs Ascenso',sub:'20 Equipos',logo:LOGO_S},{id:'sr',n:'Segunda Federación - Play Off Permanencia',sub:'4 Equipos',logo:LOGO_S},{id:'t',n:'Tercera Federación',sub:'18 Grupos',logo:LOGO_T},{id:'tp',n:'Tercera Federación - Play Offs Ascenso',sub:'72 Equipos',logo:LOGO_T},{id:'r5',n:'Lliga Elit',sub:'Cataluña · 16 Equipos',logo:LOGO_E},{id:'rp5',n:'Lliga Elit - Play Off Ascenso',sub:'4 Equipos',logo:LOGO_E},{id:'r',n:'Lliga Comunitat',sub:'C. Valenciana · 2 Grupos',logo:LOGO_R},{id:'rp6',n:'Lliga Comunitat - Play Off Ascenso',sub:'4 Equipos',logo:LOGO_R},{id:'m',n:'Primera Autonómica',sub:'Madrid · 2 Grupos',logo:LOGO_M},{id:'rp7',n:'Primera Autonómica - Play Off Ascenso',sub:'6 Equipos',logo:LOGO_M}];
+const COMPS=[{id:'pd',n:'Primera División',sub:'20 Equipos',logo:LOGO},{id:'sd',n:'Segunda División',sub:'22 Equipos',logo:LOGO_SD},{id:'po',n:'Segunda - Play Offs Ascenso',sub:'4 Equipos',logo:LOGO_SD},{id:'f',n:'Primera Federación',sub:'2 Grupos',logo:LOGO_F},{id:'fp',n:'Primera Federación - Play Offs Ascenso',sub:'8 Equipos',logo:LOGO_F},{id:'s',n:'Segunda Federación',sub:'5 Grupos',logo:LOGO_S},{id:'sp',n:'Segunda Federación - Play Offs Ascenso',sub:'20 Equipos',logo:LOGO_S},{id:'sr',n:'Segunda Federación - Play Off Permanencia',sub:'4 Equipos',logo:LOGO_S},{id:'t',n:'Tercera Federación',sub:'18 Grupos',logo:LOGO_T},{id:'tp',n:'Tercera Federación - Play Offs Ascenso',sub:'72 Equipos',logo:LOGO_T},{id:'r5',n:'Lliga Elit',sub:'Cataluña · 16 Equipos',logo:LOGO_E},{id:'rp5',n:'Lliga Elit - Play Off Ascenso',sub:'4 Equipos',logo:LOGO_E},{id:'r',n:'Lliga Comunitat',sub:'C. Valenciana · 2 Grupos',logo:LOGO_R},{id:'rp6',n:'Lliga Comunitat - Play Off Ascenso',sub:'4 Equipos',logo:LOGO_R},{id:'m',n:'Primera Autonómica Madrid',sub:'2 Grupos',logo:LOGO_M},{id:'rp7',n:'Primera Autonómica Madrid - Play Off Ascenso',sub:'6 Equipos',logo:LOGO_M},{id:'pg',n:'POLLAGOLDA Apertura',sub:'12 Equipos',logo:LOGO_PG,pais:'EU',car:'PG'},{id:'pc',n:'POLLAGOLDA Clausura',sub:'12 Equipos',logo:LOGO_PC,pais:'EU',car:'PG'},{id:'pcc',n:'Copa de Campeones',sub:'2 Equipos',logo:LOGO_CC,pais:'EU',car:'PG'},{id:'pt',n:'Tabla Anual',sub:'Clasificación general',logo:LOGO_TA,pais:'EU',car:'PG'}];
 function renderComps(){
   const q=norm($('#qK').value.trim());
-  const list=COMPS.map(c=>{const r=c.id==='f'?'f1':c.id==='s'?'s1':c.id==='t'?'t1':c.id==='r'?'r6n':c.id==='m'?'r7a':c.id;return {...c,n:(c.id==='f'||c.id==='s'||c.id==='t'||c.id==='r'||c.id==='m')?(LGC[r].t||LGC[r].n):LGC[r].n,logo:LOGOS[r]};}).filter(c=>norm(c.n).includes(q));
+  if(SUBS[CPAIS]&&!CSUB){
+    const fl=SUBS[CPAIS].filter(c=>norm(c.n).includes(q));
+    $('#kList').innerHTML=fl.length?`<div class="lc"><div class="lh">${PAISES.find(x=>x.code===CPAIS).n}</div>${fl.map(c=>{const n=COMPS.filter(k=>k.car===c.id).length;return `<div class="cr" data-sub="${c.id}"><span class="flag">${c.f}</span><div class="ct"><b>${c.n}</b><small>${n} ${n===1?'competición':'competiciones'}</small></div>${TROFEO}</div>`;}).join('')}</div>`:'<div class="noRes">No hay resultados con ese nombre</div>';
+    return;
+  }
+  const list=COMPS.filter(c=>(c.pais||'ES')===CPAIS&&(!CSUB||c.car===CSUB)).map(c=>{const r=c.id==='f'?'f1':c.id==='s'?'s1':c.id==='t'?'t1':c.id==='r'?'r6n':c.id==='m'?'r7a':c.id;return {...c,n:(c.id==='f'||c.id==='s'||c.id==='t'||c.id==='r'||c.id==='m'||c.id==='pg'||c.id==='pc')?(LGC[r].t||LGC[r].n):LGC[r].n,logo:LOGOS[r]};}).filter(c=>norm(c.n).includes(q));
   $('#kList').innerHTML=list.length
-    ?`<div class="lc"><div class="lh">España</div>${list.map(c=>`<div class="cr" data-k="${c.id}"><span class="clg">${c.logo}</span><div class="ct"><b>${c.n}</b><small>${c.sub}</small></div>${TROFEO}</div>`).join('')}</div>`
+    ?`<div class="lc"><div class="lh">${CSUB?SUBS[CPAIS].find(x=>x.id===CSUB).n:PAISES.find(x=>x.code===CPAIS).n}</div>${list.map(c=>`<div class="cr" data-k="${c.id}"><span class="clg">${c.logo}</span><div class="ct"><b>${c.n}</b><small>${c.sub}</small></div>${TROFEO}</div>`).join('')}</div>`
     :'<div class="noRes">No hay competiciones con ese nombre</div>';
 }
 let toastT=null;
@@ -2547,12 +2617,12 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');
 
 /* ---------- Temporadas: simular, avanzar, historial ---------- */
 const countOf=res=>{let n=0;for(const k in res)if(ok(res[k]))n++;return n;};
-const totOf=l=>{if(l==='rp6'||l==='rp5')return 6;if(l==='rp7')return 10;if(l==='tp')return 126;if(l==='po')return 6;if(l==='fp')return 12;if(l==='sp')return 30;if(l==='sr')return 4;const n=CS[l].teams.length;return n*(n-1);};
-const leftOf=l=>totOf(l)-countOf(CS[l].res);
+const totOf=l=>{if(l==='pt')return totOf('pg')+totOf('pc');if(l==='rp6'||l==='rp5')return 6;if(l==='rp7')return 10;if(isKO(l))return 9;if(l==='pcc')return 1;if(l==='tp')return 126;if(l==='po')return 6;if(l==='fp')return 12;if(l==='sp')return 30;if(l==='sr')return 4;const n=CS[l].teams.length;return n*(n-1);};
+const leftOf=l=>l==='pt'?leftOf('pg')+leftOf('pc'):totOf(l)-countOf(CS[l].res);
 const completeAll=()=>ALLC.every(l=>leftOf(l)===0);
 // No se avanza hasta cerrar todas las competiciones (hacen falta para ascensos y descensos)
 const pendingLeagues=()=>ALLC.map(l=>({n:LGC[l].n,left:leftOf(l)})).filter(x=>x.left>0);
-const poReady=l=>l.startsWith('rp')?RGOF[l.slice(2)].every(g=>leftOf(g)===0):l==='po'?leftOf('sd')===0:l==='fp'?(leftOf('f1')===0&&leftOf('f2')===0):l==='tp'?TG.every(g=>leftOf(g)===0):SG.every(g=>leftOf(g)===0);
+const poReady=l=>l==='pcc'?(leftOf('pgk')===0&&leftOf('pck')===0):isKO(l)?leftOf(l==='pgk'?'pg':'pc')===0:l.startsWith('rp')?RGOF[l.slice(2)].every(g=>leftOf(g)===0):l==='po'?leftOf('sd')===0:l==='fp'?(leftOf('f1')===0&&leftOf('f2')===0):l==='tp'?TG.every(g=>leftOf(g)===0):SG.every(g=>leftOf(g)===0);
 let wasComplete=completeAll();
 const nmT=id=>TM[id].name;
 function updateSeasonUi(){
@@ -2560,11 +2630,11 @@ function updateSeasonUi(){
   const l=SL(VIEW);
   document.querySelectorAll('.seasonLbl').forEach(e=>e.textContent=l);
 }
-function fillJ(){const o=jOptions();$('#jSel').innerHTML=o;$('#jNav').innerHTML=isPO(LGX)?(LGX==='rp7'?'<option value="1">Eliminatoria</option><option value="3">Semifinal</option><option value="5">Final</option>':LGX==='tp'?'<option value="1">1ª eliminatoria</option><option value="3">2ª eliminatoria</option><option value="5">Final</option>':LGX==='sr'?'<option value="1">Eliminatoria</option>':'<option value="1">Semifinal</option><option value="3">Final</option>'):o;$('#tSel').innerHTML=o;}
+function fillJ(){const o=jOptions();$('#jSel').innerHTML=o;$('#jNav').innerHTML=isPO(LGX)?(LGX==='pcc'?'<option value="1">Final</option>':isKO(LGX)?'<option value="1">Cuartos de final</option><option value="2">Semifinal</option><option value="4">Final</option>':LGX==='rp7'?'<option value="1">Eliminatoria</option><option value="3">Semifinal</option><option value="5">Final</option>':LGX==='tp'?'<option value="1">1ª eliminatoria</option><option value="3">2ª eliminatoria</option><option value="5">Final</option>':LGX==='sr'?'<option value="1">Eliminatoria</option>':'<option value="1">Semifinal</option><option value="3">Final</option>'):o;$('#tSel').innerHTML=o;}
 function updateLeagueUi(){
   $('#hName').textContent=LGC[LG].t||LGC[LG].n; $('#hLogo').innerHTML=LOGOS[LG]; $('#tLogo').innerHTML=LOGOS[LG];
-  $('#hName').parentElement.classList.toggle('long',LG==='po');
-  $('#hName').parentElement.classList.toggle('xlong',LG==='fp');
+  $('#hName').parentElement.classList.toggle('long',LG==='po'||LG==='pcc');
+  $('#hName').parentElement.classList.toggle('xlong',LG==='fp'||/^p[gc]k?$/.test(LG));
   $('#hName').parentElement.classList.toggle('xxlong',LG==='sp'||LG==='sr'||LG==='tp'||LG==='rp6'||LG==='rp5'||LG==='rp7');
   const gp=$('#groupPill'); gp.style.display=LGC[LG].g?'':'none'; gp.textContent=LGC[LG].g||'';
 }
@@ -2725,7 +2795,7 @@ function advanceSeason(){
     if(!best)break;
     gF[ov]=gF[ov].map(t=>t===best[1]?best[2]:t); gF[un]=gF[un].map(t=>t===best[2]?best[1]:t);
   }
-  const NT={pd:newPD,sd:newSD,f1:gF[0],f2:gF[1]}; SG.forEach((l,i)=>NT[l]=gS[i]); TG.forEach(l=>NT[l]=newT[l]); RG.forEach(l=>NT[l]=newR[l]);
+  const NT={pg:CS.pg.teams.slice(),pc:CS.pc.teams.slice(),pd:newPD,sd:newSD,f1:gF[0],f2:gF[1]}; SG.forEach((l,i)=>NT[l]=gS[i]); TG.forEach(l=>NT[l]=newT[l]); RG.forEach(l=>NT[l]=newR[l]);
   const moveG=[];
   ['f1','f2',...SG].forEach(l=>{const nt=l==='f1'?gF[0]:l==='f2'?gF[1]:gS[SG.indexOf(l)];nt.forEach(t=>{const o=oldGr[t];if(o&&o!==l&&isSG(o)===isSG(l))moveG.push(`${nmT(t)}: ${LGC[o].g||'Grupo '+(SG.indexOf(o)+1)} → ${LGC[l].g||'Grupo '+(SG.indexOf(l)+1)}`);});});
   CS={}; LGS.forEach(l=>CS[l]={teams:NT[l],seed:rseed(),res:{}}); POK.forEach(k=>CS[k]={res:{},pen:{}});
@@ -2767,7 +2837,7 @@ function checkDone(){
   const c=completeAll();
   if(c&&!wasComplete&&!ro()){
     const ch=l=>withCtx(CUR,l,()=>standings(JN,'all').rows[0].t.name);
-    openS('ask',`Temporada ${SL(CUR)} terminada`,`Campeón de Primera: ${ch('pd')}<br>Campeón de Segunda: ${ch('sd')}<br>Campeón de Primera Federación: ${ch('f1')} (G1) y ${ch('f2')} (G2)<br>Ascenso a Primera por play offs: ${nmT(curCtx('po').po.winner)}<br>Ascenso a Segunda por play offs: ${curCtx('fp').po.winners.map(nmT).join(' y ')}<br>Campeones de Segunda Federación: ${SG.map(g=>ch(g)).join(', ')}<br><br>¿Quieres jugar la ${SL(CUR+1)}? Se harán los ascensos y descensos.`,`Jugar ${SL(CUR+1)}`);
+    openS('ask',`Temporada ${SL(CUR)} terminada`,`Campeón de Primera: ${ch('pd')}<br>Campeón de Segunda: ${ch('sd')}<br>Campeón de Primera Federación: ${ch('f1')} (G1) y ${ch('f2')} (G2)<br>Ascenso a Primera por play offs: ${nmT(curCtx('po').po.winner)}<br>Ascenso a Segunda por play offs: ${curCtx('fp').po.winners.map(nmT).join(' y ')}<br>Campeones de Segunda Federación: ${SG.map(g=>ch(g)).join(', ')}<br>Campeón POLLAGOLDA Apertura: ${nmT(curCtx('pgk').po.winner)}<br>Campeón POLLAGOLDA Clausura: ${nmT(curCtx('pck').po.winner)}<br>Copa de Campeones: ${nmT(curCtx('pcc').po.winner)}<br>Tabla Anual: ${nmT(champOf(CUR,'pt'))}<br><br>¿Quieres jugar la ${SL(CUR+1)}? Se harán los ascensos y descensos.`,`Jugar ${SL(CUR+1)}`);
   }
   wasComplete=c;
 }
@@ -2785,7 +2855,7 @@ function renderSeason(){
     const st=l=>leftOf(l)===0?'<span class="st ok">Completa</span>':(isPO(l)&&!poReady(l))?'<span class="st wait">Pendiente</span>':`<span class="st">${totOf(l)-leftOf(l)}/${totOf(l)}</span>`;
     const tot=ALLC.reduce((x,l)=>x+totOf(l),0), done=ALLC.reduce((x,l)=>x+totOf(l)-leftOf(l),0), pct=Math.floor(done/tot*100);
     h+=`<div class="sgl"><div class="t"><span>Partidos jugados</span><b>${pct}%</b></div><div class="pbar"><i style="width:${pct}%"></i></div></div>`;
-    const grp=[['pd',['pd'],LOGOS.pd,LGC.pd.n],['sd',['sd'],LOGOS.sd,LGC.sd.n],['f',['f1','f2'],LOGOS.f1,LGC.f1.t],['s',SG,LOGOS.s1,LGC.s1.t],['t',TG,LOGOS.t1,LGC.t1.t],['e',['r5'],LOGOS.r5,LGC.r5.t],['r',RGOF[6],LOGOS.r6n,LGC.r6n.t],['m',RGOF[7],LOGOS.r7a,LGC.r7a.t],['po',POK,TROFEO_PK,'Play offs']];
+    const grp=[['pd',['pd'],LOGOS.pd,LGC.pd.n],['sd',['sd'],LOGOS.sd,LGC.sd.n],['f',['f1','f2'],LOGOS.f1,LGC.f1.t],['s',SG,LOGOS.s1,LGC.s1.t],['t',TG,LOGOS.t1,LGC.t1.t],['e',['r5'],LOGOS.r5,LGC.r5.t],['r',RGOF[6],LOGOS.r6n,LGC.r6n.t],['m',RGOF[7],LOGOS.r7a,LGC.r7a.t],['pg',['pg','pgk'],LOGOS.pg,LGC.pg.t],['pc',['pc','pck'],LOGOS.pc,LGC.pc.t],['pcc',['pcc'],LOGOS.pcc,LGC.pcc.n],['po',POK.filter(l=>!isKO(l)&&l!=='pcc'),TROFEO_PK,'Play offs']];
     for(const [k,ls,lg,nm] of grp){
       const T=ls.reduce((x,l)=>x+totOf(l),0), D=ls.reduce((x,l)=>x+totOf(l)-leftOf(l),0), multi=ls.length>1, open=multi&&sExp===k;
       const stt=D===T?'<span class="st ok">Completa</span>':k==='po'?`<span class="st${ls.some(poReady)?'':' wait'}">${ls.filter(l=>leftOf(l)===0).length}/${ls.length} listos</span>`:`<span class="st">${D}/${T}</span>`;
@@ -2910,7 +2980,7 @@ function renderMenu(){
     <button class="btn lite" data-arm="pkreset">Restablecer equipos</button></div></div>${dbInfo()}`;
 }
 function dbInfo(){
-  let lg=0; for(const l of LGS)lg+=CS[l].teams.length;
+  const lgS=new Set(); for(const l of LGS)CS[l].teams.forEach(t=>lgS.add(t)); const lg=lgS.size;
   let pool=0; for(let g=1;g<=18;g++)pool+=(POOL[g]||[]).length; const tot=lg+pool;
   return `<div class="dbi"><b>${tot.toLocaleString('es')}</b> equipos en la base de datos<br><span>${lg} en competición · ${pool} en bolsas regionales</span></div>`;
 }
@@ -2998,18 +3068,20 @@ function nav(to,dir){
 }
 $('#cList').addEventListener('click',e=>{
   const r=e.target.closest('.cr'); if(!r)return;
-  if(r.dataset.c==='ES'){nav('comp',1);}
-  else toast('Por ahora solo está disponible España');
+  if(COMPS.some(k=>(k.pais||'ES')===r.dataset.c)){CPAIS=r.dataset.c;CSUB=null;$('#qK').value='';renderComps();nav('comp',1);}
+  else toast('Por ahora no hay competiciones en este país');
 });
 function pickGroup(then,kind){
-  kind=kind||(isTG(LG)?'t':isSG(LG)?'s':isRG(LG)?'rg:'+RGCOM[LG]:'f');
-  const o=kind.startsWith('rg:')?RGOF[kind.slice(3)].map(g=>[LGC[g].g||LGC[g].n,LOGOS[g],g]):kind==='t'?TG.map((g,i)=>['Grupo '+(i+1)+' · '+LGC[g].r,LOGOS[g],g]):kind==='s'?SG.map((g,i)=>['Grupo '+(i+1),LOGOS[g],g]):[['Grupo 1',LOGOS.f1,'f1'],['Grupo 2',LOGOS.f2,'f2']];
-  openPicker('Selecciona grupo',o,Math.max(0,o.findIndex(x=>x[2]===LG)),(i,x)=>then(x[2]));
+  kind=kind||(/^p[gc]k?$/.test(LG)?'k:'+LG.slice(0,2):isTG(LG)?'t':isSG(LG)?'s':isRG(LG)?'rg:'+RGCOM[LG]:'f');
+  const o=kind.startsWith('k:')?[['Fase de liga',LOGOS[kind.slice(2)],kind.slice(2)],['Fase eliminatoria',LOGOS[kind.slice(2)+'k'],kind.slice(2)+'k']]:kind.startsWith('rg:')?RGOF[kind.slice(3)].map(g=>[LGC[g].g||LGC[g].n,LOGOS[g],g]):kind==='t'?TG.map((g,i)=>['Grupo '+(i+1)+' · '+LGC[g].r,LOGOS[g],g]):kind==='s'?SG.map((g,i)=>['Grupo '+(i+1),LOGOS[g],g]):[['Grupo 1',LOGOS.f1,'f1'],['Grupo 2',LOGOS.f2,'f2']];
+  openPicker(kind.startsWith('k:')?'Selecciona fase':'Selecciona grupo',o,Math.max(0,o.findIndex(x=>x[2]===LG)),(i,x)=>then(x[2]));
 }
 $('#kList').addEventListener('click',e=>{
   const r=e.target.closest('.cr'); if(!r)return;
+  if(r.dataset.sub){CSUB=r.dataset.sub;$('#qK').value='';renderComps();window.scrollTo(0,0);hPush();return;}
   if(['f','s','t','r','m'].includes(r.dataset.k)){const k=r.dataset.k;pickGroup(g=>{setLeague(g);nav('league',1);},k==='r'?'rg:6':k==='m'?'rg:7':k);return;}
   setLeague(r.dataset.k);nav('league',1);
+  if(r.dataset.k==='pt')mainPager.show(1,true);
 });
 $('#groupPill').onclick=()=>pickGroup(g=>setLeague(g));
 $('#kBack').onclick=goBack;
@@ -3022,7 +3094,7 @@ renderCountries(); renderComps();
 /* ---------- Navegación: botón/gesto atrás del móvil ---------- */
 let hSkip=false, HP=0;
 function setHash(n){try{history.replaceState(history.state,'','#'+n);}catch(e){}}
-function uiDepth(){return ({explore:0,comp:1,league:2}[curSc]||0)+(tvOpen?1+tStack.length:0)+(mvS?1:0)+($('#mv2').classList.contains('open')?1:0);}
+function uiDepth(){return ({explore:0,comp:1,league:2}[curSc]||0)+((curSc==='comp'||curSc==='league')&&CSUB?1:0)+(tvOpen?1+tStack.length:0)+(mvS?1:0)+($('#mv2').classList.contains('open')?1:0);}
 function hPush(){try{history.pushState({app:1,lvl:uiDepth()},'');HP++;}catch(e){}}
 function hReset(){HP=0;try{history.replaceState({app:1,lvl:uiDepth()},'');}catch(e){}}
 function doBack(){
@@ -3030,6 +3102,7 @@ function doBack(){
   if(mvS){closeMatch();return true;}
   if(tvOpen){backTeam();return true;}
   if(curSc==='league'){nav('comp',-1);return true;}
+  if(curSc==='comp'&&CSUB){CSUB=null;$('#qK').value='';renderComps();return true;}
   if(curSc==='comp'){nav('explore',-1);return true;}
   return false;
 }

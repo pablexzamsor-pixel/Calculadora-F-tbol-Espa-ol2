@@ -405,9 +405,8 @@ body.tabbing{overflow-x:hidden}
 .cln2{font-size:12px;color:#7b808a;padding:10px 14px}
 .clx{display:block;margin:22px auto;background:none;border:0;color:var(--red);font:inherit;cursor:pointer}
 .actions{display:none!important}
-.hcr::after{display:none}
-#tName::after{display:none!important}
-#tCr,#tName,#tElo{pointer-events:none}
+#tElo{pointer-events:none}
+.edr .ee{display:none}
 #mv #mvSim{display:none}
 #mv #mvRs{pointer-events:none}
 .cldia{font-size:12px;color:#7b808a;padding:2px 14px 8px}
@@ -1750,7 +1749,7 @@ function paintTe(){
   $('#teH').textContent=teD.img?'Escudo propio':'Escudo generado';
 }
 function openTe(focus){
-  if(!tId||!edOn)return;
+  if(!tId)return;
   teD={name:TM[tId].name,short:TM[tId].short,img:CRESTO[tId]||BASEC[tId]||null};
   paintTe(); $('#ovT').classList.add('open');
   if(focus==='n')setTimeout(()=>{const i=$('#teN');i.focus();i.select();},280);
@@ -1774,7 +1773,7 @@ $('#teOk').onclick=()=>{
   if(n===NAMES[id][0]&&sh===NAMES[id][1])delete NAMEO[id]; else NAMEO[id]=[n,sh];
   if(teD.img&&teD.img!==BASEC[id])CRESTO[id]=teD.img; else delete CRESTO[id];
   if(!saveCust())toast('No cabe: prueba con una imagen más pequeña');
-  applyNames(); closeTe(); refreshAll(); renderTeamAll();
+  applyNames(); closeTe(); refreshAll(); if(tvOpen)renderTeamAll(); if(curSc==='club')renderClub();
 };
 /* editar competición */
 let leD=null;
@@ -3332,7 +3331,7 @@ const ARM={
   pkreset:['Restablecer equipos',()=>{NAMEO={};CRESTO={};ELO={};PKN='';saveCust();saveE();savePk();applyNames();refreshAll();if(tvOpen)renderTeamAll();renderMenu();toast('Equipos restablecidos');}],
   elo:['Restablecer todos los Elo',()=>{ELO={};EADJ={};saveE();saveEJ();EV++;ELC=null;if(tvOpen)renderTeamAll();toast('Elo restablecidos');}],
   all:['Empezar de cero desde '+SL(0),resetAll],
-  newg:['Nueva partida',()=>{ST.removeItem(CLKEY);ST.removeItem(MFKEY);MISF.forEach(f=>{delete FIL[f.id];});MISF=[];clbArm=false;CLB_STEP=0;resetAll();goHome();}],
+  newg:['Nueva partida',()=>{ST.removeItem(CLKEY);ST.removeItem(MFKEY);MISF.forEach(f=>{delete FIL[f.id];});MISF=[];clbArm=false;CLB_STEP=0;resetAll();irAClub();}],
   save:['Guardar partida',()=>{toast(saveGame()?'Partida guardada':noSpaceMsg());renderSeason();}],
   load:['Cargar partida',()=>{if(!loadGame())toast('No se pudo cargar');}]
 };
@@ -3469,7 +3468,7 @@ $('#svOv').addEventListener('click',e=>{
   $('#svOv').classList.remove('open'); openMenu();
 });
 $('#mmC').addEventListener('click',e=>{
-  if(e.target.closest('[data-go=cont]')){goHome();return;}
+  if(e.target.closest('[data-go=cont]')){irAClub();return;}
   if(e.target.closest('[data-go=edit]')){openEd();return;}
   const hasProg=()=>CUR>0||ALLC.some(l=>CS[l]&&CS[l].res&&Object.keys(CS[l].res).length);
   if(e.target.closest('[data-arm=newg]')&&(freshMenu?!hasProg():false)){ARM.newg[1]();return;}
@@ -4165,6 +4164,12 @@ $('#clubB').addEventListener('click',e=>{
   const m=e.target.closest('[data-id]'); if(m)openMatch(m.dataset.id,m.dataset.l,CUR);
 });
 $('#clubBack').onclick=goBack;
+function irAClub(){      // al entrar en la partida: Mi equipo
+  closeMenu(); if(tvOpen)closeTeam();
+  if(curSc!=='club'){SC[curSc].classList.add('hide'); SC.club.classList.remove('hide','inR','inL'); curSc='club';}
+  CLB_STEP=0; renderClub(); tabMark('club'); $('#mtBtn').classList.remove('on'); $('#homeBtn').removeAttribute('aria-current'); window.scrollTo(0,0); hReset();
+}
+{const conMenu=$('#mm').classList.contains('open'); irAClub(); if(conMenu){openMenu();freshMenu=true;}}
 </script>
 <script>
 /* Almacenamiento: IndexedDB (cientos de MB) con copia en memoria; si no se puede, localStorage */

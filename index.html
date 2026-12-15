@@ -473,6 +473,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 .tsum .a{text-align:right}.tsum .b{text-align:left}
 .tsum .l{color:#8e968a;font-weight:400}.tsum .w{color:#1b1d21;font-weight:700}
 .tsum .sc{font-weight:700;color:#1b1d21;min-width:56px;text-align:center}
+.pn{font-size:.58em;font-weight:400;letter-spacing:0;margin:0 .35em;vertical-align:.12em;white-space:nowrap}
 .tpen{background:#dcebd8;text-align:center;font-size:12px;color:#6c7a68;padding:0 16px 8px}
 .tpend{padding:16px;text-align:center;color:#9aa0a8;font-size:15px}
 #t-matches .m{min-height:66px}
@@ -1265,10 +1266,11 @@ function copaBuild(kind,seeds,res,pen,mut){
   E.teams=seeds.slice();
   const sg=pen._sg||(pen._sg={});
   const pens=(key,a,b)=>{if(pen[key]!==a&&pen[key]!==b){if(mut)pen[key]=Math.random()<1/(1+Math.exp(-(elo(a)-elo(b))/1200))?a:b;else pen[key]=undefined;}return pen[key]||a;};
+  const pps=(key,A,B,w)=>{const q=rng(hashS(kind+key+A+B)),lo=2+Math.floor(q()*3),hi=Math.min(5,lo+1+(q()<.3?1:0));return w===A?[hi,lo]:[lo,hi];};   // tanda de penaltis: resultado de [A,B]
   const one=(key,j,k,A,B)=>{E.cal[j][k-1]={id:j+'-'+k,h:A,a:B};const r=res[j+'-'+k];if(!ok(r))return null;
-    const ga=+r.h,gb=+r.a,p=ga===gb,w=p?pens(key,A,B):ga>gb?A:B,t={key,a:A,b:B,ga,gb,w,pen:p,bc:false};E.ties.push(t);return t;};
+    const ga=+r.h,gb=+r.a,p=ga===gb,w=p?pens(key,A,B):ga>gb?A:B,t={key,a:A,b:B,ga,gb,w,pen:p,bc:false,did:j+'-'+k};if(p)t.pp=pps(key,A,B,w);E.ties.push(t);return t;};
   const two=(key,k,A,B)=>{E.cal[6][k-1]={id:'6-'+k,h:A,a:B};E.cal[7][k-1]={id:'7-'+k,h:B,a:A};const r1=res['6-'+k],r2=res['7-'+k];if(!ok(r1)||!ok(r2))return null;
-    const ga=(+r1.h)+(+r2.a),gb=(+r1.a)+(+r2.h),p=ga===gb,w=p?pens(key,A,B):ga>gb?A:B,t={key,a:A,b:B,ga,gb,w,pen:p,bc:false};E.ties.push(t);return t;};
+    const ga=(+r1.h)+(+r2.a),gb=(+r1.a)+(+r2.h),p=ga===gb,w=p?pens(key,A,B):ga>gb?A:B,t={key,a:A,b:B,ga,gb,w,pen:p,bc:false,did:'7-'+k};if(p)t.pp=pps(key,A,B,w).slice().reverse();E.ties.push(t);return t;};
   const gate=(L,jMax,W)=>{const g=JSON.stringify(W); if(mut&&sg[L]!==g){Object.keys(res).forEach(k=>{if(+k.split('-')[0]>jMax)delete res[k];});Object.keys(pen).forEach(k=>{if(k[0]>L&&k[0]!=='_')delete pen[k];});sg[L]=g;}};
   const fin=(A,B,j,k)=>{const f=one('g1',j,k,A,B); if(f){E.winner=f.w;E.winners=[f.w];E.losers=[f.w===f.a?f.b:f.a];}};
   const next=(T,L,jMax)=>{if(T.some(t=>!t))return null;const W=T.map(t=>t.w);gate(L,jMax,W);return W;};
@@ -1279,13 +1281,16 @@ function copaBuild(kind,seeds,res,pen,mut){
   }
   const rk=id=>{const i=seeds.indexOf(id);return i>=112?-1:i;};     // los 4 de la Supercopa cuentan como los más fuertes
   const host=(A,B)=>rk(A)>=rk(B)?[A,B]:[B,A];                        // juega en casa el de menor categoría
-  const pairR=(W,tag)=>{const o=shuf(W,rng(hashS(kind+tag+W.join()))),out=[];for(let i=0;i<o.length;i+=2)out.push(host(o[i],o[i+1]));return out;};
+  const pairOpen=(W,tag)=>{const o=shuf(W,rng(hashS(kind+tag+W.join()))),out=[];for(let i=0;i<o.length;i+=2)out.push(host(o[i],o[i+1]));return out;};
+  // sorteo: los de menor categoría (la mitad más débil) se enfrentan a los de mayor categoría y juegan en casa
+  const pairR=(W,tag)=>{if(tag==='f')return pairOpen(W,tag);const q=rng(hashS(kind+tag+W.join())),o=W.slice().sort((a,b)=>rk(a)-rk(b)),h=o.length/2,up=shuf(o.slice(0,h),q),lo=shuf(o.slice(h),q);return up.map((u,i)=>[lo[i],u]);};
   const ent=seeds.slice(0,112), byes=seeds.slice(112), r1=rng(hashS(kind+'a'+seeds.join()));
   const up=shuf(ent.slice(0,56),r1), lo=shuf(ent.slice(56),r1);
   let T=up.map((u,i)=>one('a'+(i+1),1,i+1,lo[i],u)), W=next(T,'a',1); if(!W)return E;
   T=pairR(W,'b').map(([A,B],i)=>one('b'+(i+1),2,i+1,A,B)); W=next(T,'b',2); if(!W)return E;
-  const o=shuf(W,rng(hashS(kind+'c'+W.join()))), pc=[];
-  for(let i=0;i<4;i++)pc.push([o[i],byes[i]]); for(let i=4;i<o.length;i+=2)pc.push(host(o[i],o[i+1]));
+  const q3=rng(hashS(kind+'c'+W.join())), o=W.slice().sort((a,b)=>rk(b)-rk(a)), pc=[];   // los 4 grandes de la Supercopa se miden a los 4 más pequeños que quedan
+  shuf(byes,q3).forEach((bg,i)=>pc.push([o[i],bg]));
+  { const rest=o.slice(4).sort((a,b)=>rk(a)-rk(b)), h=rest.length/2, up=shuf(rest.slice(0,h),q3), lo=shuf(rest.slice(h),q3); up.forEach((u,i)=>pc.push([lo[i],u])); }
   T=pc.map(([A,B],i)=>one('c'+(i+1),3,i+1,A,B)); W=next(T,'c',3); if(!W)return E;
   T=pairR(W,'d').map(([A,B],i)=>one('d'+(i+1),4,i+1,A,B)); W=next(T,'d',4); if(!W)return E;
   T=pairR(W,'e').map(([A,B],i)=>one('e'+(i+1),5,i+1,A,B)); W=next(T,'e',5); if(!W)return E;
@@ -2220,7 +2225,7 @@ function updateRow(id){
   $('#jCnt').textContent=`${done} de ${JORN[curJ].length} resultados`;
   $('#simJ').textContent=done===JORN[curJ].length?'🎲 Volver a simular jornada':'🎲 Simular jornada';
 }
-let poPh=1;
+let poPh=1, poSel=null;
 const PO_PH={
   po:[['Semifinal',[['sf1',1,2,1],['sf2',1,2,2]],1],['Final',[['f',3,4,1]],3]],
   fp:[['Semifinal',[['sf1',1,2,1],['sf2',1,2,2],['sf3',1,2,3],['sf4',1,2,4]],1],['Final',[['f1',3,4,1],['f2',3,4,2]],3]],
@@ -2239,13 +2244,18 @@ PO_PH.kcr=[...[['a','Primera ronda',1,56],['b','Segunda ronda',2,28],['c','Dieci
 PO_PH.kci=[['Semifinal',[['sf1',1,0,1],['sf2',1,0,2]],1],['Final',[['f',2,0,1]],2]]; PO_PH.ksc=[['Final',[['f',1,0,1]],1]]; PO_SPEC.kci={semis:[],finals:[],nf:1,rk:i=>i}; PO_SPEC.ksc={semis:[],finals:[],nf:1,rk:i=>i};
 CUPS.forEach(c=>{PO_PH[c.f]=[['Cuartos de final',[1,2,3,4].map(k=>['qf'+k,1,2,k]),1],['Semifinal',[['sf1',3,4,1],['sf2',3,4,2]],3],['Final',[['f',5,0,1]],5]];PO_SPEC[c.f]={semis:[],finals:[],nf:1,rk:i=>i};});
 KOK.forEach(k=>{PO_PH[k]=isKOP(k)?PO_PH.fak:isK16(k)?PO_PH.liak:PO_PH.pgk;PO_SPEC[k]={semis:[],finals:[],nf:1,rk:i=>i};}); PZ.forEach(z=>{PO_PH[z.cc]=[['Final',[['f',1,0,1]],1]];PO_SPEC[z.cc]={semis:[],finals:[],nf:1,rk:i=>i};});
+function kcPhase(){      // ronda que se muestra en las copas: la elegida o, si no, por la que van
+  const P=PO_PH[LG]; if(poSel!=null)return P.find(q=>q[2]===poSel)||P[0];
+  const ex=P.filter(q=>(JORN[q[1][0][1]]||[]).length), und=q=>q[1].some(z=>{const m=(JORN[z[1]]||[])[z[3]-1];return m&&!ok(RES[m.id]);});
+  return ex.find(und)||ex[ex.length-1]||P[0];
+}
 function renderMatchesPO(){
   $('#simM').style.display='none';
   $('#v-partidos').classList.add('po');
   const B=ctxN(VIEW,LG).po, sem=JORN[1]||[];
   let html='';
   if(!sem.length){html=`<div class="phc"><div class="empty">${isXI(LG)?'Se jugará la próxima temporada: todavía no hay campeones de la temporada anterior':'Los partidos aparecerán cuando termine la liga'}</div></div>`;}
-  else PO_PH[LG].forEach(([title,ties,ph])=>{
+  else PO_PH[LG].filter(p=>!KCS(LG)||p[2]===kcPhase()[2]).forEach(([title,ties,ph])=>{
     html+=`<div class="phc" data-ph="${ph}"><div class="jh">${title}</div>`;
     ties.forEach(([key,j1,j2,n])=>{
       const m1=(JORN[j1]||[])[n-1], m2=(JORN[j2]||[])[n-1];
@@ -2268,7 +2278,7 @@ function renderMatchesPO(){
   $('#matches').innerHTML=html;
   $('#simJ').textContent=leftOf(LG)===0?'🎲 Volver a simular play offs':'🎲 Simular play offs';
   $('#clearJ').textContent='Borrar resultados de los play offs';
-  $('#jNav').value=poPh;
+  if(KCS(LG))$('#jNav').value=kcPhase()[2]; else $('#jNav').value=poPh;
 }
 function renderMatches(){
   $('#v-partidos').classList.toggle('pt',isTA(LG));
@@ -2371,7 +2381,7 @@ function renderMv(){
   const sd=(t)=>`<div class="sd"><button class="mvtm" data-team="${t}"><span class="ring"><i>${crest(t)}</i></span><span class="nm2">${TM[t].name}</span></button></div>`;
   $('#mv').classList.toggle('solo',!puedeEditar(mvS.id,mvS.l,n));
   $('#mv').classList.toggle('jugar',puedeEditar(mvS.id,mvS.l,n)&&!ok(ctxN(n,mvS.l).res[mvS.id]));
-  $('#mvX').innerHTML=sd(m.h)+`<div class="c"><button class="rs${done?' set':''}" id="mvRs" aria-label="Poner resultado">${done?`${+r.h}-${+r.a}`:'-'}</button><small>${done?'Finalizado':n===CUR?`<span style="white-space:nowrap;font-size:.9em">${whenTxt(l,m.id)}</span>`:'Sin jugar'}</small></div>`+sd(m.a);
+  $('#mvX').innerHTML=sd(m.h)+`<div class="c"><button class="rs${done?' set':''}" id="mvRs" aria-label="Poner resultado">${done?rsTxt(n,mvS.l,id,r):'-'}</button><small>${done?'Finalizado':n===CUR?`<span style="white-space:nowrap;font-size:.9em">${whenTxt(l,m.id)}</span>`:'Sin jugar'}</small></div>`+sd(m.a);
   document.querySelectorAll('.mvtabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===mvS.tab));
   const B=$('#mvB'); const k0=mvKey(n,l,j);
   if(mvS.tab==='tab'){
@@ -2508,6 +2518,7 @@ $('#delBtn').onclick=()=>{if(editId){const id=editId;delete editX.res[id];if(isP
 $('#jNav').innerHTML=jOptions();
 $('#jNav').onchange=function(){
   curJ=+this.value;
+  if(KCS(LG)){poSel=curJ;renderMatches();window.scrollTo(0,0);return;}
   if(isPO(LG)){poPh=curJ;const el=document.querySelector(`[data-ph="${curJ}"]`);if(el)window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+(window.scrollY||0)-80),behavior:'smooth'});return;}
   renderMatches();window.scrollTo(0,0);};
 $('#prevJ').onclick=()=>{if(curJ>1){curJ--;renderMatches();}};
@@ -2832,12 +2843,14 @@ function teamGamesIn(id,x){
   return out;
 }
 function teamGames(id){return teamGamesIn(id,{jn:JN,cal:JORN});}
+const penShow=(n,l,id)=>{if(!KCS(l))return null;try{const B=ctxN(n,l).po,t=B&&B.ties.find(q=>q.pen&&q.did===id);return t&&t.pp||null;}catch(e){return null;}};
+const rsTxt=(n,l,id,r)=>{const pp=penShow(n,l,id);return pp?`${+r.h}<span class="pn">(${pp[0]}-${pp[1]})</span>${+r.a}`:`${+r.h}-${+r.a}`;};
 function mrow(m,label,x,n,l){
   const res=x?x.res:RES; n=n==null?VIEW:n; l=l||LG;
   const r=res[m.id], done=ok(r);
   return `<div class="m${done?' done':''}"><span class="fin">FIN</span><div class="jl">${label}</div>
     <div class="hn" data-team="${m.h}">${MN(m.h)}${crest(m.h)}</div>
-    <button class="rs${done?' set':''}" data-id="${m.id}" data-l="${l}" data-n="${n}" aria-label="Resultado ${TM[m.h].short} contra ${TM[m.a].short}">${done?`${+r.h}-${+r.a}`:'-'}</button>
+    <button class="rs${done?' set':''}" data-id="${m.id}" data-l="${l}" data-n="${n}" aria-label="Resultado ${TM[m.h].short} contra ${TM[m.a].short}">${done?rsTxt(n,l,m.id,r):'-'}</button>
     <div class="an" data-team="${m.a}">${crest(m.a)}${MN(m.a)}</div></div>`;
 }
 const lab=j=>`${LGC[LG].n}. ${rn(LG,j)}`;
@@ -3153,7 +3166,7 @@ function updateLeagueUi(){
 }
 function refreshAll(){
   userSel=false; iUserSel=false; tS.userSel=false;
-  applyCtx(); curJ=ro()?1:firstOpen(); fillJ(); updateSeasonUi(); updateLeagueUi();
+  poSel=null; applyCtx(); curJ=ro()?1:firstOpen(); fillJ(); updateSeasonUi(); updateLeagueUi();
   mainPager.show(mainPager.cur,false);
   if(tvOpen)renderTeamAll();
 }
@@ -3791,7 +3804,7 @@ function renderDay(){
     return `<div class="dc"><div class="dct" data-lg="${l}" data-j="${ms[0].j}"><span class="fl">${lgFlag(l)}</span><span>${escH(nm)}</span></div>`+
       ms.slice(0,lim).map(x=>{const done=ok(x.r);return `<div class="dm" data-l="${l}" data-id="${x.id}">${x.tv?`<div class="dtv">${x.tv}</div>`:''}<div class="dr">
         <div class="n h${nmC(x.h)}">${escH(TM[x.h].short||TM[x.h].name)}</div><div class="c">${crest(x.h)}</div>
-        <div class="sc${done?'':' t'}">${done?`${x.r.h}<i>-</i>${x.r.a}<small>FIN</small>`:x.hr}</div>
+        <div class="sc${done?'':' t'}">${done?(KCS(l)&&penShow(CUR,l,x.id)?`${x.r.h}<span class="pn">(${penShow(CUR,l,x.id).join('-')})</span>${x.r.a}`:`${x.r.h}<i>-</i>${x.r.a}`)+'<small>FIN</small>':x.hr}</div>
         <div class="c">${crest(x.a)}</div><div class="n a${nmC(x.a)}">${escH(TM[x.a].short||TM[x.a].name)}</div></div></div>`;}).join('')+
       (ms.length>lim?`<button class="dmore" data-more="${l}">Ver los ${ms.length} partidos</button>`:'')+`</div>`;
   }).join('');
@@ -3949,7 +3962,7 @@ function partidosDe(id){
 function filaPartido(id,{k,x,r},conMes){
   const d=new Date(kD(k)), casa=x.h===id, riv=casa?x.a:x.h;
   let fin=`<b class="clh">${x.hr}</b>`;
-  if(ok(r)){const mio=+(casa?r.h:r.a), su=+(casa?r.a:r.h); fin=`<b class="clr ${mio>su?'g':mio<su?'p':'e'}">${r.h}-${r.a}</b>`;}
+  if(ok(r)){const mio=+(casa?r.h:r.a), su=+(casa?r.a:r.h); fin=`<b class="clr ${mio>su?'g':mio<su?'p':'e'}">${rsTxt(CUR,x.l,x.id,r)}</b>`;}
   return `<div class="clp" data-l="${x.l}" data-id="${x.id}"><span class="cld"><small>${DSEM[d.getUTCDay()]}</small>${d.getUTCDate()}${conMes?`<small>${DMES[d.getUTCMonth()]}</small>`:''}</span>${crest(riv)}<span class="cln">${escH(TM[riv].short||TM[riv].name)}<small>${(x.l==='ksp'||(x.l==='kcr'&&x.j===8))?'Campo neutral':casa?'En casa':'Fuera'} · ${KCS(x.l)?LGC[x.l].n+' · '+rn(x.l,x.j):isPO(x.l)?'Play off':'Jornada '+x.j}</small></span>${fin}</div>`;
 }
 function calClub(id){

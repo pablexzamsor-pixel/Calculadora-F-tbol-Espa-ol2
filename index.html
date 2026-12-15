@@ -2154,7 +2154,7 @@ function pzQual(n,z){
 function euroMap(n,rows){
   const ids=rows.map(r=>r.t.id), cw=champOf(n,'kcr'), i=cw?ids.indexOf(cw):-1, o={}, C='#4ccb2e', E='#2fd69b', K='#3d86d8';
   const extra=i>=0&&i<=6, nE=extra?2:1;
-  ids.forEach((id,k)=>{o[id]=k===0?'#a3d936':k<=4?C:k<5+nE?E:k===5+nE?K:'#bdbdbd';});
+  ids.forEach((id,k)=>{const c=k===0?'#a3d936':k<=4?C:k<5+nE?E:k===5+nE?K:k<ids.length-LGC.pd.rel?'#bdbdbd':null;if(c)o[id]=c;});   // el resto (incluido el descenso) conserva su color de siempre
   if(cw&&i>=7)o[cw]=E;
   return o;
 }

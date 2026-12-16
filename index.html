@@ -2155,18 +2155,20 @@ $('#leOk').onclick=()=>{
   toast('Competición actualizada');
 };
 /* data packs: menú de exportación (todo o por competiciones; equipos, logos y trofeos) */
+const CUPF=new Set(['kcr','ksp','fac','efc','ecs','ucl','uel','uecl','uks','krf','kpf','kci','ksc']);
 const XC=()=>[{k:'pd',n:LGC.pd.n,lg:LOGOS.pd,ids:CS.pd.teams},{k:'sd',n:LGC.sd.n,lg:LOGOS.sd,ids:CS.sd.teams},
   {k:'f',n:famName('f'),lg:LOGOS.f1,ids:[...CS.f1.teams,...CS.f2.teams]},{k:'s',n:famName('s'),lg:LOGOS.s1,ids:SG.flatMap(l=>CS[l].teams)},
   {k:'t',n:famName('t'),lg:LOGOS.t1,ids:TG.flatMap(l=>CS[l].teams)},{k:'e',n:famName('e'),lg:LOGOS.r5,ids:CS.r5.teams},{k:'r',n:famName('r'),lg:LOGOS.r6n,ids:RGOF[6].flatMap(l=>CS[l].teams)},{k:'v',n:famName('v'),lg:LOGOS.r6a,ids:RGOF[61].flatMap(l=>CS[l].teams)},{k:'v2',n:famName('v2'),lg:LOGOS.r6e1,ids:RGOF[62].flatMap(l=>CS[l].teams)},{k:'v3',n:famName('v3'),lg:LOGOS.r6f1,ids:RGOF[63].flatMap(l=>CS[l].teams)},{k:'m',n:famName('m'),lg:LOGOS.r7a,ids:RGOF[7].flatMap(l=>CS[l].teams)},
+  ...FAMS.filter(f=>!['pd','sd','f','s','t','e','r','v','v2','v3','m'].includes(f)).map(f=>({k:f,n:famName(f),lg:LOGOS[FAML[f][0]]||LOGOS[f]||'',cup:CUPF.has(f),ids:CUPF.has(f)?[]:[...new Set(FAML[f].flatMap(l=>CS[l]?CS[l].teams:[]))].filter(id=>NAMES[id])})),
   {k:'b',n:'Bolsas regionales',lg:'',ids:Object.values(POOL).flat()},{k:'eu',n:'Bolsa europea',lg:'',ids:EUP.slice()}];
 let XS=null;
-function openExport(){XS={c:new Set(['pd','sd','f','s','t','e','r','m','b','eu']),w:new Set(['eq','lg','tr'])};$('#xN').value=PKN||'Mi data pack';paintX();$('#ovX').classList.add('open');}
+function openExport(){XS={c:new Set(XC().map(c=>c.k)),w:new Set(['eq','lg','tr'])};$('#xN').value=PKN||'Mi data pack';paintX();$('#ovX').classList.add('open');}
 function closeX(){$('#ovX').classList.remove('open');}
 function paintX(){
   const C=XC(), all=C.every(c=>XS.c.has(c.k)), row=(k,on,ic,t,sub,cls)=>`<div class="xpr${on?' on':''}${cls?' '+cls:''}" data-x="${k}"><span class="xpi">${ic}</span><span class="xpt"><b>${escH(t)}</b>${sub?`<small>${escH(sub)}</small>`:''}</span><span class="xpc"></span></div>`;
-  $('#xComp').innerHTML=row('all',all,'','Todo','Todas las competiciones y bolsas','all')+C.map(c=>row(c.k,XS.c.has(c.k),c.lg,c.n,c.ids.length+' equipos')).join('');
+  $('#xComp').innerHTML=row('all',all,'','Todo','Todas las competiciones y bolsas','all')+C.map(c=>row(c.k,XS.c.has(c.k),c.lg,c.n,c.cup?'Competición':c.ids.length+' equipos')).join('');
   $('#xWhat').innerHTML=row('eq',XS.w.has('eq'),'','Equipos','Nombres, escudos y Elo editados')+row('lg',XS.w.has('lg'),'','Logos de las competiciones','Y sus nombres')+row('tr',XS.w.has('tr'),TROF.pd,'Trofeos','Imagen del trofeo de cada competición');
-  const n=C.filter(c=>XS.c.has(c.k)).reduce((a,c)=>a+c.ids.length,0);
+  const n=new Set(C.filter(c=>XS.c.has(c.k)).flatMap(c=>c.ids)).size;
   $('#xInfo').textContent=XS.c.size&&XS.w.size?`Se exportarán ${XS.w.has('eq')?n+' equipos':'0 equipos'}${XS.w.has('lg')?' · logos':''}${XS.w.has('tr')?' · trofeos':''}`:'Elige al menos una competición y qué incluir';
   $('#xOk').disabled=!(XS.c.size&&XS.w.size);
 }
@@ -2181,7 +2183,7 @@ $('#ovX').addEventListener('click',e=>{
 $('#xCancel').onclick=closeX;
 $('#xOk').onclick=()=>{const nm=$('#xN').value.trim().slice(0,30)||'Mi data pack';closeX();exportPack(XS,nm);};
 function exportPack(sel,nm){
-  sel=sel||{c:new Set(['pd','sd','f','s','t','e','r','m','b']),w:new Set(['eq','lg','tr'])};
+  sel=sel||{c:new Set(XC().map(c=>c.k)),w:new Set(['eq','lg','tr'])};
   const pack={format:'calc-futbol-datapack',version:2,name:nm||PKN||'Mi data pack',teams:{}};
   if(sel.w.has('eq'))for(const c of XC())if(sel.c.has(c.k))for(const id of c.ids){
     const o={}, bp=BASEP.teams[id]||{};
@@ -2191,8 +2193,8 @@ function exportPack(sel,nm){
   }
   const lg={};
   for(const f of FAMS){ if(!sel.c.has(f))continue; const o={}, b=(BASEP.leagues||{})[f]||{}, u=LGO[f]||{};
-    if(sel.w.has('lg')){if(u.n)o.n=u.n; const c=u.c||b.c; if(c)o.c=c;}
-    if(sel.w.has('tr')){const t=u.t||b.t; o.t=t||('data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(TROF[f].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')))));}
+    if(sel.w.has('lg')){o.n=u.n||FAMN[f]; let c=u.c||b.c; if(!c){const h=String(LOGOS[f]||LOGOS[FAML[f][0]]||''), m=h.match(/<img[^>]*src="(data:image[^"]+)"/); if(m)c=m[1]; else if(h.startsWith('<svg'))c='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(h.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')))); } if(c)o.c=c;}
+    if(sel.w.has('tr')){const t=u.t||b.t; if(TROF[f])o.t=t||('data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(TROF[f].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')))));}
     if(Object.keys(o).length)lg[f]=o; }
   if(Object.keys(lg).length)pack.leagues=lg;
   const fn=((pack.name||'data-pack').toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g,'-').replace(/^-|-$/g,'')||'data-pack')+'.json';

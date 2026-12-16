@@ -1990,12 +1990,21 @@ function filRecuperar(){
 }
 // un filial creado por ti nunca cae en el mismo grupo que su equipo superior
 function filSeparar(R){
-  for(const f of MISF){
-    const l=RG.find(k=>(R[k]||[]).includes(f.id)); if(!l||!R[l].some(t=>emparentados(t,f.id)))continue;
-    const l2=RG.find(k=>k!==l&&RGCOM[k]===RGCOM[l]&&R[k]&&!R[k].some(t=>emparentados(t,f.id))); if(!l2)continue;
-    const otro=R[l2].find(t=>!FIL[t]&&!Object.values(FIL).includes(t)); if(!otro)continue;
-    R[l]=R[l].map(t=>t===f.id?otro:t); R[l2]=R[l2].map(t=>t===otro?f.id:t);
-  }
+  // un filial y su primer equipo (y los demás filiales de la misma familia) nunca juegan en el mismo grupo
+  const fam=id=>{const c=cadenaFil(id);return c.length?c[c.length-1]:id;};
+  for(let pass=0;pass<6;pass++){let moved=false;
+    for(const l of RG){const G=R[l]; if(!G)continue;
+      for(const t of G.slice()){
+        const ft=fam(t); if(!G.some(u=>u!==t&&fam(u)===ft))continue;
+        let best=null,bd=1e9;
+        for(const l2 of RG){ if(l2===l||RGCOM[l2]!==RGCOM[l]||!R[l2])continue;
+          for(const u of R[l2]){ const fu=fam(u);
+            if(fu===ft||G.some(x=>x!==t&&fam(x)===fu)||R[l2].some(x=>x!==u&&fam(x)===ft))continue;
+            const d=Math.abs(latOf(u)-latOf(t))+(FIL[u]||Object.values(FIL).includes(u)?5:0);
+            if(d<bd){bd=d;best=[l2,u];}}}
+        if(best){const [l2,u]=best; R[l]=R[l].map(x=>x===t?u:x); R[l2]=R[l2].map(x=>x===u?t:x); moved=true; break;}
+      }}
+    if(!moved)break;}
 }
 function applyNames(){for(const id of Object.keys(NAMES)){const o=NAMEO[id];TM[id].name=o?o[0]:NAMES[id][0];TM[id].short=o?o[1]:NAMES[id][1];}for(const k in CRC)delete CRC[k];}
 // Los escudos son pesados: se guardan en IndexedDB (sin el límite de ~5 MB de localStorage) y, si caben, también en localStorage

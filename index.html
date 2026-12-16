@@ -1923,7 +1923,19 @@ function filSeparar(R){
   }
 }
 function applyNames(){for(const id of Object.keys(NAMES)){const o=NAMEO[id];TM[id].name=o?o[0]:NAMES[id][0];TM[id].short=o?o[1]:NAMES[id][1];}for(const k in CRC)delete CRC[k];}
-function saveCust(){try{ST.setItem(NKEY,JSON.stringify(NAMEO));ST.setItem(CKEY,JSON.stringify(CRESTO));return true;}catch(e){return false;}}
+// Los escudos son pesados: se guardan en IndexedDB (sin el límite de ~5 MB de localStorage) y, si caben, también en localStorage
+const idbOpen=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('tegmen-crests',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}});
+const idbSet=(k,v)=>idbOpen().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error);})).catch(()=>false);
+const idbGet=k=>idbOpen().then(db=>new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);})).catch(()=>null);
+let IDBOK=typeof indexedDB!=='undefined';
+function saveCust(){
+  let ok=true;
+  try{ST.setItem(NKEY,JSON.stringify(NAMEO));}catch(e){ok=false;}
+  let lsOk=true; try{ST.setItem(CKEY,JSON.stringify(CRESTO));}catch(e){lsOk=false; try{ST.removeItem(CKEY);}catch(e2){}}
+  if(IDBOK)idbSet('crests',CRESTO).then(r=>{if(!r)IDBOK=false;});
+  return ok&&(lsOk||IDBOK);
+}
+if(IDBOK)idbGet('crests').then(o=>{if(o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length){Object.assign(CRESTO,o);try{applyNames();refreshAll();if(tvOpen)renderTeamAll();}catch(e){}}});
 function savePk(){try{ST.setItem(PKEY,JSON.stringify({name:PKN}));}catch(e){}}
 const packCount=()=>new Set([...Object.keys(NAMEO),...Object.keys(CRESTO),...Object.keys(ELO)].filter(k=>NAMES[k])).size;
 const CRPAL=['#c8102e','#0b3d91','#1a7f37','#f2b705','#6a1b9a','#e8590c','#0d9488','#1b1d21','#d6336c','#1971c2','#7a1f2b','#5c940d','#f08c00','#3b5bdb'];
@@ -1951,18 +1963,18 @@ function crest(id,o){
 }
 applyNames();
 function packCrest(src,big){return new Promise((res,rej)=>{const im=new Image();im.onerror=rej;im.onload=()=>{
-  const draw=S=>{const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');const sc=Math.min(S/im.width,S/im.height),w=im.width*sc,hh=im.height*sc;x.drawImage(im,(S-w)/2,(S-hh)/2,w,hh);return c;};
-  let c=draw(112), opaque=true;
-  try{const d=c.getContext('2d').getImageData(0,0,112,112).data;for(let i=3;i<d.length;i+=4)if(d[i]<250){opaque=false;break;}}catch(e){opaque=false;}
-  if(opaque)return res(c.toDataURL('image/jpeg',0.86));
-  let u=c.toDataURL('image/webp',0.86);
-  if(!u.startsWith('data:image/webp'))u=draw(96).toDataURL('image/png');
+  const draw=S=>{const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';const sc=Math.min(S/im.width,S/im.height),w=im.width*sc,hh=im.height*sc;x.drawImage(im,(S-w)/2,(S-hh)/2,w,hh);return c;};
+  let c=draw(256), opaque=true;
+  try{const d=c.getContext('2d').getImageData(0,0,256,256).data;for(let i=3;i<d.length;i+=4)if(d[i]<250){opaque=false;break;}}catch(e){opaque=false;}
+  if(opaque)return res(c.toDataURL('image/jpeg',0.93));
+  let u=c.toDataURL('image/webp',0.93);
+  if(!u.startsWith('data:image/webp'))u=draw(192).toDataURL('image/png');
   res(u.length<(big||Infinity)?u:big===undefined?u:src);
 };im.src=src;});}
 function imgToCrest(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>packCrest(fr.result).then(res,rej);fr.readAsDataURL(file);});}
 async function shrinkCrests(){        // aligera escudos ya guardados (una vez)
   let ch=false;
-  for(const id of Object.keys(CRESTO)){const v=CRESTO[id];if(typeof v!=='string'||v.length<14000||v.startsWith('data:image/svg'))continue;
+  for(const id of Object.keys(CRESTO)){const v=CRESTO[id];if(typeof v!=='string'||v.length<150000||v.startsWith('data:image/svg'))continue;
     try{const u=await packCrest(v,v.length);if(u!==v&&u.length<v.length){CRESTO[id]=u;ch=true;}}catch(e){}}
   if(ch)saveCust();
 }

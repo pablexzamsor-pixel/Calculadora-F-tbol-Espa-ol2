@@ -2465,7 +2465,7 @@ function eloAll(){
   }
   ELC={key,r:R,s0:S0,x:EAUTO.on?X:null}; return ELC;
 }
-const elo=id=>{const r=eloAll().r[id];return r==null?baseElo(id):Math.round(r);};
+const elo=id=>{const r=eloAll().r[id];return (r==null?baseElo(id):Math.round(r))+BONO(id,false);};   // incluye las mejoras de tu club (entrenador, instalaciones, cantera, filiales)
 const eloDelta=id=>{if(!EAUTO.on)return 0;const c=eloAll();return Math.round((c.r[id]??baseElo(id))-(c.s0[id]??baseElo(id)));};
 const clampE=v=>Math.max(1000,Math.min(2500,Math.round(+v)||1000));
 function poisson(l){const L=Math.exp(-l);let k=0,p=1;do{k++;p*=Math.random();}while(p>L);return k-1;}
@@ -2473,7 +2473,7 @@ const racha=id=>Math.round(xFB(eloAll().x,id)), campo=id=>Math.round(xHF(eloAll(
 var BONO=()=>0;      // Tegmen FUT: efecto del entrenador de tu club
 // Goles esperados según la diferencia de Elo, el factor campo del local y la racha de los dos
 function simScore(h,a){
-  const d=elo(h)-elo(a)+campo(h)+racha(h)-racha(a)+BONO(h,true)-BONO(a);
+  const d=elo(h)-elo(a)+campo(h)+racha(h)-racha(a)+(BONO(h,true)-BONO(h,false));
   const lh=1.3*Math.exp(d/520), la=1.3*Math.exp(-d/520);
   return{h:Math.min(9,poisson(lh)),a:Math.min(9,poisson(la))};
 }

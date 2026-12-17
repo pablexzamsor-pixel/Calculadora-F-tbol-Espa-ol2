@@ -478,6 +478,14 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 #mm .mtop{background:var(--green);color:#fff;height:calc(58px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 64px 0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;position:sticky;top:0}
 #mm .mx{position:absolute;left:8px;top:calc(env(safe-area-inset-top) + 8px);width:42px;height:42px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
 #mm .mc{max-width:560px;margin:0 auto}
+.czx .crs,#mm .czx .crs{display:block;width:100%;height:100%}.czx .crs img,.czx .crs svg{width:100%;height:100%;object-fit:contain;display:block}
+.czbig{display:block;width:60px;height:70px;flex:none}.czsm{display:block;width:26px;height:30px;flex:none}
+.czh{display:flex;align-items:center;gap:14px;padding:14px 16px 16px}.czs{font-size:12px;color:#777}.czn{font-size:22px;font-weight:700;line-height:1.2}
+.czw{padding:6px 16px 4px;font-size:13px;color:#777;text-align:center}
+.czm{display:flex;align-items:flex-start;justify-content:space-between;padding:4px 12px 10px}.czd{text-align:center;font-size:12px;color:#777;margin:6px 8px 0}
+.czt{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13px;min-width:0}.czt .czbig{width:46px;height:54px}.czt small{font-size:11px;color:#fff;background:var(--green);border-radius:8px;padding:1px 8px}
+.czv{flex:none;align-self:center;font-size:18px;font-weight:700;color:#999;padding:0 4px}
+.czr{display:flex;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid #e9e9ee}.czr.czo{background:#f1f8ee}.czp{width:22px;color:#777}.czq{flex:1;font-size:16px;min-width:0}.czr b{font-size:18px}
 #mm .pc{margin:8px 8px 0}#mm .jh{font-size:20px;padding:13px 16px 10px}
 #v-partidos.po .card{background:none}
 #v-partidos.pt .nav,#v-partidos.pt .actions{display:none}
@@ -900,8 +908,8 @@ body.edon .ov{z-index:70}
 <div id="ed" aria-hidden="true"><div class="mtop"><button class="tback" id="edX" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>Editar equipos</div>
 <div class="edbar"><div class="edq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><line x1="15" y1="15" x2="21" y2="21"/></svg><input id="edQ" placeholder="Buscar equipo o localidad" autocomplete="off"><button id="edQx" aria-label="Borrar" hidden>✕</button></div><select id="edC" aria-label="Competición"></select></div>
 <div class="mc" id="edL"></div></div>
-<div id="mm" aria-hidden="true"><div class="mtop"><button class="mx" id="mmX" aria-label="Cerrar" hidden style="display:none">✕</button>Menú principal</div><div class="mc" id="mmC"></div></div>
-<nav class="bnav" aria-label="Menú inferior"><button type="button" id="clubBtn" aria-label="Mi equipo"><svg viewBox="0 0 24 24"><path d="M12 3 19 5.5V11c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V5.5z"/></svg></button><button type="button" id="homeBtn" aria-label="Inicio" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg></button><button type="button" id="mtBtn" style="display:none"></button></nav>
+<div id="mm" aria-hidden="true"><div class="mtop"><button class="mx" id="mmX" aria-label="Cerrar" hidden style="display:none">✕</button><span id="mmT">Menú principal</span></div><div class="mc" id="mmC"></div></div>
+<nav class="bnav" aria-label="Menú inferior"><button type="button" id="clubBtn" aria-label="Mi equipo"><svg viewBox="0 0 24 24"><path d="M12 3 19 5.5V11c0 4.6-2.9 8.2-7 10-4.1-1.8-7-5.4-7-10V5.5z"/></svg></button><button type="button" id="homeBtn" aria-label="Inicio" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg></button><button type="button" id="setBtn" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg></button><button type="button" id="mtBtn" style="display:none"></button></nav>
 <script id="appsrc" type="text/x-app">
 var LIVE=null;   // partido en directo (ver startLive)
 /* ---------- Datos ---------- */
@@ -4064,7 +4072,7 @@ function leaveToMenu(){       // atrás en Explorar -> aviso de guardar -> Menú
   $('#svOv').classList.add('open');
 }
 let freshMenu=false;
-function openMenu(){freshMenu=false;renderMenu();$('#mm').classList.add('open');$('#mm').setAttribute('aria-hidden','false');}
+function openMenu(){freshMenu=false;$('#mmT').textContent='Menú principal';$('#mmX').style.display='none';$('#mmX').hidden=true;renderMenu();$('#mm').classList.add('open');$('#mm').setAttribute('aria-hidden','false');}
 function closeMenu(){freshMenu=false;$('#mm').classList.remove('open');$('#mm').setAttribute('aria-hidden','true');}
  $('#mmX').onclick=closeMenu; $('#xBack').onclick=leaveToMenu;
 $('#svOv').addEventListener('click',e=>{
@@ -4154,7 +4162,70 @@ MNAV.forEach((name,i)=>{
   };
   el.addEventListener('touchend',up); el.addEventListener('touchcancel',up);
 });
-$('#clubBtn').onclick=()=>tabGo('club'); $('#homeBtn').onclick=()=>tabGo('explore');
+$('#clubBtn').onclick=()=>tabGo('club'); $('#homeBtn').onclick=()=>tabGo('explore'); 
+// ---------- Campeón del mundo no oficial (como el título del boxeo) ----------
+// Arranca con el Alavés–Getafe de la jornada 1; el campeón defiende el título en cada partido (gana o empata: lo conserva; pierde: pasa al rival). Suma 1 punto quien gana un partido por el título.
+let CMC=null;
+function cmDays(n){
+  if(n===CUR)return schedAll();
+  const D={};
+  for(const l of LGS){let c;try{c=ctxN(n,l);}catch(e){continue;} if(!c||!c.teams||!c.teams.length||!c.cal)continue; schedLeague(l,n,c,lgDates(l,c.jn,n),null,D);}
+  for(const l of POK){let c;try{c=ctxN(n,l);}catch(e){continue;} if(!c||!c.cal||!c.jn)continue;
+    const b=satOnAfter(poBaseEnd(l,n)), ds=KCS(l)?cupDates(l,n):[]; if(!KCS(l))for(let j=0;j<c.jn;j++)ds.push({t:b+j*7*DMS,mid:0}); schedLeague(l,n,c,ds,poTier(l),D);}
+  return D;
+}
+function cmCalc(){
+  const key=RV+'|'+CUR+'|'+LGS.length+'|'+HIST.length+'|'+(ST.getItem(KEYL.pd)||'').length; if(CMC&&CMC.key===key)return CMC.v;
+  const v={champ:null,racha:0,pts:{},ini:null,stop:false}, pts=v.pts, add=id=>{pts[id]=(pts[id]||0)+1;};
+  const START=['ala','get'];
+  for(let n=0;n<=CUR&&!v.stop;n++){
+    let D; try{D=cmDays(n);}catch(e){continue;}
+    const cx={}, res=(l,id)=>{try{const c=cx[l]||(cx[l]=ctxN(n,l));return c.res[id];}catch(e){return null;}};
+    const list=[]; for(const k of Object.keys(D).sort()){D[k].slice().sort((a,b)=>a.hr<b.hr?-1:a.hr>b.hr?1:0).forEach(x=>list.push(Object.assign({},x,{day:k})));}
+    for(const x of list){
+      if(!v.champ){
+        if(n!==0)continue;
+        if(!v.ini){if(!(x.l==='pd'&&START.includes(x.h)&&START.includes(x.a)))continue; v.ini=x;}
+        else if(!(START.includes(x.h)||START.includes(x.a)))continue;     // título vacante: lo gana el primero de los dos que gane un partido
+        const r=res(x.l,x.id); if(!ok(r)){v.stop=true;v.next=x;break;}
+        const gh=+r.h, ga=+r.a; if(gh===ga){v.vac=true;continue;}
+        v.champ=gh>ga?x.h:x.a; v.racha=1; v.since=x.day; add(v.champ); continue;
+      }
+      if(x.h!==v.champ&&x.a!==v.champ)continue;
+      const r=res(x.l,x.id); if(!ok(r)){v.stop=true;v.next=x;break;}
+      const gh=+r.h, ga=+r.a, rival=x.h===v.champ?x.a:x.h, mine=x.h===v.champ?gh:ga, his=x.h===v.champ?ga:gh;
+      if(mine>his){add(v.champ);v.racha++;}
+      else if(mine===his)v.racha++;
+      else{v.champ=rival;add(rival);v.racha=1;v.since=x.day;}
+    }
+  }
+  CMC={key,v}; return v;
+}
+let CMALL=false;
+function renderCampeon(){
+  const v=cmCalc(), rows=Object.keys(v.pts).sort((a,b)=>v.pts[b]-v.pts[a]||(TM[a].name<TM[b].name?-1:1));
+  const big=id=>`<span class="czbig">${crest(id)}</span>`;
+  const head=v.champ?`<div class="czh">${big(v.champ)}<div><div class="czs">Campeón actual</div><div class="czn">${escH(TM[v.champ].name)}</div><div class="czs">${v.racha} partido${v.racha===1?'':'s'} con el título</div></div></div>`
+    :`<div class="czh" style="justify-content:center;text-align:center;color:#666">${v.vac?'El Alavés – Getafe acabó en empate: el título está vacante hasta que gane uno de los dos.':'Todavía no hay campeón: el título se decide en el Alavés – Getafe de la jornada 1.'}</div>`;
+  let nx='';
+  if(v.next){const x=v.next, ch=v.champ;
+    const side=id=>`<div class="czt${id===ch?' czc':''}">${big(id)}<b>${escH(TM[id].short||TM[id].name)}</b>${id===ch?'<small>Campeón</small>':''}</div>`;
+    nx=`<div class="pc" style="margin-top:8px"><div class="jh">${ch?'Próximo partido del campeón':'Partido por el título'}</div><div class="czw">${escH((LGC[x.l]&&LGC[x.l].n)||'')} · ${escH(whenTxt(x.l,x.id))}</div><div class="czm">${side(x.h)}<span class="czv">VS</span>${side(x.a)}</div></div>`;
+    if(ch&&v.since){let hoy=''; try{hoy=vToday();}catch(e){} const d=Math.max(0,Math.round((Date.parse(hoy)-Date.parse(v.since))/864e5)); nx+=`<div class="czd">${d===0?'Ha ganado el título hoy':'Lleva '+d+' día'+(d===1?'':'s')+' como campeón del mundo no oficial'}</div>`;}}
+  else if(v.champ)nx=`<div class="pc" style="margin-top:8px"><div class="jh">Próximo partido del campeón</div><div class="czw" style="padding-bottom:16px">No tiene más partidos esta temporada.</div></div>`;
+  const vis=CMALL?rows:rows.slice(0,10);
+  const tb=rows.length?vis.map((id,i)=>`<div class="czr${id===v.champ?' czo':''}"><span class="czp">${i+1}</span><span class="czsm">${crest(id)}</span><span class="czq">${escH(TM[id].name)}</span><b>${v.pts[id]}</b></div>`).join('')
+      +(rows.length>10?`<button class="btn" id="cmMore" type="button" style="margin:10px 16px 14px;width:calc(100% - 32px)">${CMALL?'Ver solo los 10 primeros':'Ver clasificación completa ('+rows.length+')'}</button>`:'')
+    :`<div class="stx" style="padding:14px 16px;text-align:center;color:#888;border-top:1px solid #e9e9ee">La clasificación se irá creando a medida que los equipos ganen puntos.</div>`;
+  $('#mmT').textContent='Campeón no oficial'; AJSUB=1;
+  $('#mmC').innerHTML=`<div class="pc czx"><div class="jh">Campeón del mundo no oficial</div>${head}</div><div class="czx">${nx}</div><div class="pc czx" style="margin-top:8px;margin-bottom:24px"><div class="jh" style="display:flex;justify-content:space-between"><span>Clasificación</span><span style="font-size:14px;color:#777;align-self:center">Pts</span></div>${tb}</div>`;
+  const mb=$('#cmMore'); if(mb)mb.onclick=()=>{const y=$('#mm').scrollTop; CMALL=!CMALL; renderCampeon(); $('#mm').scrollTop=y;};
+  else $('#mm').scrollTop=0;
+  if(!mb)return; 
+}
+let AJSUB=0;
+function openAjustes(){AJSUB=0; $('#mmT').textContent='Ajustes'; $('#mmX').style.display=''; $('#mmX').hidden=false; $('#mmC').innerHTML='<div class="pc"><div class="jh">Ajustes</div><div class="sact"><button class="btn fill" type="button" id="ajCamp">Campeón del mundo no oficial</button></div></div>'; $('#ajCamp').onclick=renderCampeon; $('#mm').classList.add('open'); $('#mm').setAttribute('aria-hidden','false'); $('#mm').scrollTop=0;}
+$('#setBtn').onclick=openAjustes; $('#mmX').onclick=()=>{if(AJSUB)openAjustes();else closeMenu();};
 $('#cList').addEventListener('click',e=>{
   const r=e.target.closest('.cr'); if(!r)return;
   if(COMPS.some(k=>(k.pais||'ES')===r.dataset.c)){CPAIS=r.dataset.c;CSUB=null;$('#qK').value='';renderComps();nav('comp',1);}

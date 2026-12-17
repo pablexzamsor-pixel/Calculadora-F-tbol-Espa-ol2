@@ -368,7 +368,7 @@ tbody tr[data-team]:active td{background:#eef0f3!important;transition:none}
 .clp>.cpf{width:34px}.cpf{flex:none;display:flex;align-items:center;justify-content:center;font-size:26px}.cpf .fsvg{width:34px;height:23px}.clp .fsvg{height:19px}
 .fsvg{width:100%;height:auto;display:block;border-radius:3px;overflow:hidden}
 .flag .fsvg{width:36px}
-.clp>span:first-child{width:28px;flex:none}.clp .fsvg{width:28px}
+.clp>.clg{width:28px;flex:none}.clp .fsvg{width:28px}
 .dct .fl .fsvg{width:20px}
 .flag{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;line-height:1;flex:none;background:none}
 .clg{width:40px;height:40px;border-radius:50%;color:#fff;font-family:var(--cond);font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
@@ -5035,7 +5035,7 @@ function renderClub(){
     return;
   }
   if(CLB_STEP===2){
-    B.innerHTML=`<div class="clm">${escH((PAISES.find(x=>x.code===clbPais)||{}).n||'')}</div><div class="clc">`+lgsC.filter(l=>paisL(l)===clbPais).map(l=>`<div class="clp" data-comp="${l}"><span>${lgFlag(l)}</span><span class="cln">${escH(LGC[l].n)}</span><i>›</i></div>`).join('')+'</div>';
+    B.innerHTML=`<div class="clm">${escH((PAISES.find(x=>x.code===clbPais)||{}).n||'')}</div><div class="clc">`+lgsC.filter(l=>paisL(l)===clbPais).map(l=>`<div class="clp" data-comp="${l}"><span class="clg">${lgFlag(l)}</span><span class="cln">${escH(LGC[l].n)}</span><i>›</i></div>`).join('')+'</div>';
     return;
   }
   const ts=curCtx(clbLg).teams.map(id=>({id,p:presuDe(id,clbLg)})).sort((a,b)=>b.p.v-a.p.v);

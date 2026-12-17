@@ -4355,7 +4355,8 @@ function renderCoef(){
   const p=$('#cfPrev'),q=$('#cfNext'); if(p)p.onclick=()=>{COEFN=Math.max(0,n-1);renderCoef();}; if(q)q.onclick=()=>{COEFN=Math.min(CUR,n+1);renderCoef();};
   window.scrollTo(0,0);
 }
-function openAjustes(){AJSUB=0; $('#setT').textContent='Ajustes'; $('#setBack').style.display='none'; $('#setB').innerHTML='<div class="pc"><div class="jh">Ajustes</div><div class="sact"><button class="btn fill" type="button" id="ajCamp">Campeón del mundo no oficial</button><button class="btn fill" type="button" id="ajCoef" style="margin-top:10px">Coeficiente UEFA</button></div></div>'; $('#ajCamp').onclick=renderCampeon; $('#ajCoef').onclick=()=>{COEFN=null;renderCoef();}; window.scrollTo(0,0);}
+function ajLive(){const m=liveModo(); return `<div class="pc" style="margin-top:8px"><div class="jh">Partidos en directo</div><div class="sact"><button class="btn${m==='rapida'?' fill':''}" type="button" data-lvm="rapida">Simulación rápida</button><button class="btn${m==='real'?' fill':''}" type="button" data-lvm="real">90 minutos reales</button></div><div class="cfi">Rápida: el partido dura unos 25 segundos. 90 minutos reales: dos partes de 45 min con descuentos y 15 min de descanso (unas 1 h 50 min en total); puedes cerrar la web y el partido sigue, al volver verás el minuto que toque. Se aplica al próximo partido que empieces.</div></div>`;}
+function openAjustes(){AJSUB=0; $('#setT').textContent='Ajustes'; $('#setBack').style.display='none'; $('#setB').innerHTML='<div class="pc"><div class="jh">Ajustes</div><div class="sact"><button class="btn fill" type="button" id="ajCamp">Campeón del mundo no oficial</button><button class="btn fill" type="button" id="ajCoef" style="margin-top:10px">Coeficiente UEFA</button></div></div>'+ajLive(); $('#ajCamp').onclick=renderCampeon; document.querySelectorAll('[data-lvm]').forEach(b=>b.onclick=()=>{try{ST.setItem(LMK,b.dataset.lvm);}catch(e){} openAjustes();}); $('#ajCoef').onclick=()=>{COEFN=null;renderCoef();}; window.scrollTo(0,0);}
 $('#mmX').onclick=closeMenu;
 $('#cList').addEventListener('click',e=>{
   const r=e.target.closest('.cr'); if(!r)return;
@@ -4709,7 +4710,7 @@ function textoDia(id){      // el día de la partida: el del próximo partido po
 function cuadroSim(id){
   const p=proxPartido(id);
   const lv=LIVE&&p&&LIVE.id===p.x.id&&LIVE.l===p.x.l?liveGoals():null;
-  const c=lv?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>${lv[0]}-${lv[1]}</span>${crest(p.x.a)}</div><small style="color:#ffd84d;font-weight:700">● ${LIVE.min}'</small></div>`:p?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>vs</span>${crest(p.x.a)}</div><small>Ver partido</small></div>`:`<div class="clsm"><small>${completeAll()?'Temporada terminada':'🎲 Acabar temporada'}</small></div>`;
+  const c=lv?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>${lv[0]}-${lv[1]}</span>${crest(p.x.a)}</div><small style="color:#ffd84d;font-weight:700">● ${LIVE.lab}</small></div>`:p?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>vs</span>${crest(p.x.a)}</div><small>Ver partido</small></div>`:`<div class="clsm"><small>${completeAll()?'Temporada terminada':'🎲 Acabar temporada'}</small></div>`;
   return `<div class="clk" data-sim-club role="button" tabindex="0"><div class="clkh">Partido<span>›</span></div>${c}</div>`;
 }
 function cuadroTabla(id,l){
@@ -4764,38 +4765,70 @@ function simResto(hasta){
   if(mio&&!proxPartido(mio))correr('9999');   // ya no te quedan partidos: se cierra la temporada
   applyCtx(); if(mvS)renderMv(); if(tvOpen)renderTeamAll(); renderClub(); checkDone();
 }
-// Partido en directo: ~20 s de minuto 1 a 90 y sigue aunque salgas del partido (el marcador solo cambia con goles)
-const LK='calc-futbol-live';
-const liveGoals=()=>LIVE?[LIVE.mh.filter(x=>x<=LIVE.min).length,LIVE.ma.filter(x=>x<=LIVE.min).length]:[0,0];
+// Partido en directo con reloj por hora de inicio: sigue aunque cierres la web. Modo 'rapida' (~25 s) o 'real' (90 min reales + 15 de descanso + descuentos)
+const LK='calc-futbol-live', LMK='tegmen-live-modo';
+const liveModo=()=>{try{return ST.getItem(LMK)==='real'?'real':'rapida';}catch(e){return 'rapida';}};
+const LV_U={rapida:222,real:60000}, LV_BR={rapida:2500,real:900000};
+function liveEst(L,now){
+  const U=LV_U[L.modo], BR=LV_BR[L.modo], p1=45+L.a1, tot=p1+45+L.a2, el=Math.max(0,(now||Date.now())-L.t0);
+  let pm,fase;
+  if(el<p1*U){pm=el/U;fase=1;}
+  else if(el<p1*U+BR){pm=p1;fase=0;}
+  else{pm=p1+(el-p1*U-BR)/U;fase=2;}
+  if(pm>=tot)return {fin:true,pm:tot,lab:'Final',fase:3};
+  let lab;
+  if(fase===0)lab='Descanso';
+  else if(fase===1){const m=Math.floor(pm)+1; lab=m>45?`45+${m-45}'`:`${m}'`;}
+  else{const m=45+Math.floor(pm-p1)+1; lab=m>90?`90+${m-90}'`:`${m}'`;}
+  return {fin:false,pm,lab,fase};
+}
+const liveGoals=()=>LIVE?[LIVE.mh.filter(x=>x<=LIVE.pm).length,LIVE.ma.filter(x=>x<=LIVE.pm).length]:[0,0];
 function paintLive(){
   if(!LIVE)return;
-  const [a,b]=liveGoals();
+  const [a,b]=liveGoals(), col=LIVE.fase===0?'#9fe0ff':'#ffd84d';
   if(mvS&&mvS.id===LIVE.id&&mvS.l===LIVE.l){
     const rs=$('#mvRs'), sm=document.querySelector('#mvX .c small'), bt=$('#mvPlayB');
-    if(rs){rs.textContent=a+'-'+b;rs.classList.add('set');}   if(sm)sm.innerHTML=`<span style="color:#ffd84d;font-weight:700">${LIVE.min}'</span>`;
-    if(bt){bt.disabled=true;bt.textContent='⏱ Jugando…';}
+    if(rs){rs.textContent=a+'-'+b;rs.classList.add('set');}   if(sm)sm.innerHTML=`<span style="color:${col};font-weight:700">${LIVE.lab}</span>`;
+    if(bt){bt.disabled=true;bt.textContent=LIVE.fase===0?'☕ Descanso':'⏱ Jugando…';}
   }
   const q=document.querySelector('[data-sim-club] .clsm');
-  if(q&&LIVE.club){q.innerHTML=`<div class="vs">${crest(LIVE.h)}<span>${a}-${b}</span>${crest(LIVE.aw)}</div><small style="color:#ffd84d;font-weight:700">● ${LIVE.min}'</small>`;}
+  if(q&&LIVE.club){q.innerHTML=`<div class="vs">${crest(LIVE.h)}<span>${a}-${b}</span>${crest(LIVE.aw)}</div><small style="color:${col};font-weight:700">● ${LIVE.lab}</small>`;}
+}
+function liveFin(){
+  const L=LIVE; clearInterval(L.t); LIVE=null; ST.setItem(LK,'');
+  const bt=$('#mvPlayB'); if(bt){bt.disabled=false;bt.textContent='🎲 Simular partido';}
+  openSheet(L.id,L.l,L.n); draft=L.sc; paintDraft(); $('#okBtn').click();
+  if(mvS&&mvS.id===L.id)renderMv(); if(curSc==='club')renderClub();
+}
+function liveTick(){
+  if(!LIVE)return;
+  const e=liveEst(LIVE); LIVE.pm=e.pm; LIVE.lab=e.lab; LIVE.fase=e.fase;
+  if(e.fin)liveFin(); else paintLive();
+}
+function liveBuild(sv){      // crea el partido en curso a partir de lo guardado
+  const [n,l,id]=sv.key.split('|'), mc=(typeof miClub==='function')&&miClub();
+  LIVE={id,l,n:+n,key:sv.key,sc:sv.sc,mh:sv.mh,ma:sv.ma,a1:sv.a1,a2:sv.a2,t0:sv.t0,modo:sv.modo,h:sv.h,aw:sv.aw,club:!!(mc&&(mc.id===sv.h||mc.id===sv.aw)),pm:0,lab:"1'",fase:1};
+  const e=liveEst(LIVE); LIVE.pm=e.pm; LIVE.lab=e.lab; LIVE.fase=e.fase;
+  LIVE.t=setInterval(liveTick,LIVE.modo==='real'?1000:200);
+  if(e.fin)liveFin(); else paintLive();
 }
 function startLive(id,l,n){
   if(LIVE)return;
-  const {m}=mvCtx(), key=n+'|'+l+'|'+id; let sv=null; try{sv=JSON.parse(ST.getItem(LK));}catch(e){}
-  const mins=k=>Array.from({length:k},()=>1+Math.floor(Math.random()*90)).sort((a,b)=>a-b);
-  if(!sv||sv.key!==key){const sc=simScore(m.h,m.a); sv={key,sc:{h:+sc.h,a:+sc.a}}; sv.mh=mins(sv.sc.h); sv.ma=mins(sv.sc.a); ST.setItem(LK,JSON.stringify(sv));}  // fijado: recargar o salir no permite repetirlo
-  const mc=(typeof miClub==='function')&&miClub();
-  LIVE={id,l,n,key,sc:sv.sc,mh:sv.mh,ma:sv.ma,min:0,h:m.h,aw:m.a,club:!!(mc&&(mc.id===m.h||mc.id===m.a))};
-  paintLive();
-  LIVE.t=setInterval(()=>{
-    LIVE.min++; paintLive();
-    if(LIVE.min>=90){
-      clearInterval(LIVE.t); const L=LIVE; LIVE=null; ST.setItem(LK,'');
-      const bt=$('#mvPlayB'); if(bt){bt.disabled=false;bt.textContent='🎲 Simular partido';}
-      openSheet(L.id,L.l,L.n); draft=L.sc; paintDraft(); $('#okBtn').click();
-      if(mvS&&mvS.id===L.id)renderMv(); if(curSc==='club')renderClub();
-    }
-  },222);
+  const {m}=mvCtx(), key=n+'|'+l+'|'+id; let old=null; try{old=JSON.parse(ST.getItem(LK));}catch(e){}
+  const sc=old&&old.key===key&&old.sc?old.sc:(x=>({h:+x.h,a:+x.a}))(simScore(m.h,m.a));   // fijado: recargar o salir no permite repetirlo
+  const a1=1+Math.floor(Math.random()*4), a2=2+Math.floor(Math.random()*5)+(sc.h+sc.a>=5?1:0), tot=90+a1+a2;
+  const mins=k=>Array.from({length:k},()=>0.5+Math.random()*(tot-1)).sort((x,y)=>x-y);
+  const sv={key,sc,mh:mins(sc.h),ma:mins(sc.a),a1,a2,t0:Date.now(),modo:liveModo(),h:m.h,aw:m.a};
+  ST.setItem(LK,JSON.stringify(sv)); liveBuild(sv);
 }
+function liveResume(){       // al abrir la web: si había un partido en curso, sigue donde toca (o termina si ya acabó)
+  if(LIVE)return; let sv=null; try{sv=JSON.parse(ST.getItem(LK));}catch(e){}
+  if(!sv||!sv.t0||!sv.key||!sv.modo)return;
+  const [n,l,id]=sv.key.split('|');
+  try{if(+n!==CUR||ok(ctxN(+n,l).res[id])){ST.setItem(LK,'');return;}}catch(e){ST.setItem(LK,'');return;}
+  const fin=liveEst(sv).fin; liveBuild(sv); if(fin)toast('Tu partido terminó mientras estabas fuera');
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveTick();});
 $('#mvPlayB').onclick=e=>{
   e.stopPropagation();
   if(LIVE||!mvS||!puedeEditar(mvS.id,mvS.l,mvS.n))return;
@@ -5083,6 +5116,7 @@ function irAClub(){      // al entrar en la partida: Mi equipo
   CLB_STEP=0; renderClub(); tabMark('club'); $('#mtBtn').classList.remove('on'); $('#homeBtn').removeAttribute('aria-current'); window.scrollTo(0,0); hReset();
 }
 {const conMenu=$('#mm').classList.contains('open'); irAClub(); if(conMenu){openMenu();freshMenu=true;}}
+liveResume();
 </script>
 <script>
 /* Almacenamiento: IndexedDB (cientos de MB) con copia en memoria; si no se puede, localStorage */

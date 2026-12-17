@@ -4024,7 +4024,9 @@ function renderSeason(){
     <div class="shint">Empezar de cero borra todas las ligas, los ascensos y descensos y el historial.</div></div></div>`;
   $('#v-season').innerHTML=h;
 }
+function liveCancel(){ if(typeof LIVE!=='undefined'&&LIVE){clearInterval(LIVE.t);LIVE=null;} try{ST.setItem(LK,'');}catch(e){} const b=$('#mvPlayB'); if(b){b.disabled=false;b.textContent='🎲 Simular partido';} try{if(mvS)renderMv();}catch(e){} }
 function resetAll(){
+  liveCancel();
   POOL=JSON.parse(JSON.stringify(T3P));
   EADJ={};saveEJ();EV++;ELC=null;
   HIST=[];CUR=0;VIEW=0;DC={};MC={};PFQ=[];
@@ -4034,13 +4036,13 @@ function resetAll(){
   toast('Vuelves a empezar en '+SL(0));
 }
 const ARM={
-  clear:['Borrar resultados de esta temporada',()=>{LGS.forEach(l=>{CS[l].res={};saveL(l);});POK.forEach(k=>{CS[k]={res:{},pen:{},sig:CS[k].sig,fz:CS[k].fz};saveL(k);});applyCtx();wasComplete=false;curJ=1;renderSeason();if(tvOpen)renderTeamAll();toast('Resultados borrados');}],
+  clear:['Borrar resultados de esta temporada',()=>{liveCancel();LGS.forEach(l=>{CS[l].res={};saveL(l);});POK.forEach(k=>{CS[k]={res:{},pen:{},sig:CS[k].sig,fz:CS[k].fz};saveL(k);});applyCtx();wasComplete=false;curJ=1;renderSeason();if(tvOpen)renderTeamAll();toast('Resultados borrados');}],
   pkreset:['Restablecer equipos',()=>{NAMEO={};CRESTO={};ELO={};PKN='';saveCust();saveE();savePk();applyNames();refreshAll();if(tvOpen)renderTeamAll();renderMenu();toast('Equipos restablecidos');}],
   elo:['Restablecer todos los Elo',()=>{ELO={};EADJ={};saveE();saveEJ();EV++;ELC=null;if(tvOpen)renderTeamAll();toast('Elo restablecidos');}],
   all:['Empezar de cero desde '+SL(0),resetAll],
   newg:['Nueva partida',()=>{ST.removeItem(CLKEY);ST.removeItem(MFKEY);MISF.forEach(f=>{delete FIL[f.id];});MISF=[];clbArm=false;CLB_STEP=0;resetAll();irAClub();}],
   save:['Guardar partida',()=>{toast(saveGame()?'Partida guardada':noSpaceMsg());renderSeason();}],
-  load:['Cargar partida',()=>{if(!loadGame())toast('No se pudo cargar');}]
+  load:['Cargar partida',()=>{liveCancel();if(!loadGame())toast('No se pudo cargar');}]
 };
 let armBtn=null,armTm=null;
 var sExp=null;

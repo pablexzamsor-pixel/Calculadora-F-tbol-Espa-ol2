@@ -3128,7 +3128,7 @@ document.querySelectorAll('.step button[data-k]').forEach(b=>b.onclick=()=>{
 });
 $('#rndBtn').onclick=()=>{if(editM){draft=simScore(editM.h,editM.a);paintDraft();}};
 $('#okBtn').onclick=()=>{
-  if(editId){const id=editId, fsig=()=>JSON.stringify([curCtx(editL).cal[3],curCtx(editL).cal[4]]), own=isF2(editL)||isKO(editL)||isCupF(editL)||isXI(editL)||isCC(editL)||editL==='rp7'||editL==='tp', sig=isPO(editL)&&!own?fsig():'';
+  if(editId){const id=editId, fsig=()=>JSON.stringify([curCtx(editL).cal[3],curCtx(editL).cal[4]]), own=isF2(editL)||isKO(editL)||isCupF(editL)||isXI(editL)||isCC(editL)||editL==='rp7'||editL==='tp'||KCS(editL), sig=isPO(editL)&&!own?fsig():'';
     editX.res[id]={h:String(draft.h),a:String(draft.a)};
     if(isPO(editL)&&!own&&fsig()!==sig){const c=CS[editL];Object.keys(c.res).filter(k=>+k[0]>=3).forEach(k=>delete c.res[k]);Object.keys(c.pen).filter(k=>k[0]==='f').forEach(k=>delete c.pen[k]);}
     saveL(editL);afterChange(id);}

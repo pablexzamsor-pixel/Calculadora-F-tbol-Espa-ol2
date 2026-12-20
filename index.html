@@ -189,6 +189,7 @@ tbody tr[data-team]:active td{background:#eef0f3!important;transition:none}
 .mvic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .mvic svg circle{fill:#fff;stroke:none}
 .mvl{text-align:center;font-size:14.5px;font-weight:400;text-transform:uppercase;letter-spacing:.1px;line-height:1;padding:2px 12px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lmu td{animation:lmu 2.2s ease-out}.lmd td{animation:lmd 2.2s ease-out}@keyframes lmu{0%{background:#bfeccb}100%{background:transparent}}@keyframes lmd{0%{background:#ffd0d0}100%{background:transparent}}
 .mvg{text-align:center;color:#ffe83b;font-size:15px;font-weight:400;text-transform:uppercase;line-height:1;padding:5px 12px 0}.mvg:empty{display:none}
 .mvx{display:flex;align-items:flex-start;justify-content:space-between;padding:8px 0 0}
 .mvx>.sd{flex:none;width:146px;text-align:center}
@@ -3136,14 +3137,22 @@ function gmGoals(key,hh,aa){
   else{const r=rng(hashS('gol|'+key+'|'+hh+'|'+aa)), mk=s=>{const q=r(); return q<.05?{m:45,x:1+Math.floor(r()*3),s}:q<.12?{m:90,x:1+Math.floor(r()*5),s}:{m:1+Math.floor(r()*90),x:0,s};}; for(let i=0;i<hh;i++)out.push(mk('h')); for(let i=0;i<aa;i++)out.push(mk('a'));}
   return out.sort((p,q)=>p.m-q.m||p.x-q.x);
 }
+// Partidos simultáneos: al jugar un partido en directo, el resto de partidos de esa jornada (misma competición y día) se juegan a la vez
+const liveM=(id,l,n)=>{if(!LIVE||LIVE.l!==l||LIVE.n!==n)return null; if(LIVE.id===id)return LIVE; return (LIVE.ot||[]).find(q=>q.id===id)||null;};
+const liveSc=q=>({h:q.mh.filter(v=>v<=LIVE.pm).length,a:q.ma.filter(v=>v<=LIVE.pm).length});
+function liveOv(l,n){      // marcadores en vivo de la competición: {id:{h,a}}
+  if(typeof LIVE==='undefined'||!LIVE||LIVE.l!==l||LIVE.n!==n)return null;
+  const o={}; [LIVE,...(LIVE.ot||[])].forEach(q=>{o[q.id]=liveSc(q);}); return o;
+}
 function evHtml(){
   const {id,l,n}=mvS, {x}=mvCtx(), r=x.res[id], key=n+'|'+l+'|'+id;
   let hh,aa,en=false;
-  if(LIVE&&LIVE.id===id&&LIVE.l===l&&LIVE.n===n){const g=liveGoals(); hh=g[0]; aa=g[1]; en=true;}
+  const lm=liveM(id,l,n);
+  if(lm){const g=liveSc(lm); hh=g.h; aa=g.a; en=true;}
   else if(ok(r)){hh=+r.h; aa=+r.a;}
   else return '<div class="pc"><div class="jh">Goles</div><div class="empty">El partido aún no se ha jugado.</div></div>';
   let G;
-  if(en){const a1=LIVE.a1, vh=LIVE.mh.filter(v=>v<=LIVE.pm), va=LIVE.ma.filter(v=>v<=LIVE.pm); G=[...vh.map(v=>({...gmFmt(v,a1),s:'h'})),...va.map(v=>({...gmFmt(v,a1),s:'a'}))].sort((p,q)=>p.m-q.m||p.x-q.x);}
+  if(en){const a1=LIVE.a1, vh=lm.mh.filter(v=>v<=LIVE.pm), va=lm.ma.filter(v=>v<=LIVE.pm); G=[...vh.map(v=>({...gmFmt(v,a1),s:'h'})),...va.map(v=>({...gmFmt(v,a1),s:'a'}))].sort((p,q)=>p.m-q.m||p.x-q.x);}
   else G=gmGoals(key,hh,aa);
   const lb=g=>g.m+"'"+(g.x?'+'+g.x:'');
   const row=g=>`<div class="evr"><div class="ev-h">${g.s==='h'?`<span class="ic"><svg class="bl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="#222" stroke-width="1.5"/><polygon points="12,7.2 16.4,10.4 14.7,15.6 9.3,15.6 7.6,10.4" fill="#222"/><path d="M12 7.2V2M16.4 10.4l5-1.7M14.7 15.6l3 4.3M9.3 15.6l-3 4.3M7.6 10.4l-5-1.7" stroke="#222" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg></span><span class="gn">Gol</span>`:''}</div><b>${lb(g)}</b><div class="ev-a">${g.s==='a'?`<span class="gn">Gol</span><span class="ic"><svg class="bl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="#222" stroke-width="1.5"/><polygon points="12,7.2 16.4,10.4 14.7,15.6 9.3,15.6 7.6,10.4" fill="#222"/><path d="M12 7.2V2M16.4 10.4l5-1.7M14.7 15.6l3 4.3M9.3 15.6l-3 4.3M7.6 10.4l-5-1.7" stroke="#222" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg></span>`:''}</div></div>`;
@@ -3178,15 +3187,21 @@ function renderMv(){
     const md=mvS.tmode||'all';
     B.innerHTML=`<div class="bar"><select id="mvSel" aria-label="Jornada"></select><span class="car"></span></div>
       <div class="filters"><button class="mflt${md==='all'?' on':''}" data-mode="all">Todo</button><button class="mflt${md==='home'?' on':''}" data-mode="home">Local</button><button class="mflt${md==='away'?' on':''}" data-mode="away">Visitante</button></div>
-      <div class="info" id="mvInfo"></div><div class="scroll"><table id="mvTbl"></table></div><div class="foot"></div>`;
+      <div class="info" id="mvLv" style="color:#d33;font-weight:700"></div><div class="info" id="mvInfo"></div><div class="scroll"><table id="mvTbl"></table></div><div class="foot"></div>`;
     const tb=$('#mvTbl');
+    const lo=liveOv(l,n);
     withCtx(n,l,()=>{
+      if(lo){RES=Object.assign({},RES); for(const k in lo)if(!ok(RES[k]))RES[k]={h:String(lo[k].h),a:String(lo[k].a)};}
       $('#mvSel').innerHTML=jOptions();
       const v=Math.min(mvS.tj||lastWithResults(),JN); $('#mvSel').value=v;
       const {html,n:nn}=tableHtml(v,md,mvS.tcompact,null); tb.innerHTML=html; tb.classList.toggle('compact',!!mvS.tcompact);
       tb.querySelectorAll('tr[data-team]').forEach(tr=>{if(tr.dataset.team===m.h||tr.dataset.team===m.a)tr.classList.add('hl');});
       tb.querySelector('.less').onclick=e=>{e.stopPropagation();mvS.tcompact=!mvS.tcompact;renderMv();};
       try{$('#mvInfo').textContent=infoTxt(nn,v);}catch(e){}
+      if(lo){const rk=[...tb.querySelectorAll('tr[data-team]')].map(tr=>tr.dataset.team), pr=mvS.lrk||{};
+        rk.forEach((id,i)=>{if(pr[id]!=null&&pr[id]!==i){const tr=tb.querySelector(`tr[data-team="${id}"]`); if(tr)tr.classList.add(pr[id]>i?'lmu':'lmd');}});
+        mvS.lrk={}; rk.forEach((id,i)=>mvS.lrk[id]=i); const lv=$('#mvLv'); if(lv)lv.textContent=LIVE.fase===0?'● EN DIRECTO · Descanso':'● EN DIRECTO · '+LIVE.lab;}
+      else mvS.lrk=null;
     });
     $('#mvSel').onchange=function(){mvS.tj=+this.value;renderMv();};
     B.querySelectorAll('.mflt').forEach(b=>b.onclick=()=>{mvS.tmode=b.dataset.mode;renderMv();});
@@ -5086,7 +5101,7 @@ function simResto(hasta){
         if(!jor.has(x.l+'|'+x.j))return;
         if(x.h===mio||x.a===mio||(isPO(x.l)&&!poReady(x.l)))return;
         const cx=curCtx(x.l); if(ok(cx.res[x.id]))return;
-        const q=simScore(x.h,x.a); cx.res[x.id]={h:String(q.h),a:String(q.a)};
+        const q=(LIVEPRE&&LIVEPRE[x.l+'|'+x.id])||simScore(x.h,x.a); cx.res[x.id]={h:String(q.h),a:String(q.a)};
         if(L)eloStep(L.r,x.h,x.a,q.h,q.a); tocadas.add(x.l);
       }));
       if(!tocadas.size)break;
@@ -5098,6 +5113,7 @@ function simResto(hasta){
   applyCtx(); if(mvS)renderMv(); if(tvOpen)renderTeamAll(); renderClub(); checkDone();
 }
 // Partido en directo con reloj por hora de inicio: sigue aunque cierres la web. Modo 'rapida' (~25 s) o 'real' (90 min reales + 15 de descanso + descuentos)
+var LIVEPRE=null;
 const LK='calc-futbol-live', LMK='tegmen-live-modo';
 const liveModo=()=>{try{return ST.getItem(LMK)==='real'?'real':'rapida';}catch(e){return 'rapida';}};
 const LV_U={rapida:1000,real:60000}, LV_BR={rapida:5000,real:900000};
@@ -5125,11 +5141,20 @@ function paintLive(){
     if(rs){rs.textContent=a+'-'+b;rs.classList.add('set');}   if(sm)sm.innerHTML=`<span style="color:${col};font-weight:700">${LIVE.lab}</span>`;
     if(bt){bt.disabled=true;bt.textContent=LIVE.fase===0?'☕ Descanso':'⏱ Jugando…';}
   }
+  {const oo=mvS&&liveM(mvS.id,mvS.l,mvS.n); if(oo&&oo!==LIVE){const z=liveSc(oo), rs=$('#mvRs'), sm=document.querySelector('#mvX .c small');
+      if(rs){rs.textContent=z.h+'-'+z.a;rs.classList.add('set');} if(sm)sm.innerHTML=`<span style="color:${col};font-weight:700">${LIVE.lab}</span>`;
+      if(mvS.tab==='ev'){const sg=z.h+'-'+z.a; if(LIVE.evs2!==sg){LIVE.evs2=sg;evPaint();}}}}
+  {const ov=liveOv(LIVE.l,LIVE.n); if(ov){
+    const sg=Object.keys(ov).map(k=>k+':'+ov[k].h+'-'+ov[k].a).join(',');
+    if(mvS&&mvS.tab==='tab'&&mvS.l===LIVE.l&&mvS.n===LIVE.n){const lv=$('#mvLv'); if(lv)lv.textContent=(LIVE.fase===0?'● EN DIRECTO · Descanso':'● EN DIRECTO · '+LIVE.lab); if(LIVE.tsig!==sg){LIVE.tsig=sg;renderMv();}}
+    if(typeof curSc!=='undefined'&&curSc==='league'&&LG===LIVE.l&&VIEW===LIVE.n){document.querySelectorAll('#matches .rs[data-id]').forEach(b=>{const z=ov[b.dataset.id]; if(z&&!ok(RES[b.dataset.id])){b.textContent=z.h+'-'+z.a;b.classList.add('set');}});}
+  }}
   const q=document.querySelector('[data-sim-club] .clsm');
   if(q&&LIVE.club){q.innerHTML=`<div class="vs">${crest(LIVE.h)}<span>${a}-${b}</span>${crest(LIVE.aw)}</div><small style="color:${col};font-weight:700">● ${LIVE.lab}</small>`;}
 }
 function liveFin(){
   const L=LIVE; clearInterval(L.t); LIVE=null; ST.setItem(LK,''); try{gmSave(L.key,L.mh,L.ma,L.a1);}catch(e){}
+  LIVEPRE={}; (L.ot||[]).forEach(q=>{LIVEPRE[L.l+'|'+q.id]=q.sc; try{gmSave(L.n+'|'+L.l+'|'+q.id,q.mh,q.ma,L.a1);}catch(e){}}); setTimeout(()=>{LIVEPRE=null;},1500);
   const bt=$('#mvPlayB'); if(bt){bt.disabled=false;bt.textContent='🎲 Simular partido';}
   LFIN=true; try{openSheet(L.id,L.l,L.n); draft=L.sc; paintDraft(); $('#okBtn').click();}finally{LFIN=false;}
   if(mvS&&mvS.id===L.id)renderMv(); if(curSc==='club')renderClub();
@@ -5141,7 +5166,7 @@ function liveTick(){
 }
 function liveBuild(sv){      // crea el partido en curso a partir de lo guardado
   const [n,l,id]=sv.key.split('|'), mc=(typeof miClub==='function')&&miClub();
-  LIVE={id,l,n:+n,key:sv.key,sc:sv.sc,mh:sv.mh,ma:sv.ma,a1:sv.a1,a2:sv.a2,t0:sv.t0,modo:sv.modo,h:sv.h,aw:sv.aw,club:!!(mc&&(mc.id===sv.h||mc.id===sv.aw)),pm:0,lab:"1'",fase:1};
+  LIVE={id,l,n:+n,key:sv.key,sc:sv.sc,mh:sv.mh,ma:sv.ma,a1:sv.a1,a2:sv.a2,t0:sv.t0,modo:sv.modo,h:sv.h,aw:sv.aw,ot:sv.ot||[],club:!!(mc&&(mc.id===sv.h||mc.id===sv.aw)),pm:0,lab:"1'",fase:1};
   const e=liveEst(LIVE); LIVE.pm=e.pm; LIVE.lab=e.lab; LIVE.fase=e.fase;
   LIVE.t=setInterval(liveTick,LIVE.modo==='real'?1000:200);
   if(e.fin)liveFin(); else paintLive();
@@ -5152,7 +5177,10 @@ function startLive(id,l,n){
   const sc=old&&old.key===key&&old.sc?old.sc:(x=>({h:+x.h,a:+x.a}))(simScore(m.h,m.a));   // fijado: recargar o salir no permite repetirlo
   const a1=1+Math.floor(Math.random()*4), a2=2+Math.floor(Math.random()*5)+(sc.h+sc.a>=5?1:0), tot=90+a1+a2;
   const mins=k=>Array.from({length:k},()=>0.5+Math.random()*(tot-1)).sort((x,y)=>x-y);
-  const sv={key,sc,mh:mins(sc.h),ma:mins(sc.a),a1,a2,t0:Date.now(),modo:liveModo(),h:m.h,aw:m.a};
+  let ot=old&&old.key===key&&old.ot?old.ot:null;
+  if(!ot){ot=[]; try{const {x,j}=mvCtx();
+    (x.cal[j]||[]).forEach(q=>{if(q.id===id||ok(x.res[q.id]))return; const z=simScore(q.h,q.a); ot.push({id:q.id,h:q.h,a:q.a,sc:{h:+z.h,a:+z.a},mh:mins(z.h),ma:mins(z.a)});});}catch(e){ot=[];}}
+  const sv={key,sc,mh:mins(sc.h),ma:mins(sc.a),a1,a2,t0:Date.now(),modo:liveModo(),h:m.h,aw:m.a,ot};
   ST.setItem(LK,JSON.stringify(sv)); liveBuild(sv);
 }
 function liveResume(){       // al abrir la web: si había un partido en curso, sigue donde toca (o termina si ya acabó)

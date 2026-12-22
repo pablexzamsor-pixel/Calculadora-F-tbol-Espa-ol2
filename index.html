@@ -2813,7 +2813,7 @@ function eloSeasonStart(R,n,X){          // cada verano: se acercan a la media d
     const v=ts.map(t=>R[t]??baseElo(t)), mean=v.reduce((x,y)=>x+y,0)/v.length;
     ts.forEach((t,i)=>{
       let r=mean+(v[i]-mean)*0.9+(eHash(t,n)*30-15);
-      if(antes[t]&&ahora[t]>antes[t])r=Math.min(r,mean+(r-mean)*0.4)-25;   // recién descendido: pierde media plantilla
+      if(antes[t]&&ahora[t]>antes[t]){const h=baseElo(t); r-=10; if(r<h)r+=(h-r)*0.25; r=Math.min(r,v[i]);}   // recién descendido: conserva casi toda la plantilla, sin salir más fuerte de como bajó
       if(antes[t]&&ahora[t]<antes[t])r=Math.min(r,mean-30)-10;                 // recién ascendido: llega de los flojos
       const b=baseElo(t); if(r>b)r-=(r-b)*0.5;                             // crecer por encima de su historia cuesta mantenerlo
       R[t]=Math.max(1000,Math.min(2500,r));

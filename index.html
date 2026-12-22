@@ -669,6 +669,22 @@ body.edon .ov{z-index:70}
 .apz{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px}
 .apz.p{background:#fff4d6;color:#8a6a00}.apz.w{background:#e3f4dc;color:#2b7a12}.apz.l{background:#fde6e3;color:#b3321f}.apz.v{background:#e8eaef;color:#555}
 .aptabs{display:flex;gap:6px}.aptabs button{flex:1;background:#f2f4f7;border:0;border-radius:10px;font:inherit;font-size:13px;font-weight:600;padding:9px 2px;cursor:pointer;color:#555}.aptabs button.on{background:var(--green);color:#fff}
+
+#ovC{z-index:70}.calsh{max-height:92vh;gap:8px}
+.calh{display:flex;align-items:center;justify-content:space-between}.calh b{font-size:18px}.calh button{background:#f2f4f7;border:0;border-radius:10px;width:42px;height:36px;font-size:22px;cursor:pointer;color:#333}.calh button:disabled{opacity:.3}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;flex:none}
+.cgw{text-align:center;font-size:11px;font-weight:700;color:#8a9099}
+.cgd{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;height:46px;padding:3px 0;background:#f2f4f7;border:2px solid transparent;border-radius:9px;font:inherit;cursor:pointer;color:#222;min-width:0}
+.cgd b{font-size:13px;line-height:1.1}.cgd span{display:flex;align-items:center;justify-content:center;height:22px}.cgd .crs{width:19px;height:22px}.cgd i{width:5px;height:5px;border-radius:50%;background:#9aa0a8}
+.cgd.ps{background:#fff;color:#a4a9b1}.cgd.ps .crs{opacity:.55}.cgd.hy{background:var(--green);color:#fff}.cgd.hy i{background:#fff}.cgd.sl{border-color:#1b1d21}
+.xpl#calD{flex:none}.caldt{font-weight:700;font-size:13px;padding:9px 16px;background:#f7f8fa}
+.calv{display:block;width:100%;background:none;border:0;border-top:1px solid #eceef1;font:inherit;font-size:13.5px;color:var(--green);font-weight:600;text-align:center;padding:11px;cursor:pointer;box-sizing:border-box}
+#calAct{display:flex;flex-direction:column;gap:6px}#calAct .calv{border:0;padding:6px}
+.hoy{display:flex;align-items:center;gap:10px;margin:10px 12px;background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.1);padding:11px 12px;flex-wrap:wrap}
+.hoyf{flex:1;min-width:150px}.hoyf small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#8a9099}.hoyf b{font-size:15.5px}
+.hoyb{display:flex;gap:7px}.hoyb button{background:#eaf3e4;color:var(--green);border:0;border-radius:18px;padding:9px 13px;font:700 13.5px/1 inherit;font-family:inherit;cursor:pointer}.hoyb button.s{background:var(--green);color:#fff}
+#mvWait{display:none;text-align:center;padding:8px 16px 4px}#mvWait.on{display:block}#mvWait button{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:22px;padding:10px 20px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}
+.mday{background:#dceedb;font-family:var(--cond);font-weight:700;font-size:17px;text-transform:uppercase;padding:11px 16px;color:#343b42;border-top:1px solid #fff}
 </style>
 </head>
 <body>
@@ -685,7 +701,6 @@ body.edon .ov{z-index:70}
     <div class="dstrip" id="dStrip"></div>
   </div>
   <div class="dlist" id="dList"></div>
-  <input type="date" id="dDate" style="position:fixed;left:-200px;top:0;opacity:0">
 </div>
 
 <!-- Pantalla: Principal del equipo -->
@@ -792,6 +807,7 @@ body.edon .ov{z-index:70}
     <div class="mvt"><button class="tback" id="mvBack" aria-label="Atrás"><svg viewBox="0 0 28 28"><path d="M17 5 8 14l9 9"/></svg></button><button class="mvic" id="mvSim" aria-label="Simular partido"><svg viewBox="0 0 28 28"><rect x="5" y="5" width="18" height="18" rx="4"/><circle cx="10" cy="10" r="1.7"/><circle cx="18" cy="18" r="1.7"/><circle cx="14" cy="14" r="1.7"/></svg></button></div>
     <div class="mvl" id="mvLab"></div><div class="mvg" id="mvGl"></div>
     <div class="mvx" id="mvX"></div><div id="mvPlay"><button type="button" id="mvPlayB">🎲 Simular partido</button></div>
+    <div id="mvWait"></div>
     <div class="mvtabs"><button data-t="tab">Clasificación</button><button data-t="prev" class="on">Previa</button><button data-t="ev">Eventos</button><button data-t="ap" id="mvTabAp" style="display:none">Apuestas</button></div>
   </div>
   <div class="mvb" id="mvB"></div>
@@ -902,6 +918,16 @@ body.edon .ov{z-index:70}
     <label class="tel">Nombre corto<input id="teS" maxlength="22" autocomplete="off"></label>
     <div class="hint" id="teH"></div>
     <div class="srow"><button class="btn" id="teReset">Restablecer</button><button class="btn fill" id="teOk">Aceptar</button></div>
+  </div>
+</div>
+<div class="ov" id="ovC">
+  <div class="sheet xpsh calsh" role="dialog" aria-modal="true" aria-label="Calendario">
+    <div class="grab"></div>
+    <div class="calh"><button type="button" id="calPrev" aria-label="Mes anterior">‹</button><b id="calT"></b><button type="button" id="calNext" aria-label="Mes siguiente">›</button></div>
+    <div class="calg" id="calG"></div>
+    <div class="xpl" id="calD"></div>
+    <div id="calAct"></div>
+    <div class="srow"><button class="btn" id="calCl">Cerrar</button></div>
   </div>
 </div>
 <div class="ov" id="ovA">
@@ -3072,6 +3098,26 @@ function kcPhase(){      // ronda que se muestra en las copas: la elegida o, si 
   return ex.find(und)||ex[ex.length-1]||P[0];
 }
 const dtTxt=id=>{if(VIEW!==CUR)return '';try{const w=matchWhen(LG,id);if(!w)return '';const d=new Date(kD(w.day));return String(d.getUTCDate()).padStart(2,'0')+' '+DMES[d.getUTCMonth()]+' '+w.hr;}catch(e){return '';}};
+const CALM=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const CALD=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+// Partidos ordenados por días: fecha y hora de cada partido (también en temporadas pasadas)
+function fechaDe(id){
+  try{
+    if(VIEW===CUR)return matchWhen(LG,id);
+    const c=ctxN(VIEW,LG), out={}; schedLeague(LG,VIEW,c,isPO(LG)?(KCS(LG)?cupDates(LG,VIEW):[]):lgDates(LG,c.jn,VIEW),isPO(LG)?poTier(LG):null,out);
+    for(const k in out){const x=out[k].find(q=>q.id===id); if(x)return{day:k,hr:x.hr};}
+  }catch(e){}
+  return null;
+}
+function porDias(items){      // items: [{id,html(hora)}]
+  const L=items.map((it,i)=>({...it,i,w:fechaDe(it.id)})).sort((a,b)=>{const x=a.w?a.w.day+a.w.hr.padStart(5,'0'):'9', y=b.w?b.w.day+b.w.hr.padStart(5,'0'):'9'; return x<y?-1:x>y?1:a.i-b.i;});
+  let h='', ult='';
+  L.forEach(it=>{let t='';
+    if(it.w){const d=new Date(kD(it.w.day)); if(it.w.day!==ult){ult=it.w.day; h+=`<div class="mday">${CALD[d.getUTCDay()]} ${d.getUTCDate()} ${CALM[d.getUTCMonth()]}</div>`;}
+      t=d.getUTCDate()+' '+DMES[d.getUTCMonth()]+' '+it.w.hr;}
+    h+=it.html(t);});
+  return h;
+}
 function renderMatchesPO(){
   $('#simM').style.display='none';
   $('#v-partidos').classList.add('po');
@@ -3080,12 +3126,12 @@ function renderMatchesPO(){
   if(!sem.length){html=`<div class="phc"><div class="empty">${isXI(LG)?'Se jugará la próxima temporada: todavía no hay campeones de la temporada anterior':'Los partidos aparecerán cuando termine la liga'}</div></div>`;}
   else PO_PH[LG].filter(p=>!KCS(LG)||p[2]===kcPhase()[2]).forEach(([title,ties,ph])=>{
     html+=`<div class="phc" data-ph="${ph}"><div class="jh">${title}</div>`;
+    const unicos=[];
     ties.forEach(([key,j1,j2,n])=>{
       const m1=(JORN[j1]||[])[n-1], m2=(JORN[j2]||[])[n-1];
       if(!m1){html+='<div class="tpend">Por determinar</div>';return;}
       const t=B.ties.find(q=>q.key===key);
-      if(KCS(LG)){const dl=m=>VIEW===CUR?whenTxt(LG,m.id):'';
-        if(!m2){html+=mrow(m1,dl(m1))+(t&&t.pen?`<div class="tpen" style="background:#fff">Empate: pasa ${MN(t.w)} en los penaltis</div>`:'');return;}}
+      if(!m2&&(KCS(LG)||!t||!t.bc)){unicos.push({id:m1.id,html:hora=>mrow(m1,title,null,null,null,hora)+(t&&t.pen?`<div class="tpen" style="background:#fff">Empate: pasa ${MN(t.w)} en los penaltis</div>`:'')});return;}
       let sc='-',wa='',wb='',pen='';
       if(t){
         const first=t.a===m1.h; sc=`${first?t.ga:t.gb}-${first?t.gb:t.ga}`;
@@ -3096,6 +3142,7 @@ function renderMatchesPO(){
       html+=`<div class="tsum"><span class="a ${wa}">${MN(m1.h)}</span><span class="sc">${sc}</span><span class="b ${wb}">${MN(m1.a)}</span></div>${pen}`;
       html+=m2?mrow(m1,'Primer partido',null,null,null,dtTxt(m1.id))+mrow(m2,'Segundo partido',null,null,null,dtTxt(m2.id)):mrow(m1,'Partido único',null,null,null,dtTxt(m1.id));
     });
+    html+=porDias(unicos);
     html+='</div>';
   });
   $('#matches').innerHTML=html;
@@ -3109,14 +3156,14 @@ function renderMatches(){
   if(isPO(LG)){renderMatchesPO();return;}
   $('#simM').style.display=''; $('#v-partidos').classList.remove('po'); $('#clearJ').textContent='Borrar resultados de la jornada';
   let html='';
-  JORN[curJ].forEach(m=>{
+  html=porDias(JORN[curJ].map(m=>({id:m.id,html:hora=>{
     const H=TM[m.h],A=TM[m.a];
-    html+=`<div class="m" data-row="${m.id}"><span class="fin">FIN</span>
+    return `<div class="m" data-row="${m.id}"><span class="fin">FIN</span>
       <div class="jl">${rn(LG,curJ)}</div>
       <div class="hn" data-team="${m.h}">${MN(m.h)}${crest(m.h)}</div>
       <button class="rs" data-id="${m.id}" aria-label="Resultado ${H.short} contra ${A.short}">-</button>
-      <div class="an" data-team="${m.a}">${crest(m.a)}${MN(m.a)}</div></div>`;
-  });
+      <div class="an" data-team="${m.a}">${crest(m.a)}${MN(m.a)}</div>${hora?`<div class="mdt">${hora}</div>`:''}</div>`;
+  }})));
   $('#jh').textContent=rn(LG,curJ);
   $('#matches').innerHTML=html||'<div class="empty">Los partidos aparecerán cuando termine la liga</div>';
   JORN[curJ].forEach(m=>updateRow(m.id));
@@ -3129,6 +3176,9 @@ const clamp=v=>Math.max(0,Math.min(20,v|0));
 function paintDraft(){$('#dh').value=draft.h;$('#da').value=draft.a;}
 var LFIN=false;      // true mientras termina un partido en directo (se guarda aunque no estés en la pantalla Club)
 function puedeEditar(id,l,n){
+  if(!miTurno(id,l,n))return false; if(LFIN)return true; const w=matchWhen(l,id); return !w||w.day<=gameDay();
+}
+function miTurno(id,l,n){
   const cs=(curSc==='club'||LFIN)?(miClub()?[miClub().id]:espIds()):[]; if(!cs.length)return false;
   const j=+id.split('-')[0], x=ctxN(n,l), m=(x.cal[j]||[]).find(q=>q.id===id), t=m&&cs.find(q=>m.h===q||m.a===q); if(!t)return false;
   if(ok(x.res[id]))return false; const s=proxPartido(t); return !!s&&s.x.id===id&&s.x.l===l;
@@ -3247,6 +3297,7 @@ function renderMv(){
   const r=x.res[id], done=ok(r);
   $('#mvLab').textContent=`${LGC[l].n} ${rn(l,j)}`.replace(/ · (primer partido|segundo partido|ida|vuelta)$/i,''); $('#mvGl').textContent=mvGlobal();
   const sd=(t)=>`<div class="sd"><button class="mvtm" data-team="${t}"><span class="ring"><i>${crest(t)}</i></span><span class="nm2">${TM[t].name}</span></button></div>`;
+  {const w=miTurno(mvS.id,mvS.l,n)&&matchWhen(mvS.l,mvS.id), fut=w&&w.day>gameDay(); const mw=$('#mvWait'); mw.classList.toggle('on',!!fut); mw.innerHTML=fut?`<button type="button" data-cal-open>🗓 Se juega el ${dLargo(w.day).toLowerCase()} · Calendario</button>`:'';}
   $('#mv').classList.toggle('solo',!puedeEditar(mvS.id,mvS.l,n));
   $('#mv').classList.toggle('jugar',puedeEditar(mvS.id,mvS.l,n)&&!ok(ctxN(n,mvS.l).res[mvS.id]));
   $('#mvX').innerHTML=sd(m.h)+`<div class="c"><button class="rs${done?' set':''}" id="mvRs" aria-label="Poner resultado">${done?rsTxt(n,mvS.l,id,r):'-'}</button><small>${done?'Finalizado':n===CUR?`<span style="white-space:nowrap;font-size:.9em">${whenTxt(l,m.id)}</span>`:'Sin jugar'}</small></div>`+sd(m.a);
@@ -3363,6 +3414,7 @@ $('#mvBack').onclick=goBack;
   },{passive:true});
 })(); $('#mv2Back').onclick=goBack;
 $('#mv').addEventListener('click',e=>{
+  if(e.target.closest('#mvWait [data-cal-open]')){calOpen();return;}
   if(e.target.closest('#mvRs')){openSheet(mvS.id,mvS.l,mvS.n);return;}
   if(mvS&&mvS.tab==='ap'){
     const am=e.target.closest('[data-apm]'); if(am){const k=am.dataset.apm; if(mvS.apOpen.has(k))mvS.apOpen.delete(k); else mvS.apOpen.add(k); apPaint(); return;}
@@ -4417,7 +4469,7 @@ const ARM={
   pkreset:['Restablecer equipos',()=>{NAMEO={};CRESTO={};ELO={};PKN='';saveCust();saveE();savePk();applyNames();refreshAll();if(tvOpen)renderTeamAll();renderMenu();toast('Equipos restablecidos');}],
   elo:['Restablecer todos los Elo',()=>{ELO={};EADJ={};saveE();saveEJ();EV++;ELC=null;if(tvOpen)renderTeamAll();toast('Elo restablecidos');}],
   all:['Empezar de cero desde '+SL(0),resetAll],
-  newg:['Nueva partida',()=>{ST.removeItem(CLKEY);ST.removeItem(MFKEY);MISF.forEach(f=>{delete FIL[f.id];});MISF=[];clbArm=false;CLB_STEP=0;resetAll();irAClub();}],
+  newg:['Nueva partida',()=>{ST.removeItem(CLKEY);ST.removeItem(MFKEY);ST.removeItem(HK);MISF.forEach(f=>{delete FIL[f.id];});MISF=[];clbArm=false;CLB_STEP=0;resetAll();irAClub();}],
   save:['Guardar partida',()=>{toast(saveGame()?'Partida guardada':noSpaceMsg());renderSeason();}],
   load:['Cargar partida',()=>{liveCancel();if(!loadGame())toast('No se pudo cargar');}]
 };
@@ -4954,14 +5006,13 @@ function renderDay(){
       (ms.length>lim?`<button class="dmore" data-more="${l}">Ver los ${ms.length} partidos</button>`:'')+`</div>`;
   }).join('');
 }
-function goMatches(){closeMenu(); if(tvOpen)closeTeam(); if(curSc!=='matches')nav('matches',-1); dSel=vToday(); renderStrip(); renderDay(); window.scrollTo(0,0); hReset();}
+function goMatches(){closeMenu(); if(tvOpen)closeTeam(); if(curSc!=='matches')nav('matches',-1); syncHoy(); dSel=hayEquipo()?gameDay():vToday(); renderStrip(); renderDay(); window.scrollTo(0,0); hReset();}
 $('#mtBtn').onclick=()=>{if(curSc==='matches'){window.scrollTo(0,0);return;}goMatches();};
 $('#dMenu').onclick=leaveToMenu;
 $('#dStrip').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;dSel=b.dataset.d;dOpen={};renderStrip();renderDay();window.scrollTo(0,0);});
 $('#dFind').onclick=()=>{const s=$('#dSr');s.classList.toggle('on');if(s.classList.contains('on'))$('#dQ').focus();else{$('#dQ').value='';renderDay();}};
 $('#dQ').addEventListener('input',renderDay);
-$('#dCal').onclick=()=>{const i=$('#dDate');i.value=dSel||vToday();try{i.showPicker();}catch(e){i.focus();i.click();}};
-$('#dDate').onchange=function(){if(!this.value)return;dSel=this.value;dOpen={};renderStrip();renderDay();};
+$('#dCal').onclick=()=>calOpen(true);
 // deslizar a izquierda/derecha para cambiar de día: la lista sigue al dedo y el día nuevo entra por el lado contrario
 let dAnim=false;
 function stripTo(){const b=$('#dStrip').querySelector('.on'); if(b)$('#dStrip').scrollTo({left:b.offsetLeft-($('#dStrip').clientWidth-b.offsetWidth)/2,behavior:'smooth'});}
@@ -5025,7 +5076,7 @@ function goBack(){
 }
 function closeSheets(){
   let c=false;
-  [['#ovT',closeTe],['#ovL',closeLe],['#ovP',closePk],['#ovE',closeElo],['#ov',closeSheet],['#ovM',closeM],['#ovF',closeFin],['#ovS',()=>$('#ovS').classList.remove('open')],['#ovX',()=>$('#ovX').classList.remove('open')],['#ovA',apClose]].forEach(([q,f])=>{if($(q)&&$(q).classList.contains('open')){f();c=true;}});
+  [['#ovT',closeTe],['#ovL',closeLe],['#ovP',closePk],['#ovE',closeElo],['#ov',closeSheet],['#ovM',closeM],['#ovF',closeFin],['#ovS',()=>$('#ovS').classList.remove('open')],['#ovX',()=>$('#ovX').classList.remove('open')],['#ovA',apClose],['#ovC',calClose]].forEach(([q,f])=>{if($(q)&&$(q).classList.contains('open')){f();c=true;}});
   return c;
 }
 window.addEventListener('popstate',e=>{
@@ -5130,15 +5181,10 @@ function cuadroCal(id){      // cuadro pequeño: solo el próximo partido (o el 
   return `<div class="clk" data-cal role="button" tabindex="0"><div class="clkh">Calendario<span>›</span></div>${c}</div>`;
 }
 const proxPartido=id=>partidosDe(id).find(p=>!ok(p.r));
-function textoDia(id){      // el día de la partida: el del próximo partido por jugar
-  const all=partidosDe(id), p=all.find(q=>!ok(q.r))||all[all.length-1]; if(!p)return'';
-  const d=new Date(kD(p.k));
-  return `Hoy es ${DSEM[d.getUTCDay()].toLowerCase()} ${d.getUTCDate()} ${DMES[d.getUTCMonth()].toLowerCase()} ${d.getUTCFullYear()}`;
-}
 function cuadroSim(id){
   const p=proxPartido(id);
   const lv=LIVE&&p&&LIVE.id===p.x.id&&LIVE.l===p.x.l?liveGoals():null;
-  const c=lv?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>${lv[0]}-${lv[1]}</span>${crest(p.x.a)}</div><small style="color:#ffd84d;font-weight:700">● ${LIVE.lab}</small></div>`:p?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>vs</span>${crest(p.x.a)}</div><small>Ver partido</small></div>`:`<div class="clsm"><small>${completeAll()?'Temporada terminada':'🎲 Acabar temporada'}</small></div>`;
+  const c=lv?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>${lv[0]}-${lv[1]}</span>${crest(p.x.a)}</div><small style="color:#ffd84d;font-weight:700">● ${LIVE.lab}</small></div>`:p?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>vs</span>${crest(p.x.a)}</div><small>${p.k<=gameDay()?'¡Hoy! Ver partido':dLargo(p.k)}</small></div>`:`<div class="clsm"><small>${completeAll()?'Temporada terminada':'🎲 Acabar temporada'}</small></div>`;
   return `<div class="clk" data-sim-club role="button" tabindex="0"><div class="clkh">Partido<span>›</span></div>${c}</div>`;
 }
 function cuadroTabla(id,l){
@@ -5159,38 +5205,11 @@ function diaPendiente(){
   const D=schedAll();
   return Object.keys(D).sort().find(k=>D[k].some(x=>!(isPO(x.l)&&!poReady(x.l))&&!ok(curCtx(x.l).res[x.id])))||'';
 }
-function simSemana(){
-  if(LIVE){toast('Hay un partido en juego');return;}      // sin partido propio: avanza una semana (de martes a lunes) en todas las competiciones
-  const k=diaPendiente(); if(!k)return;
-  const t=kD(k); simResto(dK(t+((1-new Date(t).getUTCDay()+7)%7)*DMS)); toast('Semana simulada');
-}
-function cuadroSemana(){
-  const k=diaPendiente(), d=k&&new Date(kD(k));
-  const dia=d?`<div class="cldia">Hoy es ${DSEM[d.getUTCDay()].toLowerCase()} ${d.getUTCDate()} ${DMES[d.getUTCMonth()].toLowerCase()} ${d.getUTCFullYear()}</div>`:'';
-  return {dia, caja:`<div class="clk" data-semana role="button" tabindex="0"><div class="clkh">Jornada<span>›</span></div><div class="clsm"><small>${k?'🎲 Simular semana':'Temporada terminada'}</small></div></div>`};
-}
 const botonNueva=()=>completeAll()?`<div class="clv" style="padding:20px 24px 0"><button type="button" class="clb" data-nueva>Empezar la temporada ${SL(CUR+1)}</button>${miClub()?'<button type="button" class="clb" data-resumen style="margin-top:10px;background:#fff;color:var(--green);border:1.5px solid var(--green)">Ver resumen de la temporada</button>':''}</div>`:'';
 function simResto(hasta){
   if(typeof LIVE!=='undefined'&&LIVE){toast('Hay un partido en juego');return;}
-  const c=miClub(), mio=c&&compite(c.id)?c.id:null;
-  const correr=lim=>{
-    for(let g=0;g<40;g++){
-      const D=schedAll(), L=EAUTO.on?eloAll():null, tocadas=new Set();
-      const dias=Object.keys(D).sort(), jor=new Set();
-      dias.filter(k=>k<=lim).forEach(k=>D[k].forEach(x=>jor.add(x.l+'|'+x.j)));   // jornadas que ya han empezado: se juegan enteras
-      dias.forEach(k=>D[k].forEach(x=>{
-        if(!jor.has(x.l+'|'+x.j))return;
-        if(x.h===mio||x.a===mio||(isPO(x.l)&&!poReady(x.l)))return;
-        const cx=curCtx(x.l); if(ok(cx.res[x.id]))return;
-        const q=(LIVEPRE&&LIVEPRE[x.l+'|'+x.id])||simScore(x.h,x.a); cx.res[x.id]={h:String(q.h),a:String(q.a)};
-        if(L)eloStep(L.r,x.h,x.a,q.h,q.a); tocadas.add(x.l);
-      }));
-      if(!tocadas.size)break;
-      tocadas.forEach(saveL);
-    }
-  };
-  correr(hasta);
-  if(mio&&!proxPartido(mio))correr('9999');   // ya no te quedan partidos: se cierra la temporada
+  const antes=gameDay(); correrHasta(hasta);
+  const ks=Object.keys(schedAll()).sort(), d=hasta>(ks[ks.length-1]||hasta)?ks[ks.length-1]:hasta; if(d>antes)hoySet(d);
   applyCtx(); if(mvS)renderMv(); if(tvOpen)renderTeamAll(); renderClub(); checkDone();
 }
 // Partido en directo con reloj por hora de inicio: sigue aunque cierres la web. Modo 'rapida' (~25 s) o 'real' (90 min reales + 15 de descanso + descuentos)
@@ -5263,8 +5282,9 @@ function startLive(id,l,n){
   const mins=k=>Array.from({length:k},()=>0.5+Math.random()*(tot-1)).sort((x,y)=>x-y);
   let ot=old&&old.key===key&&old.ot?old.ot:null;
   if(!ot){ot=[]; try{const {x,j}=mvCtx();
-    (x.cal[j]||[]).forEach(q=>{if(q.id===id||ok(x.res[q.id]))return; const z=simScore(q.h,q.a); ot.push({id:q.id,h:q.h,a:q.a,sc:{h:+z.h,a:+z.a},mh:mins(z.h),ma:mins(z.a)});});
-    const hasta=finJornada(l,id);      // equipos seguidos en otras competiciones: su partido de esos días se juega a la vez
+    const dia=(matchWhen(l,id)||{}).day, hoyIds=new Set((schedAll()[dia]||[]).filter(z=>z.l===l).map(z=>z.id));
+    (x.cal[j]||[]).forEach(q=>{if(q.id===id||ok(x.res[q.id])||(dia&&!hoyIds.has(q.id)))return; const z=simScore(q.h,q.a); ot.push({id:q.id,h:q.h,a:q.a,sc:{h:+z.h,a:+z.a},mh:mins(z.h),ma:mins(z.a)});});
+    const hasta=dia;      // equipos seguidos en otras competiciones: su partido de esos días se juega a la vez
     espIds().forEach(t=>{const p=proxPartido(t); if(!p||!hasta||p.k>hasta)return; const q=p.x; if((q.id===id&&q.l===l)||ot.some(o=>o.id===q.id&&(o.l||l)===q.l))return;
       const z=simScore(q.h,q.a); ot.push({id:q.id,l:q.l,h:q.h,a:q.a,sc:{h:+z.h,a:+z.a},mh:mins(z.h),ma:mins(z.a)});});}catch(e){ot=[];}}
   const sv={key,sc,mh:mins(sc.h),ma:mins(sc.a),a1,a2,t0:Date.now(),modo:liveModo(),h:m.h,aw:m.a,ot};
@@ -5286,7 +5306,7 @@ $('#mvPlayB').onclick=e=>{
 };
 $('#okBtn').addEventListener('click',()=>{
   if((curSc!=='club'&&!LFIN)||!editId||!puedeEditar(editId,editL,editN))return;
-  const hasta=finJornada(editL,editId); if(hasta)setTimeout(()=>simResto(hasta),0);
+  const w=matchWhen(editL,editId); if(w)setTimeout(()=>simResto(w.day),0);
 },true);
 $('#sGo').addEventListener('click',()=>setTimeout(()=>{if(curSc==='club')renderClub();},0));
 /* ----- Economía, estadio y cuerpo técnico ----- */
@@ -5650,18 +5670,18 @@ function renderClub(){
     $('#clubT').textContent=CLB_STEP?{cal:'Calendario',fin:'Finanzas',est:'Estadio',tec:'Cuerpo técnico',can:'Cantera',dir:'Directiva y reputación'}[clbSec]:'Mi equipo'; $('#clubBack').style.display=CLB_STEP?'':'none';
     if(CLB_STEP){B.innerHTML=clbSec==='fin'?verFinanzas(c):clbSec==='est'?verEstadio(c):clbSec==='tec'?verTecnico(c):clbSec==='can'?verCantera(c):clbSec==='dir'?verDirectiva(c):calClub(c.id);return;}
     B.innerHTML=`<div class="clhd"><button type="button" class="clesc" data-ficha aria-label="Ver el equipo">${crest(c.id)}</button><div class="cln">${escH(TM[c.id].short||TM[c.id].name)}<small>${l?escH(LGC[l].n):'Sin competición'} · ${SL(CUR)}</small></div><div class="clpr"><b>${dinero(c.caja)}</b><small>Dinero</small></div></div>`+
-      (compite(c.id)?`<div class="cldia">${textoDia(c.id)}</div>`:cuadroSemana().dia+'<div class="cln2">Tu club no compite esta temporada.</div>')+`<div class="clks">`+cuadroCal(c.id)+(compite(c.id)?cuadroSim(c.id):cuadroSemana().caja)+cuadroTabla(c.id,l)+cuadrosGestion(c)+`</div>${botonNueva()}<button type="button" class="clx" data-salir>${clbArm?'¿Seguro? Toca otra vez para dejar el club':'Dejar el club'}</button>`;
+      barraHoy()+(compite(c.id)?'':'<div class="cln2">Tu club no compite esta temporada.</div>')+`<div class="clks">`+cuadroCal(c.id)+(compite(c.id)?cuadroSim(c.id):'')+cuadroTabla(c.id,l)+cuadrosGestion(c)+`</div>${botonNueva()}<button type="button" class="clx" data-salir>${clbArm?'¿Seguro? Toca otra vez para dejar el club':'Dejar el club'}</button>`;
     return;
   }
   $('#clubBack').style.display=CLB_STEP?'':'none';
   $('#clubT').textContent=['Mi equipo','Elige país','Elige competición','Elige club'][CLB_STEP];
   const ids=CLB_STEP?[]:espIds();
-  if(ids.length){const w=cuadroSemana(), dos=ids.length>1;
-    B.innerHTML=(dos?`<div class="clhd"><div class="cln">Modo espectador<small>${ids.map(espNm).join(' y ')} · ${SL(CUR)}</small></div></div>`:espHead(ids[0]))+(w.dia||'<div class="cldia">Temporada terminada</div>')+
-      `<div class="clks">${ids.map(i=>espCard(i,dos)).join('')}</div><div class="clks">${espSig(ids)?cuadroSim(espSig(ids)):w.caja}${cuadroApuestas()}</div>`+
+  if(ids.length){const hoyB=barraHoy(), dos=ids.length>1;
+    B.innerHTML=(dos?`<div class="clhd"><div class="cln">Modo espectador<small>${ids.map(espNm).join(' y ')} · ${SL(CUR)}</small></div></div>`:espHead(ids[0]))+hoyB+
+      `<div class="clks">${ids.map(i=>espCard(i,dos)).join('')}</div><div class="clks">${espSig(ids)?cuadroSim(espSig(ids)):''}${cuadroApuestas()}</div>`+
       (dos?'':`<div class="clv" style="padding:18px 24px 0"><button type="button" class="clb esp" data-esp-mas>Seguir a otro equipo</button></div>`)+botonNueva()+
       ids.map(i=>`<button type="button" class="clx" data-esp-salir="${i}">Dejar de seguir a ${espNm(i)}</button>`).join('');return;}
-  if(!CLB_STEP){const w=cuadroSemana(); B.innerHTML=`<div class="clv">Todavía no tienes equipo.<button type="button" class="clb" data-comprar>Comprar un club</button><button type="button" class="clb esp" data-espectador>Modo espectador</button></div>${w.dia}<div class="clks">${w.caja}</div>${botonNueva()}`;return;}
+  if(!CLB_STEP){const hoyB=barraHoy(); B.innerHTML=`<div class="clv">Todavía no tienes equipo.<button type="button" class="clb" data-comprar>Comprar un club</button><button type="button" class="clb esp" data-espectador>Modo espectador</button></div>${hoyB}${botonNueva()}`;return;}
   const lgsC=LGS.slice().sort((a,b)=>lgOrder(a)-lgOrder(b)||LGS.indexOf(a)-LGS.indexOf(b)).filter(l=>!isPO(l)&&!isEUL(l));
   if(CLB_STEP===1){
     B.innerHTML='<div class="clc">'+PAISES.map(p=>[p,lgsC.filter(l=>paisL(l)===p.code).length]).filter(x=>x[1]).map(([p,n])=>`<div class="clp" data-pais="${p.code}"><span class="cpf">${p.f}</span><span class="cln">${escH(p.n)}<small>${n} ${n===1?'competición':'competiciones'}</small></span><i>›</i></div>`).join('')+'</div>';
@@ -5890,6 +5910,84 @@ function cuadroApuestas(){
   apSettle(); const o=apGet(), pe=o.bets.filter(b=>b.st==='p').length;
   return `<div class="clk" data-apu role="button" tabindex="0"><div class="clkh">Apuestas<span>›</span></div><div class="clsm"><b style="font-size:19px">${apE(o.saldo)}</b><small>${pe?pe+(pe===1?' pendiente':' pendientes'):'Sin pendientes'}</small></div></div>`;
 }
+/* ---------- Calendario de la partida: se avanza día a día ---------- */
+const HK='tegmen-hoy';
+const hayEquipo=()=>!!miClub()||espIds().length>0;
+const resDe=x=>isPO(x.l)?ctxN(CUR,x.l).res[x.id]:((CS[x.l]&&CS[x.l].res)||{})[x.id];
+const diaMas=(k,n)=>dK(kD(k)+n*DMS);
+function hoySet(d){try{ST.setItem(HK,JSON.stringify({n:CUR,d}));}catch(e){}}
+function gameDay(){
+  let o=null; try{o=JSON.parse(ST.getItem(HK)||'null');}catch(e){}
+  if(o&&o.n===CUR&&o.d)return o.d;
+  const D=schedAll(), ks=Object.keys(D).sort(); let d=ks[0]||'2026-08-15';
+  for(let i=ks.length-1;i>=0;i--)if(D[ks[i]].some(x=>ok(resDe(x)))){d=ks[i];break;}
+  const c=miClub(); if(c){const p=proxPartido(c.id); if(p&&p.k<d)d=p.k;}
+  hoySet(d); return d;
+}
+const mioPend=d=>{const c=miClub(); if(!c)return null; const p=proxPartido(c.id); return p&&p.k<=d&&!(isPO(p.x.l)&&!poReady(p.x.l))?p:null;};
+// juega (sin tu partido) todo lo que haya hasta ese día incluido
+function correrHasta(lim){
+  const c=miClub(), mio=c&&compite(c.id)?c.id:null; let tot=0;
+  for(let g=0;g<40;g++){
+    const D=schedAll(), L=EAUTO.on?eloAll():null, tocadas=new Set();
+    Object.keys(D).sort().filter(k=>k<=lim).forEach(k=>D[k].forEach(x=>{
+      if(x.h===mio||x.a===mio||(isPO(x.l)&&!poReady(x.l)))return;
+      const cx=curCtx(x.l); if(ok(cx.res[x.id]))return;
+      const q=(LIVEPRE&&LIVEPRE[x.l+'|'+x.id])||simScore(x.h,x.a); cx.res[x.id]={h:String(q.h),a:String(q.a)};
+      if(L)eloStep(L.r,x.h,x.a,q.h,q.a); tocadas.add(x.l); tot++;
+    }));
+    if(!tocadas.size)break;
+    tocadas.forEach(saveL);
+  }
+  return tot;
+}
+// nunca queda un partido de un día pasado sin jugar
+function syncHoy(){
+  if(!hayEquipo()||(typeof LIVE!=='undefined'&&LIVE))return;
+  const d=gameDay(), D=schedAll(), c=miClub(), mio=c?c.id:null;
+  if(Object.keys(D).some(k=>k<d&&D[k].some(x=>x.h!==mio&&x.a!==mio&&!(isPO(x.l)&&!poReady(x.l))&&!ok(curCtx(x.l).res[x.id])))){correrHasta(diaMas(d,-1)); applyCtx();}
+}
+function pasarDia(){
+  if(typeof LIVE!=='undefined'&&LIVE){toast('Hay un partido en juego');return;}
+  syncHoy(); const d=gameDay();
+  if(mioPend(d)){toast('Primero juega tu partido');return;}
+  if(!diaPendiente()){toast('La temporada ha terminado');return;}
+  const n=correrHasta(d), sig=diaMas(d,1); hoySet(sig);
+  applyCtx(); try{apSettle();}catch(e){}
+  if(n)toast(dLargo(d)+': '+n+(n===1?' partido jugado':' partidos jugados'));
+  calSel=sig; calMes=sig.slice(0,7);
+  if(mvS)renderMv(); if(tvOpen)renderTeamAll(); if(curSc==='club')renderClub(); if(curSc==='matches'){dSel=sig;renderStrip();renderDay();}
+  if($('#ovC').classList.contains('open'))calPaint();
+  checkDone();
+}
+function dLargo(k){const d=new Date(kD(k));return CALD[d.getUTCDay()]+' '+d.getUTCDate()+' '+CALM[d.getUTCMonth()].toLowerCase();}
+function barraHoy(){
+  syncHoy(); const d=gameDay(), y=d.slice(0,4), p=mioPend(d), fin=!diaPendiente();
+  return `<div class="hoy"><div class="hoyf"><small>${fin?'Temporada terminada':'Hoy es'}</small><b>${dLargo(d)} ${y}</b></div><div class="hoyb"><button type="button" data-cal-open>Calendario</button>${fin?'':p?'<button type="button" class="s" data-jugar>Jugar partido</button>':'<button type="button" class="s" data-pasar>Pasar día ›</button>'}</div></div>`;
+}
+let calMes='', calSel='', calPick=false;
+function calOpen(pick,k){calPick=!!pick; syncHoy(); calSel=k||(pick&&dSel)||gameDay(); calMes=calSel.slice(0,7); calPaint(); $('#ovC').classList.add('open');}
+function calClose(){$('#ovC').classList.remove('open');}
+function calMios(){const ids=miClub()?[miClub().id]:espIds(), m={}; ids.forEach(t=>partidosDe(t).forEach(p=>{(m[p.k]=m[p.k]||[]).push({...p,t});})); return m;}
+function calPaint(){
+  const D=schedAll(), hoy=hayEquipo()?gameDay():vToday(), mios=calMios(), [y,m]=calMes.split('-').map(Number);
+  const ks=Object.keys(D).sort(), min=(ks[0]||hoy).slice(0,7), max=(ks[ks.length-1]||hoy).slice(0,7);
+  $('#calT').textContent=CALM[m-1]+' '+y; $('#calPrev').disabled=calMes<=min; $('#calNext').disabled=calMes>=max;
+  const off=(new Date(utc(y,m-1,1)).getUTCDay()+6)%7, nd=new Date(utc(y,m,0)).getUTCDate();
+  let g=['L','M','X','J','V','S','D'].map(z=>`<span class="cgw">${z}</span>`).join('')+'<span></span>'.repeat(off);
+  for(let i=1;i<=nd;i++){const k=calMes+'-'+String(i).padStart(2,'0'), mi=mios[k];
+    const mk=mi?crest(mi[0].x.h===mi[0].t&&miClub()?mi[0].x.a:miClub()?mi[0].x.h:mi[0].t):(D[k]?'<i></i>':'');
+    g+=`<button type="button" class="cgd${k===hoy?' hy':k<hoy?' ps':''}${k===calSel?' sl':''}" data-k="${k}"><b>${i}</b><span>${mk}</span></button>`;}
+  $('#calG').innerHTML=g;
+  const mi=mios[calSel]||[], tot=(D[calSel]||[]).length;
+  let h=`<div class="caldt">${dLargo(calSel)}${calSel===hoy?' · Hoy':''}</div>`;
+  h+=mi.map(p=>{const x=p.x, r=resDe(x); return `<div class="apr" data-cal-m="${x.l}|${x.id}" role="button"><div class="apt"><b>${escH(apNm(x.h))} - ${escH(apNm(x.a))}</b><small>${escH(LGC[x.l]?LGC[x.l].n:'')}</small></div><div class="apn"><b>${ok(r)?r.h+'-'+r.a:x.hr}</b></div></div>`;}).join('');
+  h+=tot?`<button type="button" class="calv" data-cal-ver>Ver los ${tot} partidos del día ›</button>`:'<div class="calv">No hay partidos este día</div>';
+  $('#calD').innerHTML=h;
+  const eq=hayEquipo()&&!calPick, p=eq&&mioPend(hoy), fin=!diaPendiente();
+  $('#calAct').innerHTML=(eq&&!fin?(p?'<button type="button" class="apgo" data-jugar>Jugar tu partido para seguir</button>':'<button type="button" class="apgo" data-pasar>Pasar al día siguiente ›</button>'):'')+(miClub()&&!calPick?'<button type="button" class="calv" data-cal-lista>Todos los partidos de tu equipo ›</button>':'');
+}
+function irPartido(){const p=mioPend(gameDay()); calClose(); if(p)openMatch(p.x.id,p.x.l,CUR);}
 function espCard(id,compact){      // modo espectador (solo visual): la próxima jornada del equipo; compacto si se siguen dos equipos
   const all=partidosDe(id), p=all.find(q=>!ok(q.r))||all[all.length-1];
   let c='<div class="cln2">Este equipo no tiene partidos esta temporada.</div>';
@@ -5929,14 +6027,16 @@ $('#clubB').addEventListener('click',e=>{
     openMatch(p.x.id,p.x.l,CUR); return;
   }
   if(e.target.closest('[data-ficha]')){const c=miClub(), l=c&&ligaDe(c.id); if(!c)return; if(l)setLeague(l); openTeam(c.id); return;}
-  if(e.target.closest('[data-semana]')){simSemana();return;}
+  if(e.target.closest('[data-pasar]')){pasarDia();return;}
+  if(e.target.closest('[data-cal-open]')){calOpen();return;}
+  if(e.target.closest('[data-jugar]')){irPartido();return;}
   if(e.target.closest('[data-tabla]')){
     const c=miClub(), l=c&&ligaDe(c.id); if(!l)return;
     setLeague(l); nav('league',1); mainPager.show(1,false); clbVolver=true; return;
   }
   if(e.target.closest('[data-resumen]')){openFin();return;}
   if(e.target.closest('[data-nueva]')){advanceSeason();renderClub();window.scrollTo(0,0);return;}
-  if(e.target.closest('[data-cal]')){clbSec='cal';clubPaso(1);hPush();return;}
+  if(e.target.closest('[data-cal]')){calOpen();return;}
   const m=e.target.closest('[data-id]'); if(m)openMatch(m.dataset.id,m.dataset.l,CUR);
 });
 $('#clubBack').onclick=goBack;
@@ -5954,6 +6054,20 @@ $('#ovA').addEventListener('click',e=>{
   const t=e.target.closest('[data-aptab]'); if(t){apTab=t.dataset.aptab;apSheetPaint();return;}
   if(e.target.closest('[data-ap-reset]')){const o=apGet();o.saldo=500;apPut(o);apSheetPaint();renderClub();return;}
   const r=e.target.closest('[data-ap-ir]'); if(r){const [n2,l2,i2]=r.dataset.apIr.split('|'); apClose(); openMatch(i2,l2,+n2); mvS.tab='ap'; renderMv();}
+});
+
+$('#calCl').onclick=calClose;
+$('#calPrev').onclick=()=>{const [y,m]=calMes.split('-').map(Number); calMes=dK(utc(y,m-2,1)).slice(0,7); calPaint();};
+$('#calNext').onclick=()=>{const [y,m]=calMes.split('-').map(Number); calMes=dK(utc(y,m,1)).slice(0,7); calPaint();};
+$('#ovC').addEventListener('click',e=>{
+  if(e.target.id==='ovC'){calClose();return;}
+  const ir=k=>{calClose(); dSel=k; dOpen={}; if(mvS)closeMatch(); if(curSc!=='matches')nav('matches',-1); renderStrip(); renderDay(); window.scrollTo(0,0);};
+  const d=e.target.closest('[data-k]'); if(d){calSel=d.dataset.k; if(calPick){ir(calSel);return;} calPaint(); return;}
+  if(e.target.closest('[data-pasar]')){pasarDia();return;}
+  if(e.target.closest('[data-jugar]')){irPartido();return;}
+  if(e.target.closest('[data-cal-ver]')){ir(calSel);return;}
+  if(e.target.closest('[data-cal-lista]')){calClose(); if(mvS)closeMatch(); clbSec='cal'; clubPaso(1); hPush(); return;}
+  const m=e.target.closest('[data-cal-m]'); if(m){const [l,i]=m.dataset.calM.split('|'); calClose(); openMatch(i,l,CUR);}
 });
 </script>
 <script>

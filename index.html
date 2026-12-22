@@ -1156,6 +1156,7 @@ const S5_0=['aba','tal','cvs','gua','cnq','apa','seg','tor','rav','vlp','sal','n
 // Filiales -> primer equipo (un filial nunca puede estar en la categoría de su primer equipo ni en una superior)
 const FIL={rsb:'rso',clt:'cel',bca:'bar',atb:'ath',dfa:'dep',rmc:'rma',atl:'atm',vib:'vil',eibb:'eib',alvb:'ala',osab:'osa',espb:'esp',girb:'gir',ovv:'ovi',lgb:'lgr',rcb:'ray',eli:'elc',vme:'val',mlb:'mlc',btb:'bet',sea:'sev',lpb:'lpa',teb:'ten',gtb:'get',atc:'atl',vlp:'vld',cstb:'cas',rmcc:'rmc'};
 Object.assign(FIL,T3F); FIL.t5_rsabade='sab'; Object.assign(FIL,{t7_runiona:'t7_unionad',t7_rlasroz:'t7_lasroza',t7_rcfpozu:'t7_cfpozue',t7_ralcorc:'alc',t7_rnavalc:'nav',t7_rtrival:'t7_trivalv'}); FIL.rcb='rac'; FIL.mim='mur'; FIL.t9_rudmeli='t9_udmelil'; FIL.t6_ralquer2='t6_ralquer';   // Real Murcia Imperial y UD Melilla B
+Object.assign(FIL,{aba:'alb',bsc:'ath',t5_cfpobla:'tar',t6_cdroda:'vil',t6_rpromes:'elc'});   // Atlético Albacete, Basconia, Pobla de Mafumet, Roda y Promesas Elche
 const SG=['s1','s2','s3','s4','s5'], TG=Array.from({length:18},(_,i)=>'t'+(i+1)), RG=['r5','r6n','r6s','r7a','r7b','r6a','r6b','r6c','r6d','r6e1','r6e2','r6e3','r6e4','r6e5','r6e6','r6e7','r6e8','r6f1','r6f2','r6f3','r6f4','r6f5','r6f6','r6f7','r6f8','r6f9','r6f10','r6f11','r6f12','r6f13','r6f14','r6f15'];   // RG: ligas regionales (Lliga Elit, Lliga Comunitat, Primera Autonómica Madrid)
 const LGS=['pd','sd','f1','f2',...SG,...TG,...RG,'en1','en2','en3','en4','en5','en6n','en6s','it1','it2','it3a','it3b','it3c','de1','de2','de3',...DE4,'fr1',...PZ.flatMap(z=>[z.ap,z.cl]),...CUPS.flatMap(c=>c.g),...EUL], POK=['po','fp','sp','sr','tp','rp5','rp6','rp7','rp61','rp62','rp63',...PZ.flatMap(z=>[z.apk,z.clk,z.cc]),...CUPS.map(c=>c.f),...(PZON?['kci','ksc']:[]),'kcr','ksp',...EUK,'uks',...ENPO,...ITPO,...DRK,...ECK], KOK=PZ.flatMap(z=>[z.apk,z.clk]), isKO=l=>KOK.includes(l), ALLC=[...LGS,...POK];
 const isPO=l=>POK.includes(l), isSG=l=>SG.includes(l), isTG=l=>TG.includes(l), isRG=l=>RG.includes(l);
@@ -1496,7 +1497,23 @@ function ccBuild(kind,seeds,res,pen,mut){
 // Copa del Rey (116 equipos, partido único salvo semifinales) y Supercopa de España (4 equipos)
 const COPA_PREMIO={itc:[],its:[.015,.03],dep:[],dfs:[.02],frc:[],frs:[.02],cfd:[.001,.0015,.002,.004,.01],fac:[.001,.001,.002,.003,.004,.006,.009,.014,.05],efc:[.001,.0015,.002,.004,.006,.01,.01,.03],ecs:[.02],kcr:[.001,.001,.003,.004,.006,.009,.014,.02,.02,.05],ksp:[.015,.03],uk1:[.008,.008,.010,.010,.012,.012,.016,.016,.04],uk2:[.004,.004,.005,.005,.006,.006,.008,.008,.02],uk3:[.0025,.0025,.003,.003,.0036,.0036,.0048,.0048,.012],uks:[.02],ep:[.004,.004,.004,.02],ip:[.003,.003,.003,.012],icp:[.0005,.0005,.0008,.0008,.001,.001,.0015,.0015,.002,.004],e3p:[.004,.004,.015],e4p:[.003,.003,.012],e5p:[.002,.002,.002,.01],e6n:[.001,.001,.001,.006],e6s:[.001,.001,.001,.006]};
 Object.keys(GCS).forEach(k=>{if(GCS[k].sup)return;const J=gcJ(k);COPA_PREMIO[k]=Array.from({length:J},(_,i)=>+(.001+.049*Math.pow(i/Math.max(J-1,1),2.2)).toFixed(4));});
+// Ni un filial en la Copa: si una Copa ya sorteada tiene alguno, otro club de su categoría ocupa su sitio (mismos cruces y resultados)
 function copaBuild(kind,seeds,res,pen,mut){
+  if(kind!=='kcr'||!seeds||seeds.length!==126)return copaCalc(kind,seeds,res,pen,mut);
+  const sub=pen._sub||{};
+  if(mut)seeds.forEach(id=>{ if(!FIL[id]||sub[id])return;
+    const used=new Set([...seeds,...Object.values(sub)]), libre=t=>TM[t]&&!FIL[t]&&!used.has(t), tier=TIER_ORD(id);
+    const todos=Object.keys(TM).filter(t=>libre(t)&&TIER_ORD(t)>=tier&&TIER_ORD(t)<9).sort((a,b)=>TIER_ORD(a)-TIER_ORD(b)||baseElo(b)-baseElo(a));
+    if(todos.length){sub[id]=todos[0];pen._sub=sub;} });
+  const org={}; Object.keys(sub).forEach(k=>org[sub[k]]=k);
+  Object.keys(pen).forEach(k=>{if(k[0]!=='_'&&org[pen[k]])pen[k]=org[pen[k]];});   // por dentro se calcula con los inscritos originales
+  const E=copaCalc(kind,seeds,res,pen,mut), f=id=>sub[id]||id;
+  Object.values(E.cal).forEach(ms=>ms.forEach(m=>{if(m){m.h=f(m.h);m.a=f(m.a);}}));
+  E.ties.forEach(t=>{t.a=f(t.a);t.b=f(t.b);t.w=f(t.w);});
+  E.teams=E.teams.map(f); E.winners=E.winners.map(f); E.losers=E.losers.map(f); if(E.winner)E.winner=f(E.winner);
+  return E;
+}
+function copaCalc(kind,seeds,res,pen,mut){
   const K=kind==='kcr', J=K?10:2, E={kind,cal:{},teams:[],ties:[],winner:null,winners:[],losers:[]};
   for(let j=1;j<=J;j++)E.cal[j]=[];
   if(!seeds||seeds.length!==(K?126:4))return E;

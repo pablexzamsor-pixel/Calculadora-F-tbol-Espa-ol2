@@ -5383,18 +5383,19 @@ const temp=c=>c.fin[CUR];
 function mueve(c,k,v){const f=temp(c); f[k]=(f[k]||0)+v; c.caja+=v;}
 const PRECIOS={barata:{p:.75,d:1.2,a:20,n:'Barata'},normal:{p:1,d:1,a:0,n:'Normal'},cara:{p:1.35,d:.68,a:-10,n:'Cara'}};   // a: ambiente en casa (Elo)
 const entradaBase=c=>.2*c.v/(19*c.cap0*.95);      // precio medio "normal" por espectador
-const seatBase=c=>Math.min(4000,Math.max(300,entradaBase(c)*30));   // precio de un asiento normal (máx. 4.000 €)
+const AFORO_MAX=110000, seatBase=c=>2000;   // tope de aforo y precio de un asiento normal: iguales para todos los clubes
 const costeObra=(c,a)=>Math.round(a*seatBase(c));
-// tipos de asiento: [id, nombre, ingreso por asiento (x normal), coste de construir (x normal), tope de asientos nuevos (parte del aforo inicial; igual para todos los clubes)]
-const ASIENTOS=[['normal','Asiento normal',1,1,.6],['pref','Preferente (cubierto)',1.8,1.8,.3],['palco','Palco',6,5,.05],['vip','Palco VIP',20,14,.015],['suite','Suite de empresa',45,30,.005]];
+// tipos de asiento: [id, nombre, ingreso por asiento (x normal), coste de construir (x normal), tope de asientos nuevos (igual para todos; el aforo total nunca pasa de AFORO_MAX)]
+const ASIENTOS=[['normal','Asiento normal',1,1,AFORO_MAX],['pref','Preferente (cubierto)',1.8,1.8,30000],['palco','Palco',6,5,5000],['vip','Palco VIP',20,14,1500],['suite','Suite de empresa',45,30,500]];
 const tpOf=c=>c.tp||(c.tp={});
 const obraT=o=>o?(o.t||{normal:o.a}):{};
 const nTipo=(c,t)=>t==='normal'?c.cap-ASIENTOS.reduce((s,q)=>s+(q[0]==='normal'?0:(tpOf(c)[q[0]]||0)),0):(tpOf(c)[t]||0);
-const topeT=(c,q)=>Math.max(q[0]==='normal'?10:4,Math.round(c.cap0*q[4]));
+const sumaT=o=>Object.values(o||{}).reduce((s,v)=>s+(v||0),0);
+const topeT=(c,q)=>q[4];
 const usadoT=(c,q)=>{const t=q[0]; const ext=t==='normal'?nTipo(c,'normal')-c.cap0:(tpOf(c)[t]||0); return Math.max(0,ext)+(obraT(c.obra)[t]||0);};
-const restoT=(c,q)=>Math.max(0,topeT(c,q)-usadoT(c,q));
+const restoT=(c,q)=>Math.max(0,Math.min(topeT(c,q)-usadoT(c,q),AFORO_MAX-c.cap-sumaT(obraT(c.obra))-sumaT(clbEst)+(clbEst[q[0]]||0)));
 const costeSel=(c,sel)=>ASIENTOS.reduce((s,q)=>s+Math.round((sel[q[0]]||0)*seatBase(c)*q[3]),0);
-const jornadasSel=(c,sel)=>Math.min(26,Math.max(4,4+Math.round(60*ASIENTOS.reduce((s,q)=>s+(sel[q[0]]||0)*q[3],0)/c.cap0)));
+const jornadasSel=(c,sel)=>Math.min(26,Math.max(4,4+Math.round(60*ASIENTOS.reduce((s,q)=>s+(sel[q[0]]||0)*q[3],0)/40000)));
 const mixAsientos=(c,forma)=>{const pf=.55+.6*Math.max(0,Math.min(1,forma)); let tot=c.cap-0, extra=0; for(const q of ASIENTOS){if(q[0]==='normal')continue; extra+=(tpOf(c)[q[0]]||0)*(q[2]-1)*pf;} return Math.max(.5,1+extra/Math.max(1,c.cap));};
 let clbEst={};
 document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('[data-esn]'); if(!i)return; const c=miClub(), q=ASIENTOS.find(x=>x[0]===i.dataset.esn); if(!c||!q)return; const n=parseInt(String(i.value).replace(/\D/g,''),10)||0; clbEst[q[0]]=Math.max(0,Math.min(restoT(c,q),n)); clbConf=''; renderClub();});
@@ -5582,7 +5583,7 @@ function verFinanzas(c){
 let clbConf='';
 const boton=(accion,txt,coste,c)=>{const no=coste>0&&c.caja<coste; return `<button type="button" class="clb s" data-acc="${accion}"${no?' disabled':''}>${clbConf===accion?'¿Seguro?':txt}</button>`;};
 function verEstadio(c){
-  let h=`<div class="clv2"><small>Aforo</small><b>${miles(c.cap)}</b><small>${c.gente?'Último partido en casa: '+miles(c.gente)+' espectadores':'Aún sin partidos en casa'}</small></div>`;
+  let h=`<div class="clv2"><small>Aforo (máximo ${miles(AFORO_MAX)})</small><b>${miles(c.cap)}</b><small>${c.gente?'Último partido en casa: '+miles(c.gente)+' espectadores':'Aún sin partidos en casa'}</small></div>`;
   h+='<div class="clm">Ampliar</div><div class="clc">';
   if(c.obra){const T=obraT(c.obra); h+=fila('Obra en marcha: '+ASIENTOS.filter(q=>T[q[0]]).map(q=>'+'+miles(T[q[0]])+' '+q[1].split(' (')[0].toLowerCase()).join(', '),`faltan ${c.obra.quedan} jornadas`);}
   else{

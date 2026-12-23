@@ -4842,7 +4842,7 @@ function renderCoef(){
   const p=$('#cfPrev'),q=$('#cfNext'); if(p)p.onclick=()=>{COEFN=Math.max(0,n-1);renderCoef();}; if(q)q.onclick=()=>{COEFN=Math.min(CUR,n+1);renderCoef();};
   window.scrollTo(0,0);
 }
-function ajLive(){const m=liveModo(); return `<div class="pc" style="margin-top:8px"><div class="jh">Partidos en directo</div><div class="sact"><button class="btn${m==='rapida'?' fill':''}" type="button" data-lvm="rapida">Simulación rápida</button><button class="btn${m==='real'?' fill':''}" type="button" data-lvm="real">90 minutos reales</button></div><div class="cfi">Rápida: 1 segundo = 1 minuto (45 segundos por parte más el descuento y 5 s de descanso). 90 minutos reales: dos partes de 45 min con descuentos y 15 min de descanso (unas 1 h 50 min en total); puedes cerrar la web y el partido sigue, al volver verás el minuto que toque. Se aplica al próximo partido que empieces.</div></div>`;}
+function ajLive(){const m=liveModo(); return `<div class="pc" style="margin-top:8px"><div class="jh">Partidos en directo</div><div class="sact"><button class="btn${m==='rapida'?' fill':''}" type="button" data-lvm="rapida">Simulación rápida</button><button class="btn${m==='real'?' fill':''}" type="button" data-lvm="real">90 minutos reales</button></div><div class="cfi">Rápida: 1 segundo = 3 minutos (15 segundos por parte más el descuento y 5 s de descanso). 90 minutos reales: dos partes de 45 min con descuentos y 15 min de descanso (unas 1 h 50 min en total); puedes cerrar la web y el partido sigue, al volver verás el minuto que toque. Se aplica al próximo partido que empieces.</div></div>`;}
 
 // ===== Historia de la carrera =====
 function histLee(){try{const h=JSON.parse(ST.getItem(HSKEY));return h&&Array.isArray(h.r)?h:{r:[]};}catch(e){return {r:[]};}}
@@ -5270,11 +5270,11 @@ function simResto(hasta){
   const ks=Object.keys(schedAll()).sort(), d=hasta>(ks[ks.length-1]||hasta)?ks[ks.length-1]:hasta; if(d>antes)hoySet(d);
   applyCtx(); if(mvS)renderMv(); if(tvOpen)renderTeamAll(); renderClub(); checkDone();
 }
-// Partido en directo con reloj por hora de inicio: sigue aunque cierres la web. Modo 'rapida' (~25 s) o 'real' (90 min reales + 15 de descanso + descuentos)
+// Partido en directo con reloj por hora de inicio: sigue aunque cierres la web. Modo 'rapida' (~37 s) o 'real' (90 min reales + 15 de descanso + descuentos)
 var LIVEPRE=null;
 const LK='calc-futbol-live', LMK='tegmen-live-modo';
 const liveModo=()=>{try{return ST.getItem(LMK)==='real'?'real':'rapida';}catch(e){return 'rapida';}};
-const LV_U={rapida:1000,real:60000}, LV_BR={rapida:5000,real:900000};
+const LV_U={rapida:1000/3,real:60000}, LV_BR={rapida:5000,real:900000};
 function liveEst(L,now){
   const U=LV_U[L.modo], BR=LV_BR[L.modo], p1=45+L.a1, tot=p1+45+L.a2, el=Math.max(0,(now||Date.now())-L.t0);
   let pm,fase;

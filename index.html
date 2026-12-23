@@ -5442,7 +5442,7 @@ const temp=c=>c.fin[CUR];
 function mueve(c,k,v){const f=temp(c); f[k]=(f[k]||0)+v; c.caja+=v;}
 const PRECIOS={barata:{p:.75,d:1.2,a:20,n:'Barata'},normal:{p:1,d:1,a:0,n:'Normal'},cara:{p:1.35,d:.68,a:-10,n:'Cara'}};   // a: ambiente en casa (Elo)
 const entradaBase=c=>.2*c.v/(19*c.cap0*.95);      // precio medio "normal" por espectador
-const AFORO_MAX=110000, seatBase=c=>100;   // tope de aforo y precio de un asiento normal: iguales para todos los clubes
+const AFORO_MAX=110000, seatBase=c=>50;   // tope de aforo y precio de un asiento normal: iguales para todos los clubes
 const costeObra=(c,a)=>Math.round(a*seatBase(c));
 // tipos de asiento: [id, nombre, ingreso por asiento (x normal), coste de construir (x normal), tope de asientos nuevos (igual para todos; el aforo total nunca pasa de AFORO_MAX)]
 const ASIENTOS=[['normal','Asiento normal',1,1,AFORO_MAX],['pref','Preferente (cubierto)',1.8,2,30000],['palco','Palco',6,10,5000],['vip','Palco VIP',20,20,1500],['suite','Suite de empresa',45,50,500]];

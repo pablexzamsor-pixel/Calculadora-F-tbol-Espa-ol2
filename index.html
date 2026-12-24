@@ -4229,7 +4229,7 @@ function updateLeagueUi(){
   $('#hName').parentElement.classList.toggle('long',LG==='po'||isCC(LG));
   $('#hName').parentElement.classList.toggle('xlong',LG==='fp'||isPZL(LG)||isKO(LG)||isEUL(LG)||isEUK(LG));
   $('#hName').parentElement.classList.toggle('xxlong',LG==='sp'||LG==='sr'||LG==='tp'||LG==='rp6'||LG==='rp5'||LG==='rp7');
-  const gp=$('#groupPill'); gp.style.display=LGC[LG].g?'':'none'; gp.textContent=LGC[LG].g||'';
+  const gp=$('#groupPill'); gp.style.display=LGC[LG].g&&grpKind()?'':'none'; gp.textContent=LGC[LG].g||'';
 }
 function refreshAll(){
   userSel=false; iUserSel=false; tS.userSel=false;
@@ -4894,8 +4894,9 @@ $('#cList').addEventListener('click',e=>{
   if(COMPS.some(k=>(k.pais||'ES')===r.dataset.c)){CPAIS=r.dataset.c;CSUB=null;$('#qK').value='';renderComps();nav('comp',1);}
   else toast('Por ahora no hay competiciones en este país');
 });
+const grpKind=()=>(isEUL(LG)?'eu:'+LG:(isEUK(LG)&&LG!=='uks')?'eu:'+EUSRC[LG]:CUPOF[LG]?'cup:'+CUPOF[LG].id:isPZL(LG)?'k:'+LG:isKO(LG)?'k:'+koSrc(LG):isTG(LG)?'t':isSG(LG)?'s':IT3.includes(LG)?'it3':DE4.includes(LG)?'de4':FR4.includes(LG)?'fr4':isRG(LG)?'rg:'+RGCOM[LG]:(ENL.includes(LG)||NWL.includes(LG))?'en':(LG==='f1'||LG==='f2')?'f':null);   // null = la liga no tiene grupos ni fases: sin selector
 function pickGroup(then,kind){
-  kind=kind||(isEUL(LG)?'eu:'+LG:(isEUK(LG)&&LG!=='uks')?'eu:'+EUSRC[LG]:CUPOF[LG]?'cup:'+CUPOF[LG].id:isPZL(LG)?'k:'+LG:isKO(LG)?'k:'+koSrc(LG):isTG(LG)?'t':isSG(LG)?'s':IT3.includes(LG)?'it3':DE4.includes(LG)?'de4':FR4.includes(LG)?'fr4':isRG(LG)?'rg:'+RGCOM[LG]:(ENL.includes(LG)||NWL.includes(LG))?'en':'f');
+  kind=kind||grpKind(); if(!kind)return;
   const o=kind.startsWith('eu:')?(u=>[['Fase de liga',LOGOS[u],u],['Fase final',LOGOS[EUOF[u]],EUOF[u]]])(kind.slice(3)):kind.startsWith('cup:')?(c=>[...c.g.map(g=>[LGC[g].g,LOGOS[g],g]),['Fase final',LOGOS[c.f],c.f]])(CUPS.find(c=>c.id===kind.slice(4))):kind.startsWith('k:')?[['Fase de liga',LOGOS[kind.slice(2)],kind.slice(2)],['Fase eliminatoria',LOGOS[kind.slice(2)+'k'],kind.slice(2)+'k']]:kind.startsWith('rg:')?RGOF[kind.slice(3)].map(g=>[LGC[g].g||LGC[g].n,LOGOS[g],g]):kind==='en'?(FAML[Object.keys(FAML).find(k=>FAML[k].includes(LG))]||[LG]).map(g=>[LGC[g].g||LGC[g].n,LOGOS[g],g]):kind==='t'?TG.map((g,i)=>['Grupo '+(i+1)+' · '+LGC[g].r,LOGOS[g],g]):kind==='s'?SG.map((g,i)=>['Grupo '+(i+1),LOGOS[g],g]):kind==='fr4'?FR4.map(g=>[LGC[g].g,LOGOS[g],g]):kind==='de4'?DE4.map((g,i)=>[['Nord','Nordost','West','Südwest','Bayern'][i],LOGOS[g],g]):kind==='it3'?IT3.map((g,i)=>['Grupo '+'ABC'[i],LOGOS[g],g]):[['Grupo 1',LOGOS.f1,'f1'],['Grupo 2',LOGOS.f2,'f2']];
   openPicker(kind.startsWith('k:')||kind.startsWith('eu:')?'Selecciona fase':kind.startsWith('cup:')?'Selecciona grupo o fase':'Selecciona grupo',o,Math.max(0,o.findIndex(x=>x[2]===LG)),(i,x)=>then(x[2]));
 }

@@ -2868,7 +2868,7 @@ function eloSeasonStart(R,n,X){          // cada verano: se acercan a la media d
     ts.forEach((t,i)=>{
       let r=mean+(v[i]-mean)*0.9+(eHash(t,n)*30-15);
       if(antes[t]&&ahora[t]>antes[t]){const h=baseElo(t); r-=10; if(r<h)r+=(h-r)*0.25; r=Math.min(r,v[i]);}   // recién descendido: conserva casi toda la plantilla, sin salir más fuerte de como bajó
-      if(antes[t]&&ahora[t]<antes[t])r=Math.min(r,mean-30)-10;                 // recién ascendido: llega de los flojos
+      if(antes[t]&&ahora[t]<antes[t])r=Math.min(r,mean-30)-10-(l==='f1'||l==='f2'||isSG(l)||isTG(l)?40:0);   // recién ascendido: llega de los flojos (en 1ª, 2ª y 3ª RFEF, 40 puntos más)
       const b=baseElo(t); if(r>b)r-=(r-b)*0.5;                             // crecer por encima de su historia cuesta mantenerlo
       R[t]=Math.max(1000,Math.min(2500,r));
     });

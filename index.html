@@ -1403,7 +1403,11 @@ function euCal(teams,seed,l){
   for(let k=0;k<m;k++){cal[k+1]=[];E.forEach((e,i)=>{if(e.k!==k)return; const h=H[i], a=e.u===h?e.v:e.u; cal[k+1].push({id:(k+1)+'-'+(cal[k+1].length+1),h:teams[perm[h]],a:teams[perm[a]]});});}
   return cal;
 }
-const calFor=(teams,seed,l,v)=>{if(seed==null)return OFFJ; if(isEUL(l))return euCal(teams,seed,l); const one=ONEWAY.has(l), J=l==='lia'?liCal(teams,false):l==='lic'?liCal(teams,true):genCal(teams,seed,v>=3);
+// Un calendario depende solo de equipos, semilla y competición: se sortea una vez y se reutiliza (si no, cada temporada jugada hace el juego más lento)
+const CALMEMO=new Map();
+const calFor=(teams,seed,l,v)=>{ if(seed==null)return OFFJ; const k=l+'|'+seed+'|'+v+'|'+teams.join(); let c=CALMEMO.get(k);
+  if(!c){c=calNuevo(teams,seed,l,v); if(CALMEMO.size>3000)CALMEMO.clear(); CALMEMO.set(k,c);} return c;};
+const calNuevo=(teams,seed,l,v)=>{if(isEUL(l))return euCal(teams,seed,l); const one=ONEWAY.has(l), J=l==='lia'?liCal(teams,false):l==='lic'?liCal(teams,true):genCal(teams,seed,v>=3);
   if(one){for(const j in J)if(+j>jnOf(teams,l))delete J[j]; if(GRP2.has(l)||v===2)balJ(J);} return J;};
 
 /* ---------- Play offs de ascenso ---------- */
@@ -2886,15 +2890,11 @@ function eloAll(){
     try{
       const adj=[];for(const id in EADJ)(EADJ[id]||[]).forEach(x=>adj.push({k:+x.k,id,v:+x.v}));adj.sort((x,y)=>x.k-y.k);
       let sn=0, ai=0;
-      const toSeason=n=>{while(sn<n){sn++;eloSeasonStart(R,sn,X);}};
+      // S0 = Elo al empezar la temporada actual (para mostrar cuánto ha cambiado); se copia en la misma pasada, sin repetir todo el historial
+      const toSeason=n=>{while(sn<n){sn++;eloSeasonStart(R,sn,X);if(sn===CUR)Object.assign(S0,R);}};
       const doAdj=k=>{while(ai<adj.length&&adj[ai].k<=k){const x=adj[ai++];toSeason(Math.floor(x.k/1e6));R[x.id]=clampE(x.v);}};
       for(const g of allGames()){doAdj(g.k);toSeason(g.n);eloStep(R,g.m.h,g.m.a,g.h,g.a,X);}
       doAdj(Infinity); toSeason(CUR);
-      // inicio de la temporada actual (para mostrar cuánto ha cambiado)
-      const R2={}, X2={f:{},hf:{}};const adj0=adj.filter(x=>x.k<CUR*1e6);let a2=0,s2=0;
-      for(const g of allGames()){if(g.n>=CUR)break;while(a2<adj0.length&&adj0[a2].k<=g.k){const x=adj0[a2++];while(s2<Math.floor(x.k/1e6)){s2++;eloSeasonStart(R2,s2,X2);}R2[x.id]=clampE(x.v);}while(s2<g.n){s2++;eloSeasonStart(R2,s2,X2);}eloStep(R2,g.m.h,g.m.a,g.h,g.a,X2);}
-      while(a2<adj0.length){const x=adj0[a2++];R2[x.id]=clampE(x.v);} while(s2<CUR){s2++;eloSeasonStart(R2,s2,X2);}
-      Object.assign(S0,R2);
     }catch(e){for(const k in R)delete R[k];X.f={};X.hf={};}
   }
   ELC={key,r:R,s0:S0,x:EAUTO.on?X:null}; return ELC;

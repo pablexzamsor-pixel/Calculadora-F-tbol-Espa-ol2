@@ -705,7 +705,7 @@ body.edon .ov{z-index:70}
 
 <!-- Pantalla: Principal del equipo -->
 <div class="sx scr hide" id="s-club">
-  <div class="xh"><div class="xt"><button class="hback" id="clubBack" type="button" aria-label="Atrás" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><span id="clubT">Mi equipo</span></div></div>
+  <div class="xh"><div class="xt"><button class="hback" id="clubBack" type="button" aria-label="Atrás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button><span id="clubT">Mi equipo</span></div></div>
   <div id="clubB"></div>
 </div>
 
@@ -996,7 +996,6 @@ body.edon .ov{z-index:70}
     <div class="srow" style="padding:12px 20px 8px"><button class="btn" id="mCancel">Cancelar</button><button class="btn fill" id="mGo">Simular</button></div>
   </div>
 </div>
-<div class="ov" id="svOv"><div class="sheet" style="gap:10px"><div style="font-weight:700;font-size:17px;text-align:center">¿Guardar la partida antes de salir?</div><div class="shint">Si sales sin guardar, perderás el progreso desde el último guardado.</div><button class="btn fill" data-sv="save">Guardar y salir</button><button class="btn" data-sv="exit">Salir sin guardar</button><button class="btn danger" data-sv="cancel">Cancelar</button></div></div>
 <div id="ed" aria-hidden="true"><div class="mtop"><button class="tback" id="edX" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>Editar equipos</div>
 <div class="edbar"><div class="edq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><line x1="15" y1="15" x2="21" y2="21"/></svg><input id="edQ" placeholder="Buscar equipo o localidad" autocomplete="off"><button id="edQx" aria-label="Borrar" hidden>✕</button></div><select id="edC" aria-label="Competición"></select></div>
 <div class="mc" id="edL"></div></div>
@@ -4514,10 +4513,6 @@ function renderSeason(){
     if(!fin)h+=`<div class="shint">Para avanzar tienes que completar todas las competiciones, play offs incluidos: así se pueden hacer los ascensos y descensos.</div>`;
   }
   h+='</div></div>';
-  {const sl=readSlot(), m=sl&&sl.meta;
-  h+=`<div class="pc"><div class="jh">Partida</div><div class="sact">
-    <button class="btn fill" data-arm="save">Guardar partida</button>
-    <div class="shint">${m?'Guardada: '+slotInfo(m)+'. Guardar de nuevo la sobrescribe.':'Aún no hay partida guardada. Solo hay una ranura.'}<br>${spaceTxt()}</div></div></div>`;}
   h+=`<div class="pc"><div class="jh">Elo automático</div>
     <div class="stt"><button data-ea="on" class="${EAUTO.on?'on':''}">Activado</button><button data-ea="off" class="${EAUTO.on?'':'on'}">Desactivado</button></div>
     ${EAUTO.on?`<div class="stt"><button data-ek="suave" class="${EAUTO.k==='suave'?'on':''}">Suave</button><button data-ek="normal" class="${EAUTO.k==='normal'?'on':''}">Normal</button><button data-ek="fuerte" class="${EAUTO.k==='fuerte'?'on':''}">Fuerte</button></div>`:''}
@@ -4633,13 +4628,12 @@ function loadGame(){
   }catch(e){return false;}
 }
 function renderMenu(){
-  const s=readSlot(), m=s&&s.meta;
-  $('#mmC').innerHTML=`<div class="pc"><div class="jh">Partida guardada</div><div class="sact">
-    <div class="stx" style="margin:0;text-align:center">${m?slotInfo(m):'No hay ninguna partida guardada'}</div>
-    ${m?'<button class="btn fill" data-arm="load">Cargar partida</button>':''}
+  let club=''; try{const c=JSON.parse(ST.getItem(CLKEY)); if(c&&TM[c.id])club=TM[c.id].name;}catch(e){}
+  $('#mmC').innerHTML=`<div class="pc"><div class="jh">Tu partida</div><div class="sact">
+    <div class="stx" style="margin:0;text-align:center">Temporada ${SL(CUR)}${club?' · '+escH(club):''}</div>
     <button class="btn fill" data-go="cont">Continuar</button>
     <button class="btn fill" data-arm="newg">Nueva partida</button>
-    <div class="shint">Solo hay una ranura. Guarda desde Liga › Temporada.</div></div></div>
+    <div class="shint">La partida se guarda sola.</div></div></div>
     <div class="pc"><div class="jh">Data pack</div><div class="sact">
     <div class="stx" style="margin:0;text-align:center">${PKN?escH(PKN)+' · ':''}${packCount()} equipo${packCount()===1?'':'s'} personalizado${packCount()===1?'':'s'}${Object.keys(LGO).length?` · ${Object.keys(LGO).length} competición${Object.keys(LGO).length===1?'':'es'}`:''}</div>
     <input id="pkN" class="pkn" maxlength="30" placeholder="Nombre del data pack" value="${escH(PKN)}">
@@ -4695,20 +4689,11 @@ function goHome(){            // casita -> Explorar
   if(curSc!=='explore')nav('explore',-1);
   window.scrollTo(0,0); hReset();
 }
-function leaveToMenu(){       // atrás en Explorar -> aviso de guardar -> Menú principal
-  $('#svOv').classList.add('open');
-}
+function leaveToMenu(){ openMenu(); }      // la partida se guarda sola: se va directo al Menú principal
 let freshMenu=false;
 function openMenu(){freshMenu=false;$('#mmT').textContent='Menú principal';$('#mmX').style.display='none';$('#mmX').hidden=true;renderMenu();$('#mm').classList.add('open');$('#mm').setAttribute('aria-hidden','false');}
 function closeMenu(){freshMenu=false;$('#mm').classList.remove('open');$('#mm').setAttribute('aria-hidden','true');}
  $('#mmX').onclick=closeMenu; $('#xBack').onclick=leaveToMenu;
-$('#svOv').addEventListener('click',e=>{
-  const b=e.target.closest('[data-sv]'); if(!(b||e.target===$('#svOv')))return;
-  const v=b?b.dataset.sv:'cancel';
-  if(v==='cancel'){$('#svOv').classList.remove('open');return;}
-  if(v==='save'){ if(!saveGame()){toast(noSpaceMsg());return;} toast('Partida guardada'); }
-  $('#svOv').classList.remove('open'); openMenu();
-});
 $('#mmC').addEventListener('click',e=>{
   if(e.target.closest('[data-go=cont]')){irAClub();return;}
   if(e.target.closest('[data-go=edit]')){openEd();return;}
@@ -5771,13 +5756,13 @@ function renderClub(){
   const B=$('#clubB'), c=economia();
   if(c){
     const l=ligaDe(c.id);
-    $('#clubT').textContent=CLB_STEP?{cal:'Calendario',fin:'Finanzas',est:'Estadio',tec:'Cuerpo técnico',can:'Cantera',dir:'Directiva y reputación'}[clbSec]:'Mi equipo'; $('#clubBack').style.display=CLB_STEP?'':'none';
+    $('#clubT').textContent=CLB_STEP?{cal:'Calendario',fin:'Finanzas',est:'Estadio',tec:'Cuerpo técnico',can:'Cantera',dir:'Directiva y reputación'}[clbSec]:'Mi equipo'; $('#clubBack').style.display='';
     if(CLB_STEP){B.innerHTML=clbSec==='fin'?verFinanzas(c):clbSec==='est'?verEstadio(c):clbSec==='tec'?verTecnico(c):clbSec==='can'?verCantera(c):clbSec==='dir'?verDirectiva(c):calClub(c.id);return;}
     B.innerHTML=`<div class="clhd"><button type="button" class="clesc" data-ficha aria-label="Ver el equipo">${crest(c.id)}</button><div class="cln">${escH(TM[c.id].short||TM[c.id].name)}<small>${l?escH(LGC[l].n):'Sin competición'} · ${SL(CUR)}</small></div><div class="clpr"><b>${dinero(c.caja)}</b><small>Dinero</small></div></div>`+
       barraHoy()+(compite(c.id)?'':'<div class="cln2">Tu club no compite esta temporada.</div>')+`<div class="clks">`+cuadroCal(c.id)+(compite(c.id)?cuadroSim(c.id):'')+cuadroTabla(c.id,l)+cuadrosGestion(c)+`</div>${botonNueva()}<button type="button" class="clx" data-salir>${clbArm?'¿Seguro? Toca otra vez para dejar el club':'Dejar el club'}</button>`;
     return;
   }
-  $('#clubBack').style.display=CLB_STEP?'':'none';
+  $('#clubBack').style.display='';
   $('#clubT').textContent=['Mi equipo','Elige país','Elige competición','Elige club'][CLB_STEP];
   const ids=CLB_STEP?[]:espIds();
   if(ids.length){const hoyB=barraHoy(), dos=ids.length>1;
@@ -6143,7 +6128,7 @@ $('#clubB').addEventListener('click',e=>{
   if(e.target.closest('[data-cal]')){calOpen();return;}
   const m=e.target.closest('[data-id]'); if(m)openMatch(m.dataset.id,m.dataset.l,CUR);
 });
-$('#clubBack').onclick=goBack;
+$('#clubBack').onclick=()=>CLB_STEP?goBack():leaveToMenu();   // en la portada de Mi equipo: al menú principal
 function irAClub(){      // al entrar en la partida: Mi equipo
   closeMenu(); if(tvOpen)closeTeam();
   if(curSc!=='club'){SC[curSc].classList.add('hide'); SC.club.classList.remove('hide','inR','inL'); curSc='club';}

@@ -2366,7 +2366,7 @@ function marksFor(l,n){
     S.forEach((id,i)=>{
       const cf=RGCFG[c], nd=(RGOF[c].length>1&&cf.po)?1:cf.dir, posZ=i>=S.length-cf.rel?'R':i<nd?'W':cf.po&&i<nd+(RGOF[c].length>1?(cf.po6?3:cf.po2?1:2):4)?'P':'N';
       let z=M2.relR[c][gi].rel.includes(id)||compL.includes(id)?'R':M.dirR[c].includes(id)?'W':seeds.includes(id)?'P':ext.includes(id)?'D':'N';
-      out[id]={col:ZC[z],arr:cf.best3&&i===2?'':ZR[z]>ZR[posZ]?'u':ZR[z]<ZR[posZ]?'d':''};
+      out[id]={col:cf.best3&&i<3&&(i<2||!(n<CUR||RGOF[c].every(g=>leftOf(g)===0)))?['#4acb2a','#38d996','#5694d8'][i]:cf.best3&&z==='P'?'#5694d8':ZC[z],arr:cf.best3&&i===2?'':ZR[z]>ZR[posZ]?'u':ZR[z]<ZR[posZ]?'d':''};
     });
     return out;
   }
@@ -2805,6 +2805,7 @@ const POSCOL=p=>{
   if(isEUL(LGX))return p<=8?'#4ccb2e':p<=24?'#3d86d8':'#bdbdbd';
   if(p>n-rel)return '#e0483e';
   if(isCupG(LGX))return p<=2?'#3d86d8':'#bdbdbd';
+  if(RGCOM[LGX]===51&&p<=3)return ['#4acb2a','#38d996','#5694d8'][p-1];
   if(isTA(LGX))return p===1?'#a3d936':'#bdbdbd';
   if(isPZL(LGX)&&PZOF[LGX].po12)return p<=6?'#3d86d8':p<=12?'#f29400':'#bdbdbd';
   if(isPZL(LGX))return p<=8?'#3d86d8':'#bdbdbd';

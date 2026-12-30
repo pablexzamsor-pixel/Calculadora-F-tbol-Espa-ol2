@@ -3345,6 +3345,7 @@ function gmGoals(key,hh,aa,et){
 }
 // Partidos simultáneos: al jugar un partido en directo, el resto de partidos de esa jornada (misma competición y día) se juegan a la vez
 const liveM=(id,l,n)=>{if(!LIVE||LIVE.n!==n)return null; if(LIVE.id===id&&LIVE.l===l)return LIVE; return (LIVE.ot||[]).find(q=>q.id===id&&(q.l||LIVE.l)===l)||null;};
+const liveLab=q=>LIVE.pr&&!(q.sc&&q.sc.et)&&LIVE.pm>=90+LIVE.a1+LIVE.a2?'Final':LIVE.lab;   // cada partido acaba cuando le toca
 const liveSc=q=>({h:q.mh.filter(v=>v<=LIVE.pm).length,a:q.ma.filter(v=>v<=LIVE.pm).length});
 function liveOv(l,n){      // marcadores en vivo de la competición: {id:{h,a}}
   if(typeof LIVE==='undefined'||!LIVE||LIVE.n!==n)return null;
@@ -3358,7 +3359,7 @@ function evHtml(){
   else if(ok(r)){hh=+r.h; aa=+r.a;}
   else return '<div class="pc"><div class="jh">Goles</div><div class="empty">El partido aún no se ha jugado.</div></div>';
   let G;
-  if(en){const a1=LIVE.a1, vh=lm.mh.filter(v=>v<=LIVE.pm), va=lm.ma.filter(v=>v<=LIVE.pm); G=[...vh.map(v=>({...gmFmt(v,a1,LIVE.pr?90+a1+LIVE.a2:0),s:'h'})),...va.map(v=>({...gmFmt(v,a1,LIVE.pr?90+a1+LIVE.a2:0),s:'a'}))].sort((p,q)=>p.m-q.m||p.x-q.x);}
+  if(en){const a1=LIVE.a1, vh=lm.mh.filter(v=>v<=LIVE.pm), va=lm.ma.filter(v=>v<=LIVE.pm); const rg=lm.sc&&lm.sc.et?90+a1+LIVE.a2:0; G=[...vh.map(v=>({...gmFmt(v,a1,rg),s:'h'})),...va.map(v=>({...gmFmt(v,a1,rg),s:'a'}))].sort((p,q)=>p.m-q.m||p.x-q.x);}
   else G=gmGoals(key,hh,aa,r.et);
   const lb=g=>g.m+"'"+(g.x?'+'+g.x:'');
   const row=g=>`<div class="evr"><div class="ev-h">${g.s==='h'?`<span class="ic"><svg class="bl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="#222" stroke-width="1.5"/><polygon points="12,7.2 16.4,10.4 14.7,15.6 9.3,15.6 7.6,10.4" fill="#222"/><path d="M12 7.2V2M16.4 10.4l5-1.7M14.7 15.6l3 4.3M9.3 15.6l-3 4.3M7.6 10.4l-5-1.7" stroke="#222" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg></span><span class="gn">Gol</span>`:''}</div><b>${lb(g)}</b><div class="ev-a">${g.s==='a'?`<span class="gn">Gol</span><span class="ic"><svg class="bl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="#222" stroke-width="1.5"/><polygon points="12,7.2 16.4,10.4 14.7,15.6 9.3,15.6 7.6,10.4" fill="#222"/><path d="M12 7.2V2M16.4 10.4l5-1.7M14.7 15.6l3 4.3M9.3 15.6l-3 4.3M7.6 10.4l-5-1.7" stroke="#222" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg></span>`:''}</div></div>`;
@@ -5282,7 +5283,7 @@ const proxPartido=id=>partidosDe(id).find(p=>!ok(p.r));
 function cuadroSim(id){
   const p=proxPartido(id);
   const lv=LIVE&&p&&LIVE.id===p.x.id&&LIVE.l===p.x.l?liveGoals():null;
-  const c=lv?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>${lv[0]}-${lv[1]}</span>${crest(p.x.a)}</div><small style="color:#ffd84d;font-weight:700">● ${LIVE.lab}</small></div>`:p?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>vs</span>${crest(p.x.a)}</div><small>${p.k<=gameDay()?'¡Hoy! Ver partido':dLargo(p.k)}</small></div>`:`<div class="clsm"><small>${completeAll()?'Temporada terminada':'🎲 Acabar temporada'}</small></div>`;
+  const c=lv?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>${lv[0]}-${lv[1]}</span>${crest(p.x.a)}</div><small style="color:#ffd84d;font-weight:700">● ${liveLab(LIVE)}</small></div>`:p?`<div class="clsm"><div class="vs">${crest(p.x.h)}<span>vs</span>${crest(p.x.a)}</div><small>${p.k<=gameDay()?'¡Hoy! Ver partido':dLargo(p.k)}</small></div>`:`<div class="clsm"><small>${completeAll()?'Temporada terminada':'🎲 Acabar temporada'}</small></div>`;
   return `<div class="clk" data-sim-club role="button" tabindex="0"><div class="clkh">Partido<span>›</span></div>${c}</div>`;
 }
 function cuadroTabla(id,l){
@@ -5337,11 +5338,11 @@ function paintLive(){
   if(mvS&&mvS.id===LIVE.id&&mvS.l===LIVE.l){
     const rs=$('#mvRs'), sm=document.querySelector('#mvX .c small'), bt=$('#mvPlayB');
     {const gl=$('#mvGl'); if(gl)gl.textContent=mvGlobal();}
-    if(rs){rs.textContent=a+'-'+b;rs.classList.add('set');}   if(sm)sm.innerHTML=`<span style="color:${col};font-weight:700">${LIVE.lab}</span>`;
+    if(rs){rs.textContent=a+'-'+b;rs.classList.add('set');}   if(sm)sm.innerHTML=`<span style="color:${col};font-weight:700">${liveLab(LIVE)}</span>`;
     if(bt){bt.disabled=true;bt.textContent=LIVE.fase===0?'☕ Descanso':'⏱ Jugando…';}
   }
   {const oo=mvS&&liveM(mvS.id,mvS.l,mvS.n); if(oo&&oo!==LIVE){const z=liveSc(oo), rs=$('#mvRs'), sm=document.querySelector('#mvX .c small');
-      if(rs){rs.textContent=z.h+'-'+z.a;rs.classList.add('set');} if(sm)sm.innerHTML=`<span style="color:${col};font-weight:700">${LIVE.lab}</span>`;
+      if(rs){rs.textContent=z.h+'-'+z.a;rs.classList.add('set');} if(sm)sm.innerHTML=`<span style="color:${col};font-weight:700">${liveLab(oo)}</span>`;
       if(mvS.tab==='ev'){const sg=z.h+'-'+z.a; if(LIVE.evs2!==sg){LIVE.evs2=sg;evPaint();}}}}
   {const ov=liveOv(mvS?mvS.l:LIVE.l,LIVE.n)||liveOv(LIVE.l,LIVE.n); if(ov){
     const sg=Object.keys(ov).map(k=>k+':'+ov[k].h+'-'+ov[k].a).join(',');
@@ -5349,12 +5350,12 @@ function paintLive(){
     const ovl=liveOv(LG,LIVE.n); if(ovl&&typeof curSc!=='undefined'&&curSc==='league'&&VIEW===LIVE.n){document.querySelectorAll('#matches .rs[data-id]').forEach(b=>{const z=ovl[b.dataset.id]; if(z&&!ok(RES[b.dataset.id])){b.textContent=z.h+'-'+z.a;b.classList.add('set');}});}
   }}
   const q=document.querySelector('[data-sim-club] .clsm');
-  document.querySelectorAll('[data-sim-esp] .clem').forEach(w=>{const t=w.closest('[data-sim-esp]').dataset.simEsp, q=[LIVE,...(LIVE.ot||[])].find(z=>t===z.h||t===(z.aw||z.a)); if(q){const z=liveSc(q); w.innerHTML=`<b>${z.h}-${z.a}</b><small>${LIVE.lab}</small>`;}});
-  if(q&&LIVE.club){q.innerHTML=`<div class="vs">${crest(LIVE.h)}<span>${a}-${b}</span>${crest(LIVE.aw)}</div><small style="color:${col};font-weight:700">● ${LIVE.lab}</small>`;}
+  document.querySelectorAll('[data-sim-esp] .clem').forEach(w=>{const t=w.closest('[data-sim-esp]').dataset.simEsp, q=[LIVE,...(LIVE.ot||[])].find(z=>t===z.h||t===(z.aw||z.a)); if(q){const z=liveSc(q); w.innerHTML=`<b>${z.h}-${z.a}</b><small>${liveLab(q)}</small>`;}});
+  if(q&&LIVE.club){q.innerHTML=`<div class="vs">${crest(LIVE.h)}<span>${a}-${b}</span>${crest(LIVE.aw)}</div><small style="color:${col};font-weight:700">● ${liveLab(LIVE)}</small>`;}
 }
 function liveFin(){
-  const L=LIVE; clearInterval(L.t); LIVE=null; ST.setItem(LK,''); try{gmSave(L.key,L.mh,L.ma,L.a1,L.pr?90+L.a1+L.a2:0);}catch(e){}
-  LIVEPRE={}; (L.ot||[]).forEach(q=>{const ql=q.l||L.l; LIVEPRE[ql+'|'+q.id]=q.sc; try{gmSave(L.n+'|'+ql+'|'+q.id,q.mh,q.ma,L.a1,L.pr?90+L.a1+L.a2:0);}catch(e){}}); setTimeout(()=>{LIVEPRE=null;},1500);
+  const L=LIVE; clearInterval(L.t); LIVE=null; ST.setItem(LK,''); try{gmSave(L.key,L.mh,L.ma,L.a1,L.sc&&L.sc.et?90+L.a1+L.a2:0);}catch(e){}
+  LIVEPRE={}; (L.ot||[]).forEach(q=>{const ql=q.l||L.l; LIVEPRE[ql+'|'+q.id]=q.sc; try{gmSave(L.n+'|'+ql+'|'+q.id,q.mh,q.ma,L.a1,q.sc&&q.sc.et?90+L.a1+L.a2:0);}catch(e){}}); setTimeout(()=>{LIVEPRE=null;},1500);
   const bt=$('#mvPlayB'); if(bt){bt.disabled=false;bt.textContent='🎲 Simular partido';}
   LFIN=true; try{openSheet(L.id,L.l,L.n); draft=L.sc; paintDraft(); $('#okBtn').click();}finally{LFIN=false;}
   try{apSettle();}catch(e){}
@@ -5386,7 +5387,7 @@ function startLive(id,l,n){
     const hasta=dia;      // equipos seguidos en otras competiciones: su partido de esos días se juega a la vez
     espIds().forEach(t=>{const p=proxPartido(t); if(!p||!hasta||p.k>hasta)return; const q=p.x; if((q.id===id&&q.l===l)||ot.some(o=>o.id===q.id&&(o.l||l)===q.l))return;
       const z=conPro(q.l,q.id,simScore(q.h,q.a),curCtx(q.l)); ot.push({id:q.id,l:q.l,h:q.h,a:q.a,sc:z,mh:mins(+z.h,z.et?z.et[0]:0),ma:mins(+z.a,z.et?z.et[1]:0)});});}catch(e){ot=[];}}
-  const sv={key,sc,mh:mins(+sc.h,sc.et?sc.et[0]:0),ma:mins(+sc.a,sc.et?sc.et[1]:0),a1,a2,pr:!!(sc.et||ot.some(o=>o.sc&&o.sc.et)),t0:Date.now(),modo:liveModo(),h:m.h,aw:m.a,ot};
+  const sv={key,sc,mh:mins(+sc.h,sc.et?sc.et[0]:0),ma:mins(+sc.a,sc.et?sc.et[1]:0),a1,a2,pr:!!(sc.et||ot.some(o=>o.sc&&o.sc.et&&espIds().some(t=>t===o.h||t===o.a))),t0:Date.now(),modo:liveModo(),h:m.h,aw:m.a,ot};
   ST.setItem(LK,JSON.stringify(sv)); liveBuild(sv); try{if(mvS&&mvS.tab==='ap')apPaint();}catch(e){}
 }
 function liveResume(){       // al abrir la web: si había un partido en curso, sigue donde toca (o termina si ya acabó)

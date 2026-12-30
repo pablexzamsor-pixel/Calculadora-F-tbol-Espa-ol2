@@ -2875,13 +2875,14 @@ function catEquipos(n){
 function eloSeasonStart(R,n,X){          // cada verano: se acercan a la media de su división + algo de azar (fichajes)
   if(X){for(const id in X.f)X.f[id]*=0.3; for(const id in X.hf)X.hf[id]=HF0(id)+(X.hf[id]-HF0(id))*0.6;}   // la racha casi se olvida; el campo se conserva en parte
   const antes=catEquipos(n-1), ahora=catEquipos(n);
+  if(X)for(const id in ahora)if(antes[id]&&antes[id]!==ahora[id]){delete X.f[id]; delete X.hf[id];}   // al cambiar de categoría la racha no se arrastra
   for(const l of LGS){
     if(isEUL(l))continue;
     let ts; try{ts=ctxN(n,l).teams;}catch(e){continue;} if(!ts||!ts.length)continue;
     const v=ts.map(t=>R[t]??baseElo(t)), mean=v.reduce((x,y)=>x+y,0)/v.length;
     ts.forEach((t,i)=>{
       let r=mean+(v[i]-mean)*0.9+(eHash(t,n)*30-15);
-      if(antes[t]&&ahora[t]>antes[t]){const h=baseElo(t); r-=10; if(r<h)r+=(h-r)*0.25; r=Math.min(r,v[i]);}   // recién descendido: conserva casi toda la plantilla, sin salir más fuerte de como bajó
+      if(antes[t]&&ahora[t]>antes[t]){const h=baseElo(t); r-=10; if(r<h)r+=(h-r)*0.25; r=Math.min(r,v[i]); r=Math.max(r,mean+30+(eHash(t,n+7)*50-25));}   // recién descendido: baja con plantilla superior a la categoría, así que suele pelear arriba
       if(antes[t]&&ahora[t]<antes[t])r=Math.min(r,mean-30)-10-(l==='f1'||l==='f2'||isSG(l)||isTG(l)?40:0);   // recién ascendido: llega de los flojos (en 1ª, 2ª y 3ª RFEF, 40 puntos más)
       const b=baseElo(t); if(r>b)r-=(r-b)*0.5;                             // crecer por encima de su historia cuesta mantenerlo
       R[t]=Math.max(1000,Math.min(2500,r));

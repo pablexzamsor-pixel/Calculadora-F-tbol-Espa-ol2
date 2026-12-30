@@ -441,7 +441,7 @@ body.tabbing{overflow-x:hidden}
 .cln2{font-size:12px;color:#7b808a;padding:10px 14px}
 .clx{display:block;margin:22px auto;background:none;border:0;color:var(--red);font:inherit;cursor:pointer}
 .actions{display:none!important}
-#tElo{pointer-events:none}
+#ovE{z-index:70}#tElo{cursor:pointer}
 .edr .ee{display:none}
 #mv #mvSim{display:none}
 #mv #mvRs{pointer-events:none}
@@ -830,7 +830,7 @@ body.edon .ov{z-index:70}
     <button class="hcr" id="tCr" aria-label="Editar escudo"></button>
     <div class="eg">
       <button class="elo" id="tElo" aria-label="Editar Elo"></button>
-      <div class="elol">ELO</div>
+      <div class="elol">ELO ✎</div>
       <div class="elos" id="tEloS"></div>
     </div>
   </div>
@@ -2882,9 +2882,9 @@ function eloSeasonStart(R,n,X){          // cada verano: se acercan a la media d
     const v=ts.map(t=>R[t]??baseElo(t)), mean=v.reduce((x,y)=>x+y,0)/v.length;
     ts.forEach((t,i)=>{
       let r=mean+(v[i]-mean)*0.9+(eHash(t,n)*30-15);
-      if(antes[t]&&ahora[t]>antes[t]){const h=baseElo(t); r-=10; if(r<h)r+=(h-r)*0.25; r=Math.min(r,v[i]); r=Math.max(r,mean+30+(eHash(t,n+7)*50-25));}   // recién descendido: baja con plantilla superior a la categoría, así que suele pelear arriba
+      if(antes[t]&&ahora[t]>antes[t]){const h=X&&X.b&&X.b[t]!=null?X.b[t]:baseElo(t); r-=10; if(r<h)r+=(h-r)*0.25; r=Math.min(r,v[i]); r=Math.max(r,mean+30+(eHash(t,n+7)*50-25));}   // recién descendido: baja con plantilla superior a la categoría, así que suele pelear arriba
       if(antes[t]&&ahora[t]<antes[t])r=Math.min(r,mean-30)-10-(l==='f1'||l==='f2'||isSG(l)||isTG(l)?40:0);   // recién ascendido: llega de los flojos (en 1ª, 2ª y 3ª RFEF, 40 puntos más)
-      const b=baseElo(t); if(r>b)r-=(r-b)*0.5;                             // crecer por encima de su historia cuesta mantenerlo
+      const b=X&&X.b&&X.b[t]!=null?X.b[t]:baseElo(t); if(r>b)r-=(r-b)*0.5;                             // crecer por encima de su historia cuesta mantenerlo
       R[t]=Math.max(1000,Math.min(2500,r));
     });
   }
@@ -2895,7 +2895,7 @@ function eloSeasonStart(R,n,X){          // cada verano: se acercan a la media d
 function eloAll(){
   const key=RV+'|'+CUR+'|'+EV+'|'+EAUTO.on+EAUTO.k;
   if(ELC&&ELC.key===key)return ELC;
-  const R={}, S0={}, X={f:{},hf:{}};
+  const R={}, S0={}, X={f:{},hf:{},b:{}};
   ELC={key,r:R,s0:S0,x:null}; // evita recalcular todo si un desempate a penaltis pide el Elo mientras se calcula
   if(EAUTO.on){
     try{
@@ -2903,11 +2903,11 @@ function eloAll(){
       let sn=0, ai=0;
       // S0 = Elo al empezar la temporada actual (para mostrar cuánto ha cambiado); se copia en la misma pasada, sin repetir todo el historial
       const toSeason=n=>{while(sn<n){sn++;eloSeasonStart(R,sn,X);if(sn===CUR)Object.assign(S0,R);}};
-      const doAdj=k=>{while(ai<adj.length&&adj[ai].k<=k){const x=adj[ai++];toSeason(Math.floor(x.k/1e6));R[x.id]=clampE(x.v);}};
+      const doAdj=k=>{while(ai<adj.length&&adj[ai].k<=k){const x=adj[ai++];toSeason(Math.floor(x.k/1e6));R[x.id]=X.b[x.id]=clampE(x.v);}};
       for(const g of allGames()){doAdj(g.k);toSeason(g.n);eloStep(R,g.m.h,g.m.a,g.h,g.a,X);}
       doAdj(Infinity); toSeason(CUR);
     }catch(e){for(const k in R)delete R[k];X.f={};X.hf={};}
-  }
+  }else for(const id in EADJ){const l=EADJ[id]; if(l&&l.length)R[id]=clampE(l[l.length-1].v);}
   ELC={key,r:R,s0:S0,x:EAUTO.on?X:null}; return ELC;
 }
 const elo=id=>{const r=eloAll().r[id];return (r==null?baseElo(id):Math.round(r))+BONO(id,false);};   // incluye las mejoras de tu club (entrenador, instalaciones, cantera, filiales)
@@ -4153,10 +4153,9 @@ document.querySelectorAll('.tflt').forEach(b=>b.onclick=()=>{
 let eDraft=0;
 const paintE=()=>{$('#ei').value=eDraft;};
 function openElo(){
-  if(!edOn)return;
-  eDraft=elo(tId);
+  eDraft=elo(tId)-BONO(tId,false);
   $('#etitle').textContent=`Elo · ${TM[tId].name}`;
-  $('#edef').textContent=EAUTO.on?`Elo automático activado: desde aquí seguirá cambiando con los resultados. Valor original: ${DEF[tId]}`:`Valor inicial: ${DEF[tId]} · se usa al simular partidos`;
+  $('#edef').textContent=`Solo cambia en esta partida (no va en el data pack). Valor original: ${DEF[tId]}${BONO(tId,false)?` · tus mejoras suman +${BONO(tId,false)} aparte`:''}`;
   paintE(); $('#ovE').classList.add('open');
 }
 function closeElo(){$('#ovE').classList.remove('open');if(edOn)renderEd();}
@@ -4169,10 +4168,8 @@ $('#ei').addEventListener('blur',()=>{eDraft=clampE(eDraft);paintE();});
 $('#eReset').onclick=()=>{eDraft=DEF[tId];paintE();};
 $('#eOk').onclick=()=>{
   eDraft=clampE(eDraft);
-  if(EAUTO.on){
-    let k=CUR*1e6+0.5; for(const g of allGames())if(g.m.h===tId||g.m.a===tId)k=Math.max(k,g.k+0.5);
-    EADJ[tId]=(EADJ[tId]||[]).filter(x=>x.k<k).concat([{k,v:eDraft}]); saveEJ(); EV++;
-  }else{ if(eDraft===DEF[tId])delete ELO[tId]; else ELO[tId]=eDraft; saveE(); }
+  let k=CUR*1e6+0.5; for(const g of allGames())if(g.m.h===tId||g.m.a===tId)k=Math.max(k,g.k+0.5);
+  EADJ[tId]=(EADJ[tId]||[]).filter(x=>x.k<k).concat([{k,v:eDraft}]); saveEJ(); EV++;
   ELC=null; closeElo(); renderTeamHero(); if(mvS)renderMv();
 };
 document.addEventListener('keydown',e=>{
